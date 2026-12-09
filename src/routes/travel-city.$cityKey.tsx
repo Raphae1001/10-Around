@@ -45,6 +45,7 @@ type Peer = {
   note: string | null;
   trip_prayer_interests: PrayerInterest[] | null;
   is_me: boolean;
+  show_name: boolean;
 };
 
 const PRAYER_ICON = { shacharit: Sunrise, mincha: Sun, maariv: Moon } as const;
@@ -269,8 +270,8 @@ function TravelCityPage() {
         ) : (
           <ul className="space-y-2">
             {peers.map((p) => {
-              // Never show another traveler's real name — privacy.
-              const name = p.is_me ? p.display_name : t("common.anonymousUser");
+              // Another traveler's name is shown only if they opted in; otherwise anonymous.
+              const name = p.is_me || p.show_name ? p.display_name : t("common.anonymousUser");
               return (
                 <li
                   key={`${p.user_id}-${p.date_start}`}

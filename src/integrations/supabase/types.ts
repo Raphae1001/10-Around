@@ -371,6 +371,7 @@ export type Database = {
           id: string;
           language: string | null;
           last_name: string | null;
+          show_name: boolean;
           terms_accepted_at: string | null;
           trust_score: number;
           updated_at: string;
@@ -386,6 +387,7 @@ export type Database = {
           id: string;
           language?: string | null;
           last_name?: string | null;
+          show_name?: boolean;
           terms_accepted_at?: string | null;
           trust_score?: number;
           updated_at?: string;
@@ -401,6 +403,7 @@ export type Database = {
           id?: string;
           language?: string | null;
           last_name?: string | null;
+          show_name?: boolean;
           terms_accepted_at?: string | null;
           trust_score?: number;
           updated_at?: string;
@@ -801,6 +804,7 @@ export type Database = {
           display_name: string;
           is_me: boolean;
           note: string;
+          show_name: boolean;
           trip_prayer_interests: Json;
           user_id: string;
         }[];

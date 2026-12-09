@@ -44,7 +44,7 @@ function ChatPage() {
   const [thread, setThread] = useState<Thread | null>(null);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [profiles, setProfiles] = useState<
-    Record<string, { display_name: string | null; avatar_url: string | null }>
+    Record<string, { display_name: string | null; avatar_url: string | null; show_name: boolean }>
   >({});
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
@@ -72,13 +72,17 @@ function ChatPage() {
       if (!need.length) return;
       const { data } = await supabase
         .from("profiles")
-        .select("id,display_name,avatar_url")
+        .select("id,display_name,avatar_url,show_name")
         .in("id", need);
       if (data && !cancelled) {
         setProfiles((prev) => {
           const next = { ...prev };
           for (const p of data)
-            next[p.id] = { display_name: p.display_name, avatar_url: p.avatar_url };
+            next[p.id] = {
+              display_name: p.display_name,
+              avatar_url: p.avatar_url,
+              show_name: p.show_name,
+            };
           return next;
         });
       }
@@ -218,8 +222,12 @@ function ChatPage() {
           visibleMessages.map((m) => {
             const mine = m.user_id === user?.id;
             const p = profiles[m.user_id];
-            // Never show another member's real name — privacy, group chats included.
-            const name = t("common.anonymousUser");
+            // Another member's name is shown only if they opted in (profiles.show_name);
+            // everyone else stays anonymous — privacy, group chats included.
+            const name =
+              p?.show_name && p.display_name?.trim()
+                ? p.display_name.trim()
+                : t("common.anonymousUser");
             const initial = (name[0] ?? "?").toUpperCase();
             return (
               <div key={m.id} className={`flex gap-2 ${mine ? "justify-end" : "justify-start"}`}>

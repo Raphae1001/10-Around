@@ -6,7 +6,12 @@ import { useBlockedUsers } from "@/hooks/use-blocked-users";
 /** Settings list of blocked users, with a way to unblock each one. */
 export function BlockedUsersList({ userId }: { userId: string | undefined }) {
   const { t } = useTranslation();
-  const { blocked, unblock } = useBlockedUsers(userId);
+  const { blocked, loaded, unblock } = useBlockedUsers(userId);
+
+  // Don't claim "nobody blocked" before the list has actually been fetched.
+  if (!loaded) {
+    return <p className="px-4 py-3.5 text-[13px] text-muted-foreground">…</p>;
+  }
 
   if (blocked.length === 0) {
     return (

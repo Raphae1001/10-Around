@@ -12,10 +12,13 @@ const CHANGED_EVENT = "blocked-users-changed";
 /** The users the signed-in user has blocked. Shared across screens through a window event. */
 export function useBlockedUsers(userId?: string) {
   const [blocked, setBlocked] = useState<BlockedUser[]>([]);
+  // False until the first fetch for this user finished, so screens can tell "loading" from "none".
+  const [loaded, setLoaded] = useState(false);
 
   const load = useCallback(async () => {
     if (!userId) {
       setBlocked([]);
+      setLoaded(false);
       return;
     }
     const { data } = await supabase
@@ -24,6 +27,7 @@ export function useBlockedUsers(userId?: string) {
       .eq("blocker_id", userId)
       .order("created_at", { ascending: false });
     setBlocked(data ?? []);
+    setLoaded(true);
   }, [userId]);
 
   useEffect(() => {
@@ -64,5 +68,5 @@ export function useBlockedUsers(userId?: string) {
 
   const blockedIds = useMemo(() => new Set(blocked.map((b) => b.blocked_id)), [blocked]);
 
-  return { blocked, blockedIds, block, unblock };
+  return { blocked, blockedIds, loaded, block, unblock };
 }
