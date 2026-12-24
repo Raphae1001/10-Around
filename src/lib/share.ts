@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { openExternal } from "@/lib/external";
 
 /** Fallback origin for share links when no custom domain is configured yet. */
-const DEFAULT_ORIGIN = import.meta.env.VITE_APP_URL as string | undefined;
+const DEFAULT_ORIGIN = (import.meta.env.VITE_APP_URL as string | undefined)?.replace(/\/+$/, "");
 
 /** Origin to use when generating shareable links. */
 export function appOrigin(): string {
