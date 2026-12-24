@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate, useParams, useSearch } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { MobileFrame } from "@/components/MobileFrame";
-import { ScreenHeader } from "@/components/ui-bits";
+import { ScreenHeader, btn } from "@/components/ui-bits";
 import {
   MessageCircle,
   Users,
@@ -203,7 +203,7 @@ function TravelCityPage() {
         subtitle={myStart && myEnd ? `${fmtDate(myStart)} → ${fmtDate(myEnd)}` : undefined}
         back
       />
-      <div className="px-6 pb-8 space-y-4">
+      <div className="px-4 pb-8 space-y-4">
         <div className="rounded-2xl border border-border bg-surface p-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-2xl gold-gradient text-gold-foreground flex items-center justify-center">
@@ -217,19 +217,12 @@ function TravelCityPage() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <button
-              onClick={shareCity}
-              className="rounded-full border border-border bg-surface px-3 py-2 text-xs font-semibold flex items-center gap-1.5"
-            >
-              <Share2 className="h-4 w-4" /> Share
+            <button onClick={shareCity} className={btn("secondary", "sm")}>
+              <Share2 /> Share
             </button>
             {threadId ? (
-              <Link
-                to="/chat"
-                search={{ id: threadId }}
-                className="rounded-full bg-navy text-white px-3 py-2 text-xs font-semibold flex items-center gap-1.5"
-              >
-                <MessageCircle className="h-4 w-4" /> Chat
+              <Link to="/chat" search={{ id: threadId }} className={btn("secondary", "sm")}>
+                <MessageCircle /> Chat
               </Link>
             ) : null}
           </div>
@@ -240,10 +233,7 @@ function TravelCityPage() {
             <p className="mb-2">
               Signal your trip dates to join the group chat and let others know you&apos;re around.
             </p>
-            <button
-              onClick={registerMe}
-              className="rounded-full gold-gradient text-gold-foreground px-4 py-2 text-xs font-bold"
-            >
+            <button onClick={registerMe} className={btn("primary", "md")}>
               Signal a trip
             </button>
           </div>
@@ -251,9 +241,9 @@ function TravelCityPage() {
           <button
             onClick={() => void cancelTrip()}
             disabled={cancelling}
-            className="w-full rounded-2xl border border-destructive/40 bg-destructive/5 text-destructive py-3 text-sm font-semibold flex items-center justify-center gap-2 active:scale-[0.99] disabled:opacity-50"
+            className={btn("destructive-soft", "lg", "w-full")}
           >
-            <Trash2 className="h-4 w-4" /> Cancel this trip
+            <Trash2 /> Cancel this trip
           </button>
         )}
 

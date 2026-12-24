@@ -22,6 +22,7 @@ import { Route as KaddishRouteImport } from './routes/kaddish'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as MapsTestRouteImport } from './routes/maps-test'
 import { Route as MinyanRouteImport } from './routes/minyan'
+import { Route as MinyanimRouteImport } from './routes/minyanim'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as PlannedRouteImport } from './routes/planned'
@@ -42,6 +43,7 @@ import { Route as ZmanimRouteImport } from './routes/zmanim'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as MinyanIdRouteImport } from './routes/minyan_.$id'
 import { Route as TravelCityCityKeyRouteImport } from './routes/travel-city.$cityKey'
+import { Route as MinyanimHistoryIdRouteImport } from './routes/minyanim_.history.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -106,6 +108,11 @@ const MapsTestRoute = MapsTestRouteImport.update({
 const MinyanRoute = MinyanRouteImport.update({
   id: '/minyan',
   path: '/minyan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MinyanimRoute = MinyanimRouteImport.update({
+  id: '/minyanim',
+  path: '/minyanim',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NotificationsRoute = NotificationsRouteImport.update({
@@ -208,6 +215,11 @@ const TravelCityCityKeyRoute = TravelCityCityKeyRouteImport.update({
   path: '/travel-city/$cityKey',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MinyanimHistoryIdRoute = MinyanimHistoryIdRouteImport.update({
+  id: '/minyanim_/history/$id',
+  path: '/minyanim/history/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -223,6 +235,7 @@ export interface FileRoutesByFullPath {
   '/map': typeof MapRoute
   '/maps-test': typeof MapsTestRoute
   '/minyan': typeof MinyanRoute
+  '/minyanim': typeof MinyanimRoute
   '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
   '/planned': typeof PlannedRoute
@@ -243,6 +256,7 @@ export interface FileRoutesByFullPath {
   '/auth/callback': typeof AuthCallbackRoute
   '/minyan/$id': typeof MinyanIdRoute
   '/travel-city/$cityKey': typeof TravelCityCityKeyRoute
+  '/minyanim/history/$id': typeof MinyanimHistoryIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -258,6 +272,7 @@ export interface FileRoutesByTo {
   '/map': typeof MapRoute
   '/maps-test': typeof MapsTestRoute
   '/minyan': typeof MinyanRoute
+  '/minyanim': typeof MinyanimRoute
   '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
   '/planned': typeof PlannedRoute
@@ -278,6 +293,7 @@ export interface FileRoutesByTo {
   '/auth/callback': typeof AuthCallbackRoute
   '/minyan/$id': typeof MinyanIdRoute
   '/travel-city/$cityKey': typeof TravelCityCityKeyRoute
+  '/minyanim/history/$id': typeof MinyanimHistoryIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -294,6 +310,7 @@ export interface FileRoutesById {
   '/map': typeof MapRoute
   '/maps-test': typeof MapsTestRoute
   '/minyan': typeof MinyanRoute
+  '/minyanim': typeof MinyanimRoute
   '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
   '/planned': typeof PlannedRoute
@@ -314,6 +331,7 @@ export interface FileRoutesById {
   '/auth/callback': typeof AuthCallbackRoute
   '/minyan_/$id': typeof MinyanIdRoute
   '/travel-city/$cityKey': typeof TravelCityCityKeyRoute
+  '/minyanim_/history/$id': typeof MinyanimHistoryIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -331,6 +349,7 @@ export interface FileRouteTypes {
     | '/map'
     | '/maps-test'
     | '/minyan'
+    | '/minyanim'
     | '/notifications'
     | '/onboarding'
     | '/planned'
@@ -351,6 +370,7 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/minyan/$id'
     | '/travel-city/$cityKey'
+    | '/minyanim/history/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -366,6 +386,7 @@ export interface FileRouteTypes {
     | '/map'
     | '/maps-test'
     | '/minyan'
+    | '/minyanim'
     | '/notifications'
     | '/onboarding'
     | '/planned'
@@ -386,6 +407,7 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/minyan/$id'
     | '/travel-city/$cityKey'
+    | '/minyanim/history/$id'
   id:
     | '__root__'
     | '/'
@@ -401,6 +423,7 @@ export interface FileRouteTypes {
     | '/map'
     | '/maps-test'
     | '/minyan'
+    | '/minyanim'
     | '/notifications'
     | '/onboarding'
     | '/planned'
@@ -421,6 +444,7 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/minyan_/$id'
     | '/travel-city/$cityKey'
+    | '/minyanim_/history/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -437,6 +461,7 @@ export interface RootRouteChildren {
   MapRoute: typeof MapRoute
   MapsTestRoute: typeof MapsTestRoute
   MinyanRoute: typeof MinyanRoute
+  MinyanimRoute: typeof MinyanimRoute
   NotificationsRoute: typeof NotificationsRoute
   OnboardingRoute: typeof OnboardingRoute
   PlannedRoute: typeof PlannedRoute
@@ -456,6 +481,7 @@ export interface RootRouteChildren {
   ZmanimRoute: typeof ZmanimRoute
   MinyanIdRoute: typeof MinyanIdRoute
   TravelCityCityKeyRoute: typeof TravelCityCityKeyRoute
+  MinyanimHistoryIdRoute: typeof MinyanimHistoryIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -549,6 +575,13 @@ declare module '@tanstack/react-router' {
       path: '/minyan'
       fullPath: '/minyan'
       preLoaderRoute: typeof MinyanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/minyanim': {
+      id: '/minyanim'
+      path: '/minyanim'
+      fullPath: '/minyanim'
+      preLoaderRoute: typeof MinyanimRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/notifications': {
@@ -691,6 +724,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TravelCityCityKeyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/minyanim_/history/$id': {
+      id: '/minyanim_/history/$id'
+      path: '/minyanim/history/$id'
+      fullPath: '/minyanim/history/$id'
+      preLoaderRoute: typeof MinyanimHistoryIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -718,6 +758,7 @@ const rootRouteChildren: RootRouteChildren = {
   MapRoute: MapRoute,
   MapsTestRoute: MapsTestRoute,
   MinyanRoute: MinyanRoute,
+  MinyanimRoute: MinyanimRoute,
   NotificationsRoute: NotificationsRoute,
   OnboardingRoute: OnboardingRoute,
   PlannedRoute: PlannedRoute,
@@ -737,7 +778,18 @@ const rootRouteChildren: RootRouteChildren = {
   ZmanimRoute: ZmanimRoute,
   MinyanIdRoute: MinyanIdRoute,
   TravelCityCityKeyRoute: TravelCityCityKeyRoute,
+  MinyanimHistoryIdRoute: MinyanimHistoryIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

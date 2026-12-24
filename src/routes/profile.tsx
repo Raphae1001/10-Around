@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { MobileFrame } from "@/components/MobileFrame";
-import { ScreenHeader } from "@/components/ui-bits";
+import { ScreenHeader, btn } from "@/components/ui-bits";
+import { InviteFriendsCard } from "@/components/InviteFriendsCard";
 import {
   Award,
   Plane,
@@ -177,15 +178,15 @@ function Profile() {
           <Link
             to="/settings"
             onClick={() => void tapLight()}
-            className="h-9 w-9 rounded-full bg-surface border border-border flex items-center justify-center active:scale-95 transition-transform"
+            className={btn("icon", "icon")}
             aria-label={t("common.settings")}
           >
-            <Settings className="h-4 w-4" />
+            <Settings />
           </Link>
         }
       />
 
-      <div className="px-6 space-y-6 pb-8">
+      <div className="px-4 space-y-6 pb-8">
         {/* Identity card — ONLY dark surface in the app */}
         <div className="rounded-3xl bg-dark-surface text-dark-surface-foreground p-5">
           <div className="flex items-center gap-4">
@@ -201,10 +202,11 @@ function Profile() {
             <div className="flex-1 min-w-0">
               <div className="text-xl font-semibold truncate leading-tight">{name}</div>
               <button
+                type="button"
                 onClick={startEdit}
-                className="text-xs text-accent font-medium mt-1 inline-flex items-center gap-1 active:opacity-70"
+                className={btn("tertiary", "sm", "-ms-2 -my-1.5 h-9 text-accent")}
               >
-                <Pencil className="h-3 w-3" /> {t("profile.editProfile")}
+                <Pencil /> {t("profile.editProfile")}
               </button>
               <div className="mt-2 flex items-center gap-2 text-xs text-dark-surface-foreground/80">
                 <Star className="h-3.5 w-3.5 fill-accent text-accent shrink-0" />
@@ -241,6 +243,8 @@ function Profile() {
           />
           <HeroStat label={t("profile.stats.streak")} value={`${stats?.streak_days ?? 0}d`} />
         </div>
+
+        <InviteFriendsCard />
 
         {/* Badges — grouped list */}
         <ProfileSection title={t("profile.badges")}>
@@ -370,19 +374,21 @@ function Profile() {
                 {t("auth.upgradeBody")}
               </p>
             </div>
-            <div className="flex gap-2">
+            <div className="grid grid-cols-2 gap-2">
               <button
+                type="button"
                 onClick={() => void upgradeAccount("apple")}
                 disabled={upgrading !== null}
-                className="flex-1 h-11 flex items-center justify-center gap-2 rounded-2xl bg-black text-white text-sm font-semibold disabled:opacity-60"
+                className={btn("primary", "md", "w-full bg-black text-white hover:bg-black/90")}
               >
                 {upgrading === "apple" && <Loader2 className="h-4 w-4 animate-spin" />}
                 {t("auth.upgradeApple")}
               </button>
               <button
+                type="button"
                 onClick={() => void upgradeAccount("google")}
                 disabled={upgrading !== null}
-                className="flex-1 h-11 flex items-center justify-center gap-2 rounded-2xl border border-border bg-white text-[#1f1f1f] text-sm font-semibold disabled:opacity-60"
+                className={btn("secondary", "md", "w-full bg-white text-[#1f1f1f]")}
               >
                 {upgrading === "google" && <Loader2 className="h-4 w-4 animate-spin" />}
                 {t("auth.upgradeGoogle")}
@@ -391,15 +397,14 @@ function Profile() {
           </section>
         )}
 
-        <button
-          onClick={signOut}
-          className="w-full flex items-center justify-center gap-2 rounded-2xl border border-border bg-surface py-3.5 text-sm font-medium text-muted-foreground active:bg-muted/50 transition-colors"
-        >
-          <LogOut className="h-4 w-4" /> {t("common.signOut")}
-        </button>
-        <p className="text-[11px] text-muted-foreground text-center -mt-4 px-4">
-          {t("profile.signOutHint")}
-        </p>
+        <div className="space-y-2">
+          <button type="button" onClick={signOut} className={btn("secondary", "lg", "w-full")}>
+            <LogOut /> {t("common.signOut")}
+          </button>
+          <p className="text-[12px] text-ink-soft text-center px-4">
+            {user?.is_anonymous ? t("profile.signOutHint") : t("profile.signOutHintRegistered")}
+          </p>
+        </div>
       </div>
 
       {editing && (
@@ -434,18 +439,20 @@ function Profile() {
                 className="mt-1 w-full rounded-2xl border border-border bg-surface p-3 text-sm outline-none focus:border-gold"
               />
             </label>
-            <div className="flex gap-2">
+            <div className="grid grid-cols-2 gap-2">
               <button
+                type="button"
                 onClick={() => setEditing(false)}
                 disabled={savingName}
-                className="flex-1 rounded-2xl border border-border py-3 text-sm font-semibold"
+                className={btn("secondary", "md", "w-full")}
               >
                 {t("common.cancel")}
               </button>
               <button
+                type="button"
                 onClick={saveName}
                 disabled={savingName}
-                className="flex-1 rounded-2xl bg-foreground text-background py-3 text-sm font-semibold disabled:opacity-60 flex items-center justify-center gap-2"
+                className={btn("primary", "md", "w-full")}
               >
                 {savingName ? <Loader2 className="h-4 w-4 animate-spin" /> : t("common.save")}
               </button>

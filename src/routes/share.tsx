@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { MobileFrame } from "@/components/MobileFrame";
-import { ScreenHeader } from "@/components/ui-bits";
+import { ScreenHeader, btn } from "@/components/ui-bits";
 import { Copy, Send, MessageCircle, Check, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { shareAny, shareWhatsApp, appOrigin } from "@/lib/share";
@@ -133,13 +133,13 @@ function Share() {
         </div>
       </div>
 
-      <div className="px-6 mt-5 space-y-2">
+      <div className="px-4 mt-5 space-y-2">
         <button
           onClick={() => shareWhatsApp(message, shareUrl)}
-          className="w-full font-semibold py-4 rounded-2xl flex items-center justify-center gap-2 text-white shadow-lift"
+          className={btn("primary", "lg", "w-full text-white shadow-soft hover:opacity-90")}
           style={{ background: "#25D366" }}
         >
-          <MessageCircle className="h-5 w-5" /> {t("share.sendWhatsapp")}
+          <MessageCircle /> {t("share.sendWhatsapp")}
         </button>
 
         <div className="grid grid-cols-2 gap-2">
@@ -154,14 +154,14 @@ function Share() {
                 toast("Copie impossible", { description: full });
               }
             }}
-            className="btn-secondary active:scale-[0.99]"
+            className={btn("secondary", "md", "w-full")}
           >
             {copied ? <Check className="h-4 w-4 text-success" /> : <Copy className="h-4 w-4" />}
             {copied ? t("share.copied") : t("share.copyText")}
           </button>
           <button
             onClick={() => shareAny({ title: "10 Around", text: message, url: shareUrl })}
-            className="btn-secondary active:scale-[0.99]"
+            className={btn("secondary", "md", "w-full")}
           >
             <Send className="h-4 w-4" /> {t("share.otherApps")}
           </button>
@@ -170,7 +170,7 @@ function Share() {
         <Link
           to="/minyan"
           search={{ id }}
-          className="block text-center text-xs text-muted-foreground py-3"
+          className={btn("ghost", "md", "w-full text-muted-foreground")}
         >
           {t("share.back")}
         </Link>

@@ -27,8 +27,8 @@
   --color-card-foreground: var(--ink);
   --color-popover: var(--surface);
   --color-popover-foreground: var(--ink);
-  --color-primary: var(--ink);
-  --color-primary-foreground: var(--background);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-foreground);
   --color-secondary: var(--surface-muted);
   --color-secondary-foreground: var(--ink);
   --color-muted: var(--surface-muted);
@@ -37,6 +37,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
   --color-border: var(--hairline);
   --color-input: var(--hairline);
   --color-ring: var(--accent);
@@ -69,7 +70,8 @@
 
   --shadow-soft: 0 1px 2px oklch(0.2 0.02 60 / 0.04), 0 8px 24px -8px oklch(0.2 0.02 60 / 0.08);
   --shadow-lifted: 0 2px 4px oklch(0.2 0.02 60 / 0.05), 0 16px 40px -12px oklch(0.2 0.02 60 / 0.12);
-  --shadow-fab: 0 6px 16px -4px oklch(0.55 0.14 40 / 0.35), 0 2px 6px oklch(0.55 0.14 40 / 0.18);
+  /* Blue-tinted lift for the one Primary action per screen (logo blue #006dfd). */
+  --shadow-fab: 0 6px 16px -4px rgb(0 109 253 / 0.35), 0 2px 6px rgb(0 109 253 / 0.16);
   /* Back-compat aliases */
   --shadow-card: var(--shadow-soft);
   --shadow-lift: var(--shadow-lifted);
@@ -90,9 +92,9 @@
 
   /* Single brand primary — see also src/lib/brand.ts for the fixed-palette
      onboarding/splash screens, which intentionally use the same hex. */
-  --accent: #1f95bc;
-  --accent-foreground: oklch(0.99 0.005 60);
-  --accent-soft: color-mix(in srgb, #1f95bc 12%, white);
+  --accent: #006dfd;
+  --accent-foreground: #ffffff;
+  --accent-soft: color-mix(in srgb, #006dfd 12%, white);
 
   --dark-surface: oklch(0.22 0.012 250);
   --dark-surface-foreground: oklch(0.97 0.004 250);
@@ -102,8 +104,8 @@
   --card-foreground: var(--ink);
   --popover: var(--surface);
   --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--background);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-foreground);
   --secondary: var(--surface-muted);
   --secondary-foreground: var(--ink);
   --muted: var(--surface-muted);
@@ -119,9 +121,12 @@
   --gold-strong: var(--accent);
   --navy: var(--dark-surface);
   --sky: oklch(0.78 0.07 240);
-  --destructive: oklch(0.62 0.2 27);
+  --destructive: oklch(0.6 0.21 27);
   --destructive-foreground: oklch(0.99 0.005 250);
+  --destructive-soft: color-mix(in srgb, var(--destructive) 8%, var(--surface));
   --success: oklch(0.7 0.14 160);
+  /* "Needs attention" emphasis (live badges, missing counts) — NOT destructive.
+     Delete / Report / Block use --destructive (bg-destructive / Button variant). */
   --urgent: var(--accent);
 }
 
@@ -135,9 +140,9 @@
   --ink-soft: oklch(0.7 0.01 250);
   --hairline: oklch(1 0 0 / 12%);
 
-  --accent: oklch(0.66 0.22 32);
-  --accent-foreground: oklch(0.99 0.005 60);
-  --accent-soft: oklch(0.32 0.09 32);
+  --accent: #3d8bff;
+  --accent-foreground: #ffffff;
+  --accent-soft: color-mix(in srgb, #3d8bff 22%, oklch(0.21 0.012 250));
 
   --dark-surface: oklch(0.18 0.012 250);
   --dark-surface-foreground: oklch(0.97 0.004 250);
@@ -147,8 +152,8 @@
   --card-foreground: var(--ink);
   --popover: var(--surface);
   --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--background);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-foreground);
   --secondary: var(--surface-muted);
   --secondary-foreground: var(--ink);
   --muted: var(--surface-muted);
@@ -163,8 +168,9 @@
   --gold-strong: var(--accent);
   --navy: var(--dark-surface);
   --sky: oklch(0.7 0.08 240);
-  --destructive: oklch(0.7 0.19 25);
-  --destructive-foreground: oklch(0.97 0.01 250);
+  --destructive: oklch(0.68 0.19 25);
+  --destructive-foreground: oklch(0.99 0.005 250);
+  --destructive-soft: color-mix(in srgb, var(--destructive) 16%, var(--surface));
   --success: oklch(0.75 0.14 160);
   --urgent: var(--accent);
 }
@@ -317,12 +323,14 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 0.75rem;
-  background-color: var(--color-surface-muted);
+  min-height: 44px;
+  border-radius: calc(var(--radius) - 2px);
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-surface);
   color: var(--color-ink);
-  padding: 0.75rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 500;
+  padding: 0 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
   line-height: 1.25;
   transition: transform 0.12s ease;
 }

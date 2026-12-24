@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MobileFrame } from "@/components/MobileFrame";
-import { ScreenHeader, LiveBadge, EmptyState } from "@/components/ui-bits";
+import { ScreenHeader, LiveBadge, EmptyState, btn } from "@/components/ui-bits";
 import { AlertTriangle, Bell, CheckCircle2, HelpCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -58,7 +58,7 @@ function Notifications() {
         right={<LiveBadge>{t("common.live")}</LiveBadge>}
       />
 
-      <div className="px-6 space-y-3 pb-8">
+      <div className="px-4 space-y-3 pb-8">
         {loading ? (
           <div className="py-16 text-center text-sm text-muted-foreground">
             {t("common.loading")}
@@ -131,7 +131,7 @@ function Notifications() {
                         <Link
                           to="/minyan"
                           search={{ id: n.minyan_id }}
-                          className="text-xs font-semibold rounded-xl px-3.5 py-2 bg-foreground text-background inline-block"
+                          className={btn("secondary", "sm")}
                         >
                           {t("notifications.items.viewMinyan", { defaultValue: "View" })}
                         </Link>

@@ -4,7 +4,8 @@
     "map": "Kaart",
     "planned": "Gepland",
     "create": "Nu",
-    "profile": "Profiel"
+    "profile": "Profiel",
+    "minyanim": "Minyanim"
   },
   "common": {
     "back": "Terug",
@@ -145,7 +146,26 @@
     },
     "joinConflict": "Al ingeschreven voor een minyan om {{time}}",
     "joinConflictToast": "Je bent al ingeschreven voor een andere minyan die binnen 30 minuten begint.",
-    "joinError": "Inschrijven mislukt"
+    "joinError": "Inschrijven mislukt",
+    "v2": {
+      "peopleAround_one": "persoon om je heen",
+      "peopleAround_other": "mensen om je heen",
+      "fewerThan3": "Minder dan 3 mensen om je heen",
+      "countOnly": "Alleen het aantal — locaties worden nooit getoond",
+      "minyanimToJoin_one": "{{count}} minjan om aan mee te doen in de buurt",
+      "minyanimToJoin_other": "{{count}} minjaniem om aan mee te doen in de buurt",
+      "seeAll": "Alles zien",
+      "noneNearby": "Nu geen minjan in de buurt",
+      "startHere": "Start hier een minjan",
+      "live": "live",
+      "collapse": "Paneel verbergen",
+      "expand": "Paneel tonen"
+    },
+    "inMin": "over {{count}} min",
+    "inHour": "over {{count}} u",
+    "startingNow": "begint nu",
+    "startedAgo": "{{count}} min geleden begonnen",
+    "startedAgoHour": "{{count}} u geleden begonnen"
   },
   "planned": {
     "title": "Gepland",
@@ -194,7 +214,7 @@
     "blockedToast": "Gebruiker geblokkeerd",
     "blockError": "Geblokkeerde gebruikers konden niet worden bijgewerkt",
     "blockedUserFallback": "Geblokkeerde gebruiker · {{date}}",
-    "contentNotAllowed": "This message contains content that is not allowed by our Terms."
+    "contentNotAllowed": "Dit bericht bevat inhoud die niet is toegestaan volgens onze voorwaarden."
   },
   "createScheduled": {
     "title": "Plan een minyan",
@@ -396,7 +416,13 @@
     "firstName": "Voornaam",
     "lastName": "Achternaam",
     "nameRequired": "Voornaam en achternaam zijn verplicht",
-    "nameSaveError": "Naam kon niet worden opgeslagen"
+    "nameSaveError": "Naam kon niet worden opgeslagen",
+    "invite": {
+      "title": "Vrienden uitnodigen",
+      "subtitle": "Meer mensen om je heen = meer minjaniem",
+      "shareText": "Doe mee op 10 Around — vind of start een minjan bij jou in de buurt: {{url}}"
+    },
+    "signOutHintRegistered": "Je kunt op elk moment opnieuw inloggen."
   },
   "notifications": {
     "title": "Meldingen",
@@ -460,7 +486,8 @@
     "back": "Terug naar minyan",
     "messageHeader": "URGENT — Minyan heeft deelnemers nodig",
     "messageStatus": "Status: 9/10 — Nog maar 1 persoon nodig",
-    "messageCta": "Bevestig aanwezigheid direct via 10 Around"
+    "messageCta": "Bevestig aanwezigheid direct via 10 Around",
+    "messageAt": "om"
   },
   "success": {
     "confirmed": "Minyan bevestigd",
@@ -623,10 +650,25 @@
     "decisionCancel": "Minyan annuleren",
     "decisionYesOk": "Minyan bevestigd!",
     "decisionPendingOther": "Wachten op de beslissing van de organisator",
-    "reportMinyan": "Report this minyan",
-    "blockOrganizer": "Block organizer",
-    "reportMinyanTitle": "Report this minyan?",
-    "reportMinyanBody": "We’ll review it and take action if it violates community guidelines. The organizer won’t be notified that you reported them."
+    "reportMinyan": "Deze minjan melden",
+    "blockOrganizer": "Organisator blokkeren",
+    "reportMinyanTitle": "Deze minjan melden?",
+    "reportMinyanBody": "We bekijken het en grijpen in als de communityregels worden geschonden. De organisator krijgt niet te horen dat je hem hebt gemeld.",
+    "missingSheet": {
+      "title": "Er ontbreken {{count}} mensen — deel nu",
+      "title_one": "Er ontbreekt {{count}} persoon — deel nu",
+      "title_other": "Er ontbreken {{count}} mensen — deel nu",
+      "body": "Je doet mee. Stuur de link naar vrienden in de buurt — ze zien het gebed, de tijd en de stad, en kunnen met één tik meedoen.",
+      "joined": "{{count}} van {{total}} aangemeld",
+      "shareNow": "Nu delen",
+      "notNow": "Niet nu"
+    },
+    "calendar": {
+      "add": "Toevoegen aan agenda",
+      "eventTitle": "{{prayer}} — 10 Around",
+      "eventDescription": "Gepland minjan op 10 Around",
+      "error": "Je agenda kon niet worden geopend. Probeer het opnieuw."
+    }
   },
   "kaddish": {
     "title": "Vraag een minyan aan voor Kaddisj",
@@ -873,6 +915,59 @@
       "ashkenaze": "Asjkenazisch",
       "sepharade": "Sefardisch",
       "habad": "Chabad"
+    }
+  },
+  "minyanim": {
+    "title": "Minjaniem",
+    "subtitle": "Live om je heen · je geschiedenis",
+    "mapCaption": "Alleen minjaniem · tik om de kaart te openen",
+    "within1km": "Binnen 1 km · nooit op de kaart getoond",
+    "fewerThan3Title": "Minder dan 3",
+    "fewerThan3Sub": "mensen om je heen · binnen 1 km",
+    "inviteHint": "Meer mensen = meer minjaniem",
+    "inviteFriends": "Vrienden uitnodigen",
+    "joinNow": "Nu meedoen",
+    "live": "Live",
+    "noMinyanTitle": "Nu geen minjan om je heen",
+    "noMinyanSub": "Start er een — mensen in de buurt met meldingen aan krijgen een bericht.",
+    "notifyMe": "Laat het me weten",
+    "alertsOn": "Meldingen aan",
+    "alertsOnToast": "Je krijgt een melding als er in de buurt een minjan begint.",
+    "alertsError": "Meldingen aanzetten is niet gelukt. Probeer het later opnieuw.",
+    "startMinyan": "Start een minjan",
+    "enableLocation": "Zet locatie aan om minjaniem om je heen te zien",
+    "history": "Je geschiedenis",
+    "statJoined": "{{count}} meegedaan",
+    "statReached": "{{count}} bereikt",
+    "statMonth": "{{count}} deze maand",
+    "statSince": "sinds {{date}}",
+    "noHistoryTitle": "Nog geen geschiedenis",
+    "noHistorySub": "Elke minjan waaraan je meedoet verschijnt hier, met of er 10 waren.",
+    "showMore": "Meer tonen",
+    "kind": {
+      "street": "Straat",
+      "scheduled": "Gepland",
+      "stay": "Verblijf"
+    },
+    "detail": {
+      "kindMinyan": {
+        "street": "Straatminjan",
+        "scheduled": "Geplande minjan",
+        "stay": "Verblijfsminjan"
+      },
+      "reached": "Bereikt",
+      "notReached": "Niet bereikt",
+      "reachedTitle": "Bereikt — de minjan was compleet",
+      "notReachedTitle": "Niet bereikt — {{count}} van de 10 kwamen",
+      "place": "Plaats",
+      "near": "Bij {{city}}",
+      "type": "Soort",
+      "you": "Jij",
+      "roleCreator": "Door jou gestart",
+      "roleParticipant": "Meegedaan",
+      "time": "Tijd",
+      "finalCount": "Eindaantal",
+      "notFound": "Dit item is niet meer beschikbaar."
     }
   }
 }

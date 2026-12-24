@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { MobileFrame } from "@/components/MobileFrame";
-import { ScreenHeader } from "@/components/ui-bits";
+import { ScreenHeader, btn } from "@/components/ui-bits";
 import { Sunrise, Sun, Moon, MapPin, CalendarClock, Loader2 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
@@ -105,7 +105,7 @@ function CreateScheduled() {
         back
       />
 
-      <div className="px-5 space-y-6 pb-8 w-full max-w-full">
+      <div className="px-4 space-y-6 pb-8 w-full max-w-full">
         <Section step="1" title={t("createScheduled.whereTitle")}>
           <AddressAutocomplete
             value={address}
@@ -153,7 +153,7 @@ function CreateScheduled() {
                     setPrayer(name);
                     setPrayerAuto(false);
                   }}
-                  className={`min-w-0 flex flex-col items-center gap-1.5 py-3 px-1 rounded-2xl transition-all active:scale-[0.97] ${
+                  className={`min-w-0 flex flex-col items-center gap-1.5 py-3 px-1 rounded-lg transition-all active:scale-[0.98] ${
                     active ? "bg-accent text-accent-foreground" : "bg-surface-muted text-ink"
                   }`}
                 >
@@ -208,7 +208,7 @@ function CreateScheduled() {
             type="button"
             onClick={publish}
             disabled={publishing}
-            className="flex items-center justify-center gap-2 w-full rounded-2xl bg-accent text-accent-foreground font-semibold py-4 shadow-fab text-base transition-transform active:scale-[0.99] disabled:opacity-60"
+            className={btn("primary", "lg", "w-full")}
           >
             {publishing ? (
               <Loader2 className="h-5 w-5 animate-spin" />
@@ -279,7 +279,7 @@ function CreateScheduled() {
         track("create_minyan", { type: "scheduled", prayer: PRAYER_MAP[prayer], scheduled: true }),
       );
       toast.success(t("createScheduled.published"));
-      navigate({ to: "/success", search: { id: minyanId } });
+      navigate({ to: "/minyan", search: { id: minyanId, created: 1 }, replace: true });
     } catch (e) {
       if (e instanceof PublishMinyanError && e.kind === "duplicate_nearby") {
         toast.error(t("create.duplicateNearby"), { description: t("create.joinInstead") });

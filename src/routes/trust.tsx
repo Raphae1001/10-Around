@@ -64,7 +64,7 @@ function Trust() {
         </div>
       </div>
 
-      <div className="px-6 mt-6 space-y-3">
+      <div className="px-4 mt-6 space-y-3">
         <Pillar
           icon={CheckCircle2}
           tone="success"
@@ -99,7 +99,7 @@ function Trust() {
         />
       </div>
 
-      <div className="px-6 mt-6 mb-8">
+      <div className="px-4 mt-6 mb-8">
         <div className="rounded-2xl border border-border bg-surface p-4">
           <div className="text-sm font-semibold">{t("trust.howWorks")}</div>
           <p className="text-xs text-muted-foreground mt-1 leading-relaxed">

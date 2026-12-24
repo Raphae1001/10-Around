@@ -2,6 +2,23 @@ import { ReactNode } from "react";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { ChevronLeft, Users, Clock, MapPin, Flame, Star, type LucideIcon } from "lucide-react";
 import { navigateBack } from "@/lib/navigate-back";
+import { buttonVariants, type ButtonSize, type ButtonVariant } from "@/components/ui/button";
+
+/**
+ * Button classes for raw <button>, <Link> or <a> elements — same recipes as <Button>.
+ *   btn("primary", "lg")            full-width CTA (add "w-full")
+ *   btn("secondary", "md")          pair / dialog / inline action
+ *   btn("tertiary", "md")           accent text action, 44pt hit area
+ *   btn("destructive-soft", "lg")   Delete account / Report / Block entry
+ *   btn("icon", "icon")             44pt round header button
+ */
+export function btn(
+  variant: ButtonVariant = "primary",
+  size: ButtonSize = "md",
+  className?: string,
+): string {
+  return buttonVariants({ variant, size, className });
+}
 
 export function EmptyState({
   icon: Icon,
@@ -41,10 +58,10 @@ function BackButton() {
           void navigate({ to: "/home" });
         })
       }
-      className="h-10 w-10 rounded-full bg-surface shadow-soft flex items-center justify-center"
+      className={btn("icon", "icon")}
       aria-label="Back"
     >
-      <ChevronLeft className="h-5 w-5 text-ink" />
+      <ChevronLeft className="h-5 w-5 text-ink rtl:rotate-180" />
     </button>
   );
 }
@@ -65,7 +82,7 @@ export function ScreenHeader({
 }) {
   return (
     <div
-      className={`flex items-center justify-between px-5 pt-2 pb-3 ${
+      className={`flex items-center justify-between px-4 pt-2 pb-3 ${
         overlay
           ? "bg-gradient-to-b from-background/90 via-background/70 to-transparent backdrop-blur-[2px]"
           : ""
@@ -213,7 +230,7 @@ export function TrustBadge({ score = 4.9 }: { score?: number }) {
 
 export function UrgentBanner({ children }: { children: ReactNode }) {
   return (
-    <div className="mx-6 my-3 rounded-2xl border border-urgent/20 bg-urgent/5 p-3 flex items-center gap-3">
+    <div className="mx-4 my-3 rounded-2xl border border-urgent/20 bg-urgent/5 p-3 flex items-center gap-3">
       <div className="h-9 w-9 rounded-full bg-urgent/10 flex items-center justify-center">
         <Flame className="h-4 w-4 text-urgent" />
       </div>

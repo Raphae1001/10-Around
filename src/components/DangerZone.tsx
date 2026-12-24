@@ -5,6 +5,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Loader2, Trash2 } from "lucide-react";
 import { track } from "@/lib/analytics";
+import { btn } from "@/components/ui-bits";
 import { deleteAccountAndLeave, goToWelcomeAfterLeave, signOutAndLeave } from "@/lib/leave-account";
 import {
   AlertDialog,
@@ -83,10 +84,7 @@ export function DangerZone({ isAnonymous }: { isAnonymous: boolean }) {
 
   return (
     <>
-      <button
-        onClick={signOut}
-        className="w-full text-center text-sm text-muted-foreground py-4 rounded-2xl border border-border bg-surface active:bg-muted/50 transition-colors"
-      >
+      <button onClick={signOut} className={btn("secondary", "lg", "w-full")}>
         {t("common.signOut")}
       </button>
 
@@ -95,9 +93,9 @@ export function DangerZone({ isAnonymous }: { isAnonymous: boolean }) {
           setConfirmText("");
           setDeleteOpen(true);
         }}
-        className="w-full flex items-center justify-center gap-2 text-center text-sm text-destructive py-4 rounded-2xl border border-destructive/30 bg-destructive/5 active:opacity-80 transition-opacity"
+        className={btn("destructive-soft", "lg", "w-full")}
       >
-        <Trash2 className="h-4 w-4" /> {t("settings.deleteAccount")}
+        <Trash2 /> {t("settings.deleteAccount")}
       </button>
 
       <AlertDialog
@@ -117,7 +115,7 @@ export function DangerZone({ isAnonymous }: { isAnonymous: boolean }) {
             onChange={(e) => setConfirmText(e.target.value)}
             placeholder="DELETE"
             disabled={deleting}
-            className="w-full rounded-xl border border-border bg-surface p-3 text-sm outline-none focus:border-urgent"
+            className="w-full rounded-xl border border-border bg-surface p-3 text-sm outline-none focus:border-destructive"
           />
           <AlertDialogFooter>
             <AlertDialogCancel disabled={deleting}>{t("common.cancel")}</AlertDialogCancel>
@@ -127,7 +125,7 @@ export function DangerZone({ isAnonymous }: { isAnonymous: boolean }) {
                 e.preventDefault();
                 void handleDelete();
               }}
-              className="bg-urgent text-white hover:bg-urgent/90"
+              className={btn("destructive", "md", "w-full")}
             >
               {deleting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

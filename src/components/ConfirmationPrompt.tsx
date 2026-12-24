@@ -79,6 +79,7 @@ export function ConfirmationPrompt() {
       toast.error(t("confirm.saveError"), { description: error.message });
       return;
     }
+    if (value === "yes") void import("@/lib/rating").then((m) => m.requestReviewOnce());
     if (current.role === "participant") {
       toast.success(value === "yes" ? t("confirm.trustPlus") : t("confirm.gotIt"));
     } else {

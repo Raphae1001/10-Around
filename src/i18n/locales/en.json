@@ -4,7 +4,8 @@
     "map": "Map",
     "planned": "Planned",
     "create": "Now",
-    "profile": "Profile"
+    "profile": "Profile",
+    "minyanim": "Minyanim"
   },
   "common": {
     "back": "Back",
@@ -145,7 +146,26 @@
     },
     "joinConflict": "Already registered to a minyan at {{time}}",
     "joinConflictToast": "You're already registered to another minyan starting within 30 minutes.",
-    "joinError": "Couldn't register"
+    "joinError": "Couldn't register",
+    "v2": {
+      "peopleAround_one": "person around you",
+      "peopleAround_other": "people around you",
+      "fewerThan3": "Fewer than 3 people around you",
+      "countOnly": "Count only — positions are never shown",
+      "minyanimToJoin_one": "{{count}} minyan to join nearby",
+      "minyanimToJoin_other": "{{count}} minyanim to join nearby",
+      "seeAll": "See all",
+      "noneNearby": "No minyan nearby right now",
+      "startHere": "Start a minyan here",
+      "live": "live",
+      "collapse": "Hide panel",
+      "expand": "Show panel"
+    },
+    "inMin": "in {{count}} min",
+    "inHour": "in {{count}} h",
+    "startingNow": "starting now",
+    "startedAgo": "started {{count}} min ago",
+    "startedAgoHour": "started {{count}} h ago"
   },
   "planned": {
     "title": "Planned",
@@ -395,7 +415,13 @@
     "firstName": "First name",
     "lastName": "Last name",
     "nameRequired": "First and last name are required",
-    "nameSaveError": "Couldn't save name"
+    "nameSaveError": "Couldn't save name",
+    "invite": {
+      "title": "Invite friends",
+      "subtitle": "More people around you = more minyanim",
+      "shareText": "Join me on 10 Around — find or start a minyan around you: {{url}}"
+    },
+    "signOutHintRegistered": "You can sign back in anytime."
   },
   "notifications": {
     "title": "Alerts",
@@ -459,7 +485,8 @@
     "back": "Back to minyan",
     "messageHeader": "URGENT — Minyan needs participants",
     "messageStatus": "Status: 9/10 — Only 1 more person needed",
-    "messageCta": "Confirm attendance instantly via 10 Around"
+    "messageCta": "Confirm attendance instantly via 10 Around",
+    "messageAt": "at"
   },
   "success": {
     "confirmed": "Minyan confirmed",
@@ -620,7 +647,22 @@
     "reportMinyan": "Report this minyan",
     "blockOrganizer": "Block organizer",
     "reportMinyanTitle": "Report this minyan?",
-    "reportMinyanBody": "We’ll review it and take action if it violates community guidelines. The organizer won’t be notified that you reported them."
+    "reportMinyanBody": "We’ll review it and take action if it violates community guidelines. The organizer won’t be notified that you reported them.",
+    "missingSheet": {
+      "title": "Missing {{count}} people — share now",
+      "title_one": "Missing {{count}} person — share now",
+      "title_other": "Missing {{count}} people — share now",
+      "body": "You're in. Send the link to friends nearby — they see the prayer, the time and the city, and can join in one tap.",
+      "joined": "{{count}} of {{total}} joined",
+      "shareNow": "Share now",
+      "notNow": "Not now"
+    },
+    "calendar": {
+      "add": "Add to calendar",
+      "eventTitle": "{{prayer}} — 10 Around",
+      "eventDescription": "Scheduled minyan on 10 Around",
+      "error": "Couldn't open your calendar. Please try again."
+    }
   },
   "kaddish": {
     "title": "Request a minyan for Kaddish",
@@ -867,6 +909,59 @@
       "ashkenaze": "Ashkenaze",
       "sepharade": "Sepharade",
       "habad": "Habad"
+    }
+  },
+  "minyanim": {
+    "title": "Minyanim",
+    "subtitle": "Live around you · your history",
+    "mapCaption": "Minyanim only · tap to open map",
+    "within1km": "Within 1 km · never shown on the map",
+    "fewerThan3Title": "Fewer than 3",
+    "fewerThan3Sub": "people around you · within 1 km",
+    "inviteHint": "More people = more minyanim",
+    "inviteFriends": "Invite friends",
+    "joinNow": "Join now",
+    "live": "Live",
+    "noMinyanTitle": "No minyan around you right now",
+    "noMinyanSub": "Start one — people nearby with alerts on are notified.",
+    "notifyMe": "Notify me",
+    "alertsOn": "Alerts on",
+    "alertsOnToast": "You'll be notified when a minyan starts nearby.",
+    "alertsError": "Couldn't turn on alerts. Try again later.",
+    "startMinyan": "Start a minyan",
+    "enableLocation": "Turn on location to see minyanim around you",
+    "history": "Your history",
+    "statJoined": "{{count}} joined",
+    "statReached": "{{count}} reached",
+    "statMonth": "{{count}} this month",
+    "statSince": "since {{date}}",
+    "noHistoryTitle": "No history yet",
+    "noHistorySub": "Every minyan you join appears here, with whether it reached 10.",
+    "showMore": "Show more",
+    "kind": {
+      "street": "Street",
+      "scheduled": "Scheduled",
+      "stay": "Stay"
+    },
+    "detail": {
+      "kindMinyan": {
+        "street": "Street minyan",
+        "scheduled": "Scheduled minyan",
+        "stay": "Stay minyan"
+      },
+      "reached": "Reached",
+      "notReached": "Not reached",
+      "reachedTitle": "Reached — the minyan was complete",
+      "notReachedTitle": "Not reached — {{count}} of 10 came",
+      "place": "Place",
+      "near": "Near {{city}}",
+      "type": "Type",
+      "you": "You",
+      "roleCreator": "Started by you",
+      "roleParticipant": "Joined",
+      "time": "Time",
+      "finalCount": "Final count",
+      "notFound": "This entry is no longer available."
     }
   }
 }

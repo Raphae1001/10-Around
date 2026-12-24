@@ -1,7 +1,7 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { Loader2, LocateFixed, Moon, SunMedium, X } from "lucide-react";
+import { Loader2, Moon, SunMedium, X } from "lucide-react";
 import { MobileFrame } from "@/components/MobileFrame";
 import { Wordmark } from "@/components/Logo";
 import { GoogleMapCanvas, type MapPinDatum } from "@/components/GoogleMap";
@@ -9,6 +9,9 @@ import { LocationPrimerDialog } from "@/components/LocationPrimerDialog";
 import { HomePresenceCard } from "@/components/HomePresenceCard";
 import { LocationOffCard } from "@/components/LocationOffCard";
 import { HomeNearbyList } from "@/components/HomeNearbyList";
+import { Button } from "@/components/ui/button";
+import { usePeopleAround } from "@/hooks/use-people-around";
+import { SUPPORTED_LANGS, type LangCode } from "@/i18n";
 import { useTheme } from "@/hooks/use-theme";
 import { useAuth } from "@/hooks/use-auth";
 import { useGeolocation } from "@/hooks/use-geolocation";
@@ -25,6 +28,8 @@ import {
   requestLocationPermission,
   type LocationPermissionState,
 } from "@/lib/native";
+
+const CARD_COLLAPSED_KEY = "home:card-collapsed";
 
 export const Route = createFileRoute("/home")({
   ssr: false,
@@ -44,7 +49,7 @@ const LIST_SHEET_HEIGHT: Record<Exclude<ListSheet, "closed">, string> = {
 const LIST_SHEET_ORDER: Exclude<ListSheet, "closed">[] = ["peek", "half", "tall"];
 
 function Home() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
   const { theme, toggle: toggleTheme } = useTheme();
@@ -69,9 +74,27 @@ function Home() {
   }, []);
   /** "N minyanim near you": live now or starting within the hour, within 1 km. */
   const nearbySoon = useMemo(
-    () => (position ? minyanim.filter((m) => isNearbySoon(m, position, nowTick)) : []),
+    () =>
+      position
+        ? minyanim
+            .filter((m) => isNearbySoon(m, position, nowTick))
+            .sort((a, b) => minyanStartMs(a) - minyanStartMs(b))
+        : [],
     [minyanim, position, nowTick],
   );
+  const people = usePeopleAround(position, !!user);
+  const refreshPeople = people.refresh;
+  const [cardCollapsed, setCardCollapsed] = useState(false);
+  useEffect(() => {
+    void getAppPref(CARD_COLLAPSED_KEY).then((v) => setCardCollapsed(v === "1"));
+  }, []);
+  const toggleCard = useCallback(() => {
+    setCardCollapsed((c) => {
+      void setAppPref(CARD_COLLAPSED_KEY, c ? "0" : "1");
+      return !c;
+    });
+  }, []);
+  const currentLang = (i18n.language?.split("-")[0] as LangCode) || "en";
   const pendingCreateRef = useRef(false);
   const allowingRef = useRef(false);
   const listDragStartY = useRef<number | null>(null);
@@ -147,11 +170,12 @@ function Home() {
     try {
       await requestGeo();
       await refreshPresence();
+      void refreshPeople();
       setRecenterNonce((n) => n + 1);
     } finally {
       setRefreshingPos(false);
     }
-  }, [requestGeo, refreshPresence]);
+  }, [requestGeo, refreshPresence, refreshPeople]);
 
   const handlePrimerAllow = useCallback(async () => {
     allowingRef.current = true;
@@ -211,18 +235,6 @@ function Home() {
     [firstName, user],
   );
 
-  const nextMinyanLabel = useMemo(() => {
-    if (nearbySoon.length === 0) return null;
-    const sorted = [...nearbySoon].sort((a, b) => minyanStartMs(a) - minyanStartMs(b));
-    const m = sorted[0];
-    const prayer = t(`prayer.${m.prayer}`, { defaultValue: m.prayer });
-    const when = new Date(m.scheduled_at ?? m.created_at).toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-    return `${prayer} · ${when}`;
-  }, [nearbySoon, t]);
-
   /** Location is off: explain what is missing and let the user turn it on. */
   const locationOff = !position && !geoLoading && permState !== null && permState !== "granted";
   const turnOnLocation = useCallback(async () => {
@@ -273,11 +285,12 @@ function Home() {
         )}
 
         {/* Header — wordmark + round surface control (theme) */}
-        <div className="absolute top-0 left-0 right-0 z-50 px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-4 flex items-center justify-between pointer-events-none bg-gradient-to-b from-background/90 via-background/50 to-transparent">
+        <div className="absolute top-0 left-0 right-0 z-50 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-4 flex items-center justify-between pointer-events-none bg-gradient-to-b from-background/90 via-background/50 to-transparent">
           <Wordmark className="text-[22px] pointer-events-auto" legacyFont />
           <div className="flex items-center gap-2 pointer-events-auto relative z-50">
-            <button
-              type="button"
+            <Button
+              variant="icon"
+              size="icon"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -286,49 +299,48 @@ function Home() {
               }}
               onPointerDown={(e) => e.stopPropagation()}
               aria-label={t("common.toggleTheme")}
-              className="h-10 w-10 rounded-full bg-surface shadow-soft flex items-center justify-center text-ink-soft active:scale-[0.97]"
+              className="text-ink-soft"
             >
-              {theme === "dark" ? <SunMedium className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
-            <Link
-              to="/profile"
-              className="h-10 w-10 rounded-full bg-surface shadow-soft flex items-center justify-center text-xs font-semibold text-ink"
-            >
-              {initial}
-            </Link>
+              {theme === "dark" ? <SunMedium /> : <Moon />}
+            </Button>
+            <label className="relative h-11 w-11 rounded-full bg-surface shadow-soft flex items-center justify-center text-[13px] font-semibold uppercase text-ink cursor-pointer active:scale-[0.98]">
+              {currentLang}
+              <select
+                aria-label={t("common.chooseLanguage")}
+                value={currentLang}
+                onChange={(e) => void i18n.changeLanguage(e.target.value)}
+                className="absolute inset-0 h-full w-full opacity-0 cursor-pointer"
+              >
+                {SUPPORTED_LANGS.map((l) => (
+                  <option key={l.code} value={l.code}>
+                    {l.native}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
         </div>
 
-        {/* Discreet "refresh my position" control — renews presence + recenters. */}
-        {listSheet === "closed" && (
-          <button
-            type="button"
-            onClick={() => void refreshPosition()}
-            disabled={refreshingPos}
-            aria-label={t("home.presence.recenter", { defaultValue: "Refresh my position" })}
-            className="absolute right-5 z-40 top-[max(4.5rem,calc(env(safe-area-inset-top)+3.75rem))] h-9 w-9 rounded-full bg-surface/90 backdrop-blur shadow-soft border border-border/60 flex items-center justify-center text-ink-soft active:scale-[0.96] disabled:opacity-60"
-          >
-            {refreshingPos ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <LocateFixed className="h-4 w-4" />
-            )}
-          </button>
-        )}
-
         {locationOff && (
-          <LocationOffCard denied={permState === "denied"} onTurnOn={turnOnLocation} />
+          <LocationOffCard
+            denied={permState === "denied"}
+            onTurnOn={turnOnLocation}
+            onStart={goToCreate}
+          />
         )}
 
         {position && listSheet === "closed" && (
           <HomePresenceCard
-            minyanimCount={nearbySoon.length}
-            nextMinyanLabel={nextMinyanLabel}
-            onOpenList={openListSheet}
-            onRecenter={() => {
-              void requestGeo();
-              setRecenterNonce((n) => n + 1);
-            }}
+            people={people}
+            nearby={nearbySoon}
+            position={position}
+            nowMs={nowTick}
+            collapsed={cardCollapsed}
+            onToggleCollapsed={toggleCard}
+            onSeeAll={openListSheet}
+            onStart={goToCreate}
+            onRecenter={() => void refreshPosition()}
+            recentering={refreshingPos}
           />
         )}
 
@@ -345,7 +357,7 @@ function Home() {
               role="dialog"
               aria-label={t("home.orJoinNearby")}
               style={{ height: LIST_SHEET_HEIGHT[listSheet] }}
-              className="absolute left-0 right-0 bottom-0 z-40 bg-surface rounded-t-3xl border-t border-border shadow-lifted flex flex-col overflow-hidden transition-[height] duration-300 ease-out"
+              className="absolute left-0 right-0 bottom-0 z-40 bg-surface rounded-t-2xl border-t border-border shadow-lifted flex flex-col overflow-hidden transition-[height] duration-300 ease-out"
               onClick={(e) => e.stopPropagation()}
             >
               <div
@@ -371,9 +383,11 @@ function Home() {
                   type="button"
                   onClick={closeListSheet}
                   aria-label={t("common.cancel")}
-                  className="absolute right-4 top-2 h-7 w-7 rounded-full bg-muted text-muted-foreground flex items-center justify-center active:scale-[0.96]"
+                  className="absolute right-2 top-0 h-11 w-11 flex items-center justify-center active:scale-[0.96]"
                 >
-                  <X className="h-3.5 w-3.5" />
+                  <span className="h-7 w-7 rounded-full bg-muted text-muted-foreground flex items-center justify-center">
+                    <X className="h-3.5 w-3.5" />
+                  </span>
                 </button>
               </div>
               <div className="flex-1 min-h-0 flex flex-col">

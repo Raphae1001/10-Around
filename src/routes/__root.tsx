@@ -20,7 +20,10 @@ import { applySavedLang } from "@/i18n";
 import { initTheme } from "@/hooks/use-theme";
 import { initDeepLinkHandler } from "@/lib/deep-links";
 import { syncPushRegistration } from "@/lib/push-sync";
+import { startLanguageSync } from "@/lib/language-sync";
 import { useAuth } from "@/hooks/use-auth";
+import { btn } from "@/components/ui-bits";
+import { appOrigin } from "@/lib/share";
 
 // Apply saved theme synchronously before first paint to avoid flash
 if (typeof window !== "undefined") initTheme();
@@ -34,10 +37,7 @@ function NotFoundComponent() {
         <h2 className="mt-4 text-xl font-semibold text-foreground">{t("common.pageNotFound")}</h2>
         <p className="mt-2 text-sm text-muted-foreground">{t("common.pageNotFoundDesc")}</p>
         <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
+          <Link to="/" className={btn("primary", "md")}>
             {t("common.goHome")}
           </Link>
         </div>
@@ -67,14 +67,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className={btn("primary", "md")}
           >
             {t("common.retry")}
           </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
+          <a href="/" className={btn("secondary", "md")}>
             {t("common.goHome")}
           </a>
         </div>
@@ -122,7 +119,15 @@ const rootRouteOptions: NonNullable<
           "Create or join a minyan right where you stand — street, airport, hotel, anywhere in the world.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:site_name", content: "10 Around" },
+      // Absolute URL (crawlers don't resolve relative og:image). Child routes
+      // such as /minyan/$id override og:image with their own card.
+      { property: "og:image", content: `${appOrigin()}/og/og-app.png` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "10 Around — Start a minyan, anywhere, right now" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: `${appOrigin()}/og/og-app.png` },
       { name: "twitter:title", content: "10 Around" },
       {
         name: "twitter:description",
@@ -175,6 +180,8 @@ function RootComponent() {
   useEffect(() => {
     applySavedLang();
   }, []);
+  // Mirror the app language into profiles.language (server-side push copy).
+  useEffect(() => startLanguageSync(), []);
   useEffect(() => initDeepLinkHandler(router), [router]);
   // Push registration for any already-authenticated session (returning
   // users, re-logins) — the onboarding primer flow (auth.tsx) still handles

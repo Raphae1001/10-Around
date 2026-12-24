@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { tapLight } from "@/lib/haptics";
+import { btn } from "@/components/ui-bits";
 import { useBlockedUsers } from "@/hooks/use-blocked-users";
 
 /** Settings list of blocked users, with a way to unblock each one. */
@@ -42,7 +43,7 @@ export function BlockedUsersList({ userId }: { userId: string | undefined }) {
               if (error) toast.error(t("chats.blockError"), { description: error.message });
               else toast.success(t("settings.unblocked"));
             }}
-            className="text-[13px] font-semibold text-accent px-2 py-1 active:opacity-60"
+            className={btn("tertiary", "sm", "-my-2 shrink-0")}
           >
             {t("settings.unblock")}
           </button>

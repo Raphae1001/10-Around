@@ -35,11 +35,8 @@ export function NotificationsPrimerDialog({ open, onAllow }: Props) {
             </div>
           </AlertDialogDescription>
         </AlertDialogHeader>
-        <AlertDialogFooter className="flex-col gap-2 sm:flex-col">
-          <AlertDialogAction
-            onClick={onAllow}
-            className="w-full bg-accent text-accent-foreground border-0 hover:bg-accent"
-          >
+        <AlertDialogFooter>
+          <AlertDialogAction onClick={onAllow}>
             {t("auth.notificationsPrimer.allow")}
           </AlertDialogAction>
         </AlertDialogFooter>

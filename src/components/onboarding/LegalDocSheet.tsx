@@ -30,7 +30,7 @@ export function LegalDocSheet({ kind, onClose }: Props) {
         side="bottom"
         className="h-[85dvh] max-w-[440px] mx-auto rounded-t-3xl p-0 flex flex-col gap-0"
       >
-        <SheetHeader className="px-6 pt-6 pb-4 border-b border-border text-left shrink-0">
+        <SheetHeader className="pl-4 pr-14 pt-6 pb-4 border-b border-border text-left shrink-0">
           <div className="flex items-center gap-3">
             <div
               className="h-10 w-10 rounded-2xl text-white flex items-center justify-center shrink-0"
@@ -49,7 +49,7 @@ export function LegalDocSheet({ kind, onClose }: Props) {
           </div>
         </SheetHeader>
 
-        <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-5 space-y-4">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-5 space-y-4">
           {isTerms ? (
             TERMS_SECTIONS.map((s) => (
               <section key={s.title} className="rounded-2xl border border-border bg-surface p-4">

@@ -1,13 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { MobileFrame } from "@/components/MobileFrame";
-import {
-  ScreenHeader,
-  MinyanCard,
-  StatusPill,
-  EmptyState,
-  type Minyan,
-} from "@/components/ui-bits";
+import { MinyanCard, StatusPill, EmptyState, btn, type Minyan } from "@/components/ui-bits";
 import { Plane, Building2, Briefcase, MapPin, Globe2 } from "lucide-react";
 import { guardLegacyScreen } from "@/lib/legacy-route";
 
@@ -44,7 +38,7 @@ function Traveler() {
   const city = "Tel Aviv";
   return (
     <MobileFrame bg="navy">
-      <div className="px-6 pt-2 pb-4 flex items-center justify-between">
+      <div className="px-4 pt-2 pb-4 flex items-center justify-between">
         <div>
           <div className="text-[11px] uppercase tracking-[0.2em] text-white/50">
             {t("traveler.mode")}
@@ -53,7 +47,7 @@ function Traveler() {
         </div>
         <Link
           to="/home"
-          className="h-9 w-9 rounded-full bg-white/10 flex items-center justify-center text-sm"
+          className="h-11 w-11 rounded-full bg-white/10 flex items-center justify-center text-sm"
         >
           ×
         </Link>
@@ -93,7 +87,7 @@ function Traveler() {
         </div>
       </div>
 
-      <div className="px-6 mt-6">
+      <div className="px-4 mt-6">
         <div className="text-[11px] uppercase tracking-[0.2em] text-white/50 mb-3">
           {t("traveler.builtForTrip")}
         </div>
@@ -124,7 +118,7 @@ function Traveler() {
         </Link>
       </div>
 
-      <div className="bg-background text-foreground rounded-t-3xl mt-6 flex-1 px-6 pt-6 pb-8">
+      <div className="bg-background text-foreground rounded-t-3xl mt-6 flex-1 px-4 pt-6 pb-8">
         <div className="flex items-center justify-between mb-3">
           <h2 className="font-semibold text-xl flex items-center gap-2">
             <Globe2 className="h-5 w-5 text-gold" /> {t("traveler.alongRoute")}
@@ -143,10 +137,7 @@ function Traveler() {
             title={t("traveler.noMinyan", { city: "Yerevan" })}
             description={t("traveler.noMinyanHint")}
             action={
-              <Link
-                to="/create"
-                className="inline-flex items-center gold-gradient text-gold-foreground font-semibold py-2.5 px-5 rounded-xl text-sm shadow-glow-gold"
-              >
+              <Link to="/create" className={btn("primary", "md")}>
                 {t("traveler.createRemote")}
               </Link>
             }

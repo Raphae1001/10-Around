@@ -3,7 +3,7 @@ import { useEffect, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { CalendarDays, Loader2, Plane, Plus } from "lucide-react";
 import { MobileFrame } from "@/components/MobileFrame";
-import { EmptyState } from "@/components/ui-bits";
+import { EmptyState, btn } from "@/components/ui-bits";
 import { PlannedMinyanRow } from "@/components/PlannedMinyanRow";
 import { useAuth } from "@/hooks/use-auth";
 import { usePlannedMinyanim } from "@/hooks/use-planned-minyanim";
@@ -22,9 +22,9 @@ function CreateTextButton({ label, onClick }: { label: string; onClick: () => vo
         tapLight();
         onClick();
       }}
-      className="inline-flex items-center gap-1 text-[13px] font-semibold text-accent active:opacity-70"
+      className={btn("secondary", "sm", "shrink-0")}
     >
-      <Plus className="h-3.5 w-3.5" strokeWidth={2.8} />
+      <Plus strokeWidth={2.4} />
       {label}
     </button>
   );
@@ -43,13 +43,13 @@ function PlannedSection({
 }) {
   return (
     <section className="mb-8">
-      <div className="px-6 flex items-center justify-between gap-3 mb-1">
+      <div className="px-4 flex items-center justify-between gap-3 mb-1">
         <h2 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
           {title}
         </h2>
         {action}
       </div>
-      {hint && <p className="px-6 text-[12px] text-ink-soft/80 mb-3 leading-snug">{hint}</p>}
+      {hint && <p className="px-4 text-[12px] text-ink-soft/80 mb-3 leading-snug">{hint}</p>}
       {children}
     </section>
   );
@@ -67,7 +67,7 @@ function Planned() {
 
   return (
     <MobileFrame>
-      <div className="px-6 pt-2 pb-4">
+      <div className="px-4 pt-2 pb-4">
         <h1 className="font-serif-brand text-[28px] text-ink leading-tight">
           {t("planned.title")}
         </h1>
@@ -92,7 +92,7 @@ function Planned() {
               }
             >
               {scheduled.length > 0 ? (
-                <div className="mx-6 rounded-2xl bg-surface shadow-soft overflow-hidden">
+                <div className="mx-4 rounded-2xl bg-surface shadow-soft overflow-hidden">
                   {scheduled.map((m, idx) => (
                     <PlannedMinyanRow
                       key={m.id}
@@ -103,7 +103,7 @@ function Planned() {
                   ))}
                 </div>
               ) : (
-                <div className="px-6">
+                <div className="px-4">
                   <EmptyState
                     icon={CalendarDays}
                     title={t("planned.emptyScheduled")}
@@ -114,7 +114,7 @@ function Planned() {
                           tapLight();
                           navigate({ to: "/create-scheduled" });
                         }}
-                        className="text-[13px] font-semibold text-accent active:opacity-70"
+                        className={btn("tertiary", "md")}
                       >
                         {t("planned.addScheduled")}
                       </button>
@@ -138,7 +138,7 @@ function Planned() {
                 }
               >
                 {stays.length > 0 ? (
-                  <div className="mx-6 rounded-2xl bg-surface shadow-soft overflow-hidden">
+                  <div className="mx-4 rounded-2xl bg-surface shadow-soft overflow-hidden">
                     {stays.map((m, idx) => (
                       <PlannedMinyanRow
                         key={m.id}
@@ -150,7 +150,7 @@ function Planned() {
                     ))}
                   </div>
                 ) : (
-                  <div className="px-6">
+                  <div className="px-4">
                     <EmptyState
                       icon={Plane}
                       title={t("planned.emptyStay")}
@@ -161,7 +161,7 @@ function Planned() {
                             tapLight();
                             navigate({ to: "/create-stay" });
                           }}
-                          className="text-[13px] font-semibold text-accent active:opacity-70"
+                          className={btn("tertiary", "md")}
                         >
                           {t("planned.addStay")}
                         </button>

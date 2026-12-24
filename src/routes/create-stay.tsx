@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { MobileFrame } from "@/components/MobileFrame";
-import { ScreenHeader } from "@/components/ui-bits";
+import { ScreenHeader, btn } from "@/components/ui-bits";
 import { Sunrise, Sun, Moon, Globe2, Loader2 } from "lucide-react";
 import { useShowOnMapConfirm } from "@/components/ShowOnMapDialog";
 import { useAuth } from "@/hooks/use-auth";
@@ -72,7 +72,7 @@ function CreateStay() {
     <MobileFrame>
       <ScreenHeader title={t("createStay.title")} subtitle={t("createStay.subtitle")} back />
 
-      <div className="px-5 space-y-6 pb-8 w-full max-w-full">
+      <div className="px-4 space-y-6 pb-8 w-full max-w-full">
         <Section step="1" title={t("createStay.whereTitle")}>
           <AddressAutocomplete
             value={city}
@@ -134,7 +134,7 @@ function CreateStay() {
                   key={key}
                   type="button"
                   onClick={() => toggleInterest(key)}
-                  className={`min-w-0 flex flex-col items-center gap-1 py-3 px-1 rounded-xl transition-all ${
+                  className={`min-w-0 flex flex-col items-center gap-1 py-3 px-1 rounded-lg transition-all active:scale-[0.98] ${
                     active ? "bg-accent text-accent-foreground" : "bg-surface-muted text-ink"
                   }`}
                 >
@@ -181,7 +181,7 @@ function CreateStay() {
             type="button"
             onClick={publish}
             disabled={publishing}
-            className="flex items-center justify-center gap-2 w-full rounded-2xl bg-accent text-accent-foreground font-semibold py-4 shadow-fab text-base transition-transform active:scale-[0.99] disabled:opacity-60"
+            className={btn("primary", "lg", "w-full")}
           >
             {publishing ? (
               <Loader2 className="h-5 w-5 animate-spin" />

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { MobileFrame } from "@/components/MobileFrame";
-import { ScreenHeader } from "@/components/ui-bits";
+import { ScreenHeader, btn } from "@/components/ui-bits";
 import {
   Sunrise,
   Sun,
@@ -161,7 +161,7 @@ function Create() {
     <MobileFrame>
       <ScreenHeader title={t("create.title")} subtitle={t("create.subtitle")} back />
 
-      <div className="px-5 space-y-6 pb-8 w-full max-w-full">
+      <div className="px-4 space-y-6 pb-8 w-full max-w-full">
         {lastMinyan && !repeated && (
           <button
             onClick={repeatLast}
@@ -222,7 +222,7 @@ function Create() {
                     setPrayer(name);
                     setPrayerAuto(false);
                   }}
-                  className={`min-w-0 flex flex-col items-center gap-2 py-4 px-1 rounded-2xl transition-all active:scale-[0.97] ${
+                  className={`min-w-0 flex flex-col items-center gap-2 py-4 px-1 rounded-lg transition-all active:scale-[0.98] ${
                     active ? "bg-accent text-accent-foreground" : "bg-surface-muted text-ink"
                   }`}
                 >
@@ -246,7 +246,7 @@ function Create() {
                 <button
                   key={opt}
                   onClick={() => setWhen(opt)}
-                  className={`shrink-0 rounded-2xl px-4 py-3 text-sm font-semibold transition-all ${
+                  className={`shrink-0 h-11 rounded-md px-4 text-sm font-semibold transition-all active:scale-[0.98] ${
                     a ? "bg-accent text-accent-foreground" : "bg-surface-muted text-ink"
                   }`}
                 >
@@ -262,7 +262,7 @@ function Create() {
             <div className="flex items-center justify-between">
               <button
                 onClick={() => setPresent(Math.max(1, present - 1))}
-                className="h-12 w-12 rounded-xl bg-surface-muted flex items-center justify-center active:scale-[0.97] transition-transform"
+                className="h-12 w-12 rounded-md bg-surface-muted flex items-center justify-center active:scale-[0.98] transition-transform"
                 aria-label={t("common.less")}
               >
                 <Minus className="h-4 w-4" />
@@ -278,7 +278,7 @@ function Create() {
               <button
                 type="button"
                 onClick={() => setPresent(present + 1)}
-                className="h-12 w-12 rounded-xl bg-accent text-accent-foreground flex items-center justify-center active:scale-[0.97] transition-transform"
+                className="h-12 w-12 rounded-md bg-accent text-accent-foreground flex items-center justify-center active:scale-[0.98] transition-transform"
                 aria-label={t("common.more")}
               >
                 <Plus className="h-4 w-4" />
@@ -333,7 +333,7 @@ function Create() {
             type="button"
             onClick={publish}
             disabled={publishing}
-            className="flex items-center justify-center gap-2 w-full rounded-2xl bg-accent text-accent-foreground font-semibold py-4 shadow-fab text-base transition-transform active:scale-[0.99] disabled:opacity-60"
+            className={btn("primary", "lg", "w-full")}
           >
             {publishing ? (
               <Loader2 className="h-5 w-5 animate-spin" />
@@ -410,6 +410,9 @@ function Create() {
         prayer: PRAYER_MAP[prayer] ?? "mincha",
         message: comment || null,
         address: locationSummary,
+        // City is only known for a picked address; the GPS reverse-geocode
+        // yields a single label, so the city stays null in that case.
+        city: pick?.city ?? null,
         lat,
         lng,
         scheduledAt: scheduled_at,
@@ -428,7 +431,7 @@ function Create() {
         }),
       );
       toast.success(t("create.published"));
-      navigate({ to: "/success", search: { id: minyanId } });
+      navigate({ to: "/minyan", search: { id: minyanId, created: 1 }, replace: true });
     } catch (e) {
       if (e instanceof PublishMinyanError && e.kind === "duplicate_nearby") {
         toast.error(t("create.duplicateNearby"), { description: t("create.joinInstead") });

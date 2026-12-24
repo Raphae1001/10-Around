@@ -4,7 +4,8 @@
     "map": "Hartă",
     "planned": "Planificat",
     "create": "Acum",
-    "profile": "Profil"
+    "profile": "Profil",
+    "minyanim": "Minyanim"
   },
   "common": {
     "back": "Înapoi",
@@ -110,7 +111,8 @@
       "emptySubtitle": "Nimeni în jur încă — pornește un minian",
       "openList": "Vezi minianim din apropiere",
       "minyanimNearby_one": "{{count}} minyan lângă tine",
-      "minyanimNearby_other": "{{count}} minyanim lângă tine"
+      "minyanimNearby_other": "{{count}} de minyanim lângă tine",
+      "minyanimNearby_few": "{{count}} minyanim lângă tine"
     },
     "recenter": "Centrează pe mine",
     "tapGps": "Atinge pentru a activa GPS",
@@ -145,7 +147,28 @@
     },
     "joinConflict": "Deja înscris la un minyan la {{time}}",
     "joinConflictToast": "Ești deja înscris la un alt minyan care începe în 30 de minute.",
-    "joinError": "Înscrierea nu a reușit"
+    "joinError": "Înscrierea nu a reușit",
+    "v2": {
+      "peopleAround_one": "persoană în jurul tău",
+      "peopleAround_other": "de persoane în jurul tău",
+      "peopleAround_few": "persoane în jurul tău",
+      "fewerThan3": "Mai puțin de 3 persoane în jurul tău",
+      "countOnly": "Doar numărul — pozițiile nu sunt afișate niciodată",
+      "minyanimToJoin_one": "{{count}} minyan la care te poți alătura",
+      "minyanimToJoin_other": "{{count}} de minyanim la care te poți alătura",
+      "seeAll": "Vezi tot",
+      "noneNearby": "Niciun minyan în apropiere acum",
+      "startHere": "Pornește un minyan aici",
+      "live": "live",
+      "collapse": "Ascunde panoul",
+      "expand": "Arată panoul",
+      "minyanimToJoin_few": "{{count}} minyanim la care te poți alătura"
+    },
+    "inMin": "în {{count}} min",
+    "inHour": "în {{count}} h",
+    "startingNow": "începe acum",
+    "startedAgo": "a început acum {{count}} min",
+    "startedAgoHour": "a început acum {{count}} h"
   },
   "planned": {
     "title": "Planificat",
@@ -167,7 +190,7 @@
     "minyanSection": "Chat-uri de minian",
     "minyanChat": "Chat-ul minianului",
     "peerCount_one": "{{count}} persoană",
-    "peerCount_other": "{{count}} persoane",
+    "peerCount_other": "{{count}} de persoane",
     "noMessages": "Niciun mesaj încă",
     "emptyTitle": "Niciun chat încă",
     "emptyDesc": "Alătură-te unui minian sau semnalează o călătorie în străinătate pentru a începe să te coordonezi.",
@@ -194,7 +217,8 @@
     "blockedToast": "Utilizator blocat",
     "blockError": "Nu s-au putut actualiza utilizatorii blocați",
     "blockedUserFallback": "Utilizator blocat · {{date}}",
-    "contentNotAllowed": "This message contains content that is not allowed by our Terms."
+    "contentNotAllowed": "Acest mesaj conține conținut nepermis de Termenii noștri.",
+    "peerCount_few": "{{count}} persoane"
   },
   "createScheduled": {
     "title": "Planifică un minian",
@@ -252,7 +276,10 @@
     "hourAgo_other": "acum {{count}} h",
     "dayAgo_one": "acum {{count}} z",
     "dayAgo_other": "acum {{count}} z",
-    "unknown": "—"
+    "unknown": "—",
+    "minAgo_few": "acum {{count}} min",
+    "hourAgo_few": "acum {{count}} h",
+    "dayAgo_few": "acum {{count}} z"
   },
   "ctx": {
     "Street": "Stradă",
@@ -396,7 +423,13 @@
     "firstName": "Prenume",
     "lastName": "Nume",
     "nameRequired": "Prenumele și numele sunt obligatorii",
-    "nameSaveError": "Nu s-a putut salva numele"
+    "nameSaveError": "Nu s-a putut salva numele",
+    "invite": {
+      "title": "Invită prieteni",
+      "subtitle": "Mai mulți oameni în jurul tău = mai multe minyanim",
+      "shareText": "Vino alături de mine pe 10 Around — găsește sau pornește un minyan lângă tine: {{url}}"
+    },
+    "signOutHintRegistered": "Te poți reconecta oricând."
   },
   "notifications": {
     "title": "Alerte",
@@ -460,7 +493,8 @@
     "back": "Înapoi la minyan",
     "messageHeader": "URGENT — Minyan are nevoie de participanți",
     "messageStatus": "Status: 9/10 — Mai e nevoie de 1 persoană",
-    "messageCta": "Confirmă prezența instant prin 10 Around"
+    "messageCta": "Confirmă prezența instant prin 10 Around",
+    "messageAt": "la"
   },
   "success": {
     "confirmed": "Minyan confirmat",
@@ -623,10 +657,26 @@
     "decisionCancel": "Anulează minyan",
     "decisionYesOk": "Minyan confirmat!",
     "decisionPendingOther": "Se așteaptă decizia organizatorului",
-    "reportMinyan": "Report this minyan",
-    "blockOrganizer": "Block organizer",
-    "reportMinyanTitle": "Report this minyan?",
-    "reportMinyanBody": "We’ll review it and take action if it violates community guidelines. The organizer won’t be notified that you reported them."
+    "reportMinyan": "Raportează acest minyan",
+    "blockOrganizer": "Blochează organizatorul",
+    "reportMinyanTitle": "Raportezi acest minyan?",
+    "reportMinyanBody": "Îl vom verifica și vom acționa dacă încalcă regulile comunității. Organizatorul nu va afla că l-ai raportat.",
+    "missingSheet": {
+      "title": "Lipsesc {{count}} persoane — distribuie acum",
+      "title_one": "Lipsește {{count}} persoană — distribuie acum",
+      "title_few": "Lipsesc {{count}} persoane — distribuie acum",
+      "title_other": "Lipsesc {{count}} de persoane — distribuie acum",
+      "body": "Ești înscris. Trimite linkul prietenilor din apropiere — vor vedea rugăciunea, ora și orașul și se pot alătura cu o atingere.",
+      "joined": "{{count}} din {{total}} înscriși",
+      "shareNow": "Distribuie acum",
+      "notNow": "Nu acum"
+    },
+    "calendar": {
+      "add": "Adaugă în calendar",
+      "eventTitle": "{{prayer}} — 10 Around",
+      "eventDescription": "Minyan programat pe 10 Around",
+      "error": "Calendarul nu a putut fi deschis. Încearcă din nou."
+    }
   },
   "kaddish": {
     "title": "Cere un minyan pentru Kaddish",
@@ -873,6 +923,59 @@
       "ashkenaze": "Așchenaz",
       "sepharade": "Sefard",
       "habad": "Habad"
+    }
+  },
+  "minyanim": {
+    "title": "Minyanim",
+    "subtitle": "Live în jurul tău · istoricul tău",
+    "mapCaption": "Doar minyanim · atinge pentru a deschide harta",
+    "within1km": "Pe o rază de 1 km · niciodată afișate pe hartă",
+    "fewerThan3Title": "Mai puțin de 3",
+    "fewerThan3Sub": "persoane în jurul tău · pe o rază de 1 km",
+    "inviteHint": "Mai mulți oameni = mai multe minyanim",
+    "inviteFriends": "Invită prieteni",
+    "joinNow": "Alătură-te acum",
+    "live": "Live",
+    "noMinyanTitle": "Niciun minyan în jurul tău acum",
+    "noMinyanSub": "Pornește unul — persoanele din apropiere cu alertele active sunt anunțate.",
+    "notifyMe": "Anunță-mă",
+    "alertsOn": "Alerte active",
+    "alertsOnToast": "Vei fi anunțat când pornește un minyan în apropiere.",
+    "alertsError": "Alertele nu au putut fi activate. Încearcă mai târziu.",
+    "startMinyan": "Pornește un minyan",
+    "enableLocation": "Activează locația ca să vezi minyanim în jurul tău",
+    "history": "Istoricul tău",
+    "statJoined": "{{count}} participări",
+    "statReached": "{{count}} reușite",
+    "statMonth": "{{count}} luna aceasta",
+    "statSince": "din {{date}}",
+    "noHistoryTitle": "Încă niciun istoric",
+    "noHistorySub": "Fiecare minyan la care participi apare aici, cu mențiunea dacă s-a ajuns la 10.",
+    "showMore": "Arată mai mult",
+    "kind": {
+      "street": "Stradă",
+      "scheduled": "Programat",
+      "stay": "Sejur"
+    },
+    "detail": {
+      "kindMinyan": {
+        "street": "Minyan stradal",
+        "scheduled": "Minyan programat",
+        "stay": "Minyan de sejur"
+      },
+      "reached": "Reușit",
+      "notReached": "Nereușit",
+      "reachedTitle": "Reușit — minyanul a fost complet",
+      "notReachedTitle": "Nereușit — au venit {{count}} din 10",
+      "place": "Loc",
+      "near": "Lângă {{city}}",
+      "type": "Tip",
+      "you": "Tu",
+      "roleCreator": "Pornit de tine",
+      "roleParticipant": "Te-ai alăturat",
+      "time": "Ora",
+      "finalCount": "Număr final",
+      "notFound": "Această intrare nu mai este disponibilă."
     }
   }
 }

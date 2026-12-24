@@ -4,7 +4,8 @@
     "map": "Карта",
     "planned": "Запланировано",
     "create": "Сейчас",
-    "profile": "Профиль"
+    "profile": "Профиль",
+    "minyanim": "Миньяны"
   },
   "common": {
     "back": "Назад",
@@ -110,7 +111,9 @@
       "emptySubtitle": "Пока никого рядом — начните миньян",
       "openList": "Смотреть миньяны рядом",
       "minyanimNearby_one": "{{count}} миньян рядом с вами",
-      "minyanimNearby_other": "{{count}} миньянов рядом с вами"
+      "minyanimNearby_other": "{{count}} миньянов рядом с вами",
+      "minyanimNearby_few": "{{count}} миньяна рядом с вами",
+      "minyanimNearby_many": "{{count}} миньянов рядом с вами"
     },
     "recenter": "Центрировать на мне",
     "tapGps": "Нажмите, чтобы включить GPS",
@@ -145,7 +148,30 @@
     },
     "joinConflict": "Вы уже записаны на миньян в {{time}}",
     "joinConflictToast": "Вы уже записаны на другой миньян, который начинается в течение 30 минут.",
-    "joinError": "Не удалось записаться"
+    "joinError": "Не удалось записаться",
+    "v2": {
+      "peopleAround_one": "человек рядом с вами",
+      "peopleAround_other": "человек рядом с вами",
+      "peopleAround_few": "человека рядом с вами",
+      "peopleAround_many": "человек рядом с вами",
+      "fewerThan3": "Меньше 3 человек рядом с вами",
+      "countOnly": "Только число — местоположения никогда не показываются",
+      "minyanimToJoin_one": "Миньянов рядом: {{count}}",
+      "minyanimToJoin_other": "Миньянов рядом: {{count}}",
+      "seeAll": "Все",
+      "noneNearby": "Сейчас рядом нет миньяна",
+      "startHere": "Начать миньян здесь",
+      "live": "сейчас",
+      "collapse": "Скрыть панель",
+      "expand": "Показать панель",
+      "minyanimToJoin_few": "Миньянов рядом: {{count}}",
+      "minyanimToJoin_many": "Миньянов рядом: {{count}}"
+    },
+    "inMin": "через {{count}} мин",
+    "inHour": "через {{count}} ч",
+    "startingNow": "начинается сейчас",
+    "startedAgo": "начался {{count}} мин назад",
+    "startedAgoHour": "начался {{count}} ч назад"
   },
   "planned": {
     "title": "Запланировано",
@@ -194,7 +220,9 @@
     "blockedToast": "Пользователь заблокирован",
     "blockError": "Не удалось обновить заблокированных пользователей",
     "blockedUserFallback": "Заблокированный пользователь · {{date}}",
-    "contentNotAllowed": "This message contains content that is not allowed by our Terms."
+    "contentNotAllowed": "Это сообщение содержит контент, запрещённый нашими Условиями.",
+    "peerCount_few": "{{count}} человека",
+    "peerCount_many": "{{count}} человек"
   },
   "createScheduled": {
     "title": "Запланировать миньян",
@@ -252,7 +280,13 @@
     "hourAgo_other": "{{count}} ч назад",
     "dayAgo_one": "{{count}} дн назад",
     "dayAgo_other": "{{count}} дн назад",
-    "unknown": "—"
+    "unknown": "—",
+    "minAgo_few": "{{count}} мин назад",
+    "minAgo_many": "{{count}} мин назад",
+    "hourAgo_few": "{{count}} ч назад",
+    "hourAgo_many": "{{count}} ч назад",
+    "dayAgo_few": "{{count}} дн назад",
+    "dayAgo_many": "{{count}} дн назад"
   },
   "ctx": {
     "Street": "Улица",
@@ -396,7 +430,13 @@
     "firstName": "Имя",
     "lastName": "Фамилия",
     "nameRequired": "Имя и фамилия обязательны",
-    "nameSaveError": "Не удалось сохранить имя"
+    "nameSaveError": "Не удалось сохранить имя",
+    "invite": {
+      "title": "Пригласить друзей",
+      "subtitle": "Больше людей рядом = больше миньянов",
+      "shareText": "Присоединяйся ко мне в 10 Around — найди или начни миньян рядом: {{url}}"
+    },
+    "signOutHintRegistered": "Вы можете снова войти в любое время."
   },
   "notifications": {
     "title": "Оповещения",
@@ -460,7 +500,8 @@
     "back": "Назад к миньяну",
     "messageHeader": "СРОЧНО — В миньян требуются участники",
     "messageStatus": "Статус: 9/10 — нужен еще 1 человек",
-    "messageCta": "Подтвердите участие мгновенно через 10 Around"
+    "messageCta": "Подтвердите участие мгновенно через 10 Around",
+    "messageAt": "в"
   },
   "success": {
     "confirmed": "Миньян подтверждён",
@@ -623,10 +664,27 @@
     "decisionCancel": "Отменить миньян",
     "decisionYesOk": "Миньян подтверждён!",
     "decisionPendingOther": "Ожидание решения организатора",
-    "reportMinyan": "Report this minyan",
-    "blockOrganizer": "Block organizer",
-    "reportMinyanTitle": "Report this minyan?",
-    "reportMinyanBody": "We’ll review it and take action if it violates community guidelines. The organizer won’t be notified that you reported them."
+    "reportMinyan": "Пожаловаться на миньян",
+    "blockOrganizer": "Заблокировать организатора",
+    "reportMinyanTitle": "Пожаловаться на этот миньян?",
+    "reportMinyanBody": "Мы проверим жалобу и примем меры, если правила сообщества нарушены. Организатор не узнает о вашей жалобе.",
+    "missingSheet": {
+      "title": "Не хватает {{count}} человек — поделитесь сейчас",
+      "title_one": "Не хватает {{count}} человека — поделитесь сейчас",
+      "title_few": "Не хватает {{count}} человек — поделитесь сейчас",
+      "title_many": "Не хватает {{count}} человек — поделитесь сейчас",
+      "title_other": "Не хватает {{count}} человек — поделитесь сейчас",
+      "body": "Вы записаны. Отправьте ссылку друзьям поблизости — они увидят молитву, время и город и смогут присоединиться одним касанием.",
+      "joined": "{{count}} из {{total}} записались",
+      "shareNow": "Поделиться",
+      "notNow": "Не сейчас"
+    },
+    "calendar": {
+      "add": "Добавить в календарь",
+      "eventTitle": "{{prayer}} — 10 Around",
+      "eventDescription": "Запланированный миньян в 10 Around",
+      "error": "Не удалось открыть календарь. Попробуйте ещё раз."
+    }
   },
   "kaddish": {
     "title": "Запросить миньян для Кадиша",
@@ -873,6 +931,59 @@
       "ashkenaze": "Ашкеназский",
       "sepharade": "Сефардский",
       "habad": "Хабад"
+    }
+  },
+  "minyanim": {
+    "title": "Миньяны",
+    "subtitle": "Сейчас рядом · ваша история",
+    "mapCaption": "Только миньяны · нажмите, чтобы открыть карту",
+    "within1km": "В радиусе 1 км · никогда не показываются на карте",
+    "fewerThan3Title": "Меньше 3",
+    "fewerThan3Sub": "человек рядом с вами · в радиусе 1 км",
+    "inviteHint": "Больше людей — больше миньянов",
+    "inviteFriends": "Пригласить друзей",
+    "joinNow": "Присоединиться сейчас",
+    "live": "Сейчас",
+    "noMinyanTitle": "Сейчас рядом нет миньяна",
+    "noMinyanSub": "Начните сами — люди рядом с включёнными оповещениями получат уведомление.",
+    "notifyMe": "Уведомить меня",
+    "alertsOn": "Оповещения включены",
+    "alertsOnToast": "Вы получите уведомление, когда рядом начнётся миньян.",
+    "alertsError": "Не удалось включить оповещения. Попробуйте позже.",
+    "startMinyan": "Начать миньян",
+    "enableLocation": "Включите геолокацию, чтобы видеть миньяны рядом",
+    "history": "Ваша история",
+    "statJoined": "Участий: {{count}}",
+    "statReached": "Собрано: {{count}}",
+    "statMonth": "В этом месяце: {{count}}",
+    "statSince": "с {{date}}",
+    "noHistoryTitle": "Истории пока нет",
+    "noHistorySub": "Здесь появится каждый миньян, к которому вы присоединитесь, и собрался ли он.",
+    "showMore": "Показать ещё",
+    "kind": {
+      "street": "Улица",
+      "scheduled": "Запланирован",
+      "stay": "Поездка"
+    },
+    "detail": {
+      "kindMinyan": {
+        "street": "Уличный миньян",
+        "scheduled": "Запланированный миньян",
+        "stay": "Миньян в поездке"
+      },
+      "reached": "Собрался",
+      "notReached": "Не собрался",
+      "reachedTitle": "Собрался — миньян был полным",
+      "notReachedTitle": "Не собрался — пришло {{count}} из 10",
+      "place": "Место",
+      "near": "Рядом с: {{city}}",
+      "type": "Тип",
+      "you": "Вы",
+      "roleCreator": "Начат вами",
+      "roleParticipant": "Вы присоединились",
+      "time": "Время",
+      "finalCount": "Итого",
+      "notFound": "Эта запись больше недоступна."
     }
   }
 }

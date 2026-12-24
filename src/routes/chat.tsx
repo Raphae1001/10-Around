@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MobileFrame } from "@/components/MobileFrame";
-import { ScreenHeader } from "@/components/ui-bits";
+import { ScreenHeader, btn } from "@/components/ui-bits";
 import { Ban, Flag, Loader2, Send } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -250,22 +250,22 @@ function ChatPage() {
                   {!mine && (
                     <div className="flex items-center justify-between gap-2 mb-0.5">
                       <div className="text-[11px] font-semibold text-muted-foreground">{name}</div>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => setBlockTarget(m)}
-                          className="p-0.5 rounded text-muted-foreground/70 hover:text-urgent"
+                          className="relative -my-1 h-6 w-6 flex items-center justify-center rounded-full text-muted-foreground/70 hover:text-destructive after:absolute after:-inset-2.5"
                           aria-label={t("chats.block")}
                         >
-                          <Ban className="h-3 w-3" />
+                          <Ban className="h-3.5 w-3.5" />
                         </button>
                         <button
                           type="button"
                           onClick={() => setReportTarget(m)}
-                          className="p-0.5 rounded text-muted-foreground/70 hover:text-urgent"
+                          className="relative -my-1 h-6 w-6 flex items-center justify-center rounded-full text-muted-foreground/70 hover:text-destructive after:absolute after:-inset-2.5"
                           aria-label={t("chats.report")}
                         >
-                          <Flag className="h-3 w-3" />
+                          <Flag className="h-3.5 w-3.5" />
                         </button>
                       </div>
                     </div>
@@ -304,7 +304,7 @@ function ChatPage() {
         <button
           onClick={() => void send()}
           disabled={sending || !text.trim()}
-          className="h-10 w-10 rounded-full gold-gradient text-gold-foreground flex items-center justify-center shrink-0 disabled:opacity-40 active:scale-95 transition-transform"
+          className={btn("primary", "icon")}
           aria-label={t("chats.send")}
         >
           {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
@@ -317,18 +317,18 @@ function ChatPage() {
             <AlertDialogTitle>{t("chats.reportTitle")}</AlertDialogTitle>
             <AlertDialogDescription>{t("chats.reportBody")}</AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter className="flex-col gap-2 sm:flex-col">
+          <AlertDialogFooter>
             <AlertDialogAction
               disabled={reporting}
               onClick={(e) => {
                 e.preventDefault();
                 void submitReport();
               }}
-              className="w-full bg-urgent text-white hover:bg-urgent/90"
+              className={btn("destructive", "md", "w-full")}
             >
               {reporting ? <Loader2 className="h-4 w-4 animate-spin" /> : t("chats.reportConfirm")}
             </AlertDialogAction>
-            <AlertDialogCancel className="w-full mt-0">{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -339,18 +339,18 @@ function ChatPage() {
             <AlertDialogTitle>{t("chats.blockTitle")}</AlertDialogTitle>
             <AlertDialogDescription>{t("chats.blockBody")}</AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter className="flex-col gap-2 sm:flex-col">
+          <AlertDialogFooter>
             <AlertDialogAction
               disabled={blocking}
               onClick={(e) => {
                 e.preventDefault();
                 void submitBlock();
               }}
-              className="w-full bg-urgent text-white hover:bg-urgent/90"
+              className={btn("destructive", "md", "w-full")}
             >
               {blocking ? <Loader2 className="h-4 w-4 animate-spin" /> : t("chats.blockConfirm")}
             </AlertDialogAction>
-            <AlertDialogCancel className="w-full mt-0">{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

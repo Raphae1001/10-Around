@@ -4,7 +4,8 @@
     "map": "מאַפּע",
     "planned": "פּלאַנירט",
     "create": "איצט",
-    "profile": "פּראָפֿיל"
+    "profile": "פּראָפֿיל",
+    "minyanim": "מנינים"
   },
   "common": {
     "back": "צוריק",
@@ -145,7 +146,26 @@
     },
     "joinConflict": "איר זענט שוין פֿאַרשריבן צו אַ מנין אין {{time}}",
     "joinConflictToast": "איר זענט שוין פֿאַרשריבן צו אַן אַנדער מנין וואָס הייבט זיך אָן אין 30 מינוט אַרום.",
-    "joinError": "פֿאַרשרײַבן האָט נישט געקלאַפּט"
+    "joinError": "פֿאַרשרײַבן האָט נישט געקלאַפּט",
+    "v2": {
+      "peopleAround_one": "מענטש אַרום דיר",
+      "peopleAround_other": "מענטשן אַרום דיר",
+      "fewerThan3": "ווייניקער ווי 3 מענטשן אַרום דיר",
+      "countOnly": "נאָר אַ צאָל — ערטער ווערן קיינמאָל נישט געוויזן",
+      "minyanimToJoin_one": "{{count}} מנין צו זיך אָנשליסן לעבן דיר",
+      "minyanimToJoin_other": "{{count}} מנינים צו זיך אָנשליסן לעבן דיר",
+      "seeAll": "זע אַלץ",
+      "noneNearby": "קיין מנין נישטאָ לעבן דיר יעצט",
+      "startHere": "אָנהייבן אַ מנין דאָ",
+      "live": "לעבעדיק",
+      "collapse": "באַהאַלטן די טאַוול",
+      "expand": "ווייזן די טאַוול"
+    },
+    "inMin": "אין {{count}} מינ׳",
+    "inHour": "אין {{count}} שעה",
+    "startingNow": "הייבט זיך איצט אָן",
+    "startedAgo": "אָנגעהויבן מיט {{count}} מינ׳ צוריק",
+    "startedAgoHour": "אָנגעהויבן מיט {{count}} שעה צוריק"
   },
   "planned": {
     "title": "פּלאַנירט",
@@ -194,7 +214,7 @@
     "blockedToast": "באַניצער בלאָקירט",
     "blockError": "מ׳האָט נישט געקענט דערנײַען די בלאָקירטע באַניצער",
     "blockedUserFallback": "בלאָקירטער באַניצער · {{date}}",
-    "contentNotAllowed": "This message contains content that is not allowed by our Terms."
+    "contentNotAllowed": "די מעלדונג אנטהאַלט אינהאַלט וואָס אונדזערע באַדינגונגען דערלויבן נישט."
   },
   "createScheduled": {
     "title": "פּלאַנירן אַ מנין",
@@ -396,7 +416,13 @@
     "firstName": "פֿאָרנאָמען",
     "lastName": "פֿאַמיליע־נאָמען",
     "nameRequired": "פֿאָרנאָמען און פֿאַמיליע־נאָמען זענען פֿאַרלאַנגט",
-    "nameSaveError": "מען האָט ניט געקענט אויפֿהיטן דעם נאָמען"
+    "nameSaveError": "מען האָט ניט געקענט אויפֿהיטן דעם נאָמען",
+    "invite": {
+      "title": "פֿאַרבעט פֿרײַנד",
+      "subtitle": "מער מענטשן אַרום דיר = מער מנינים",
+      "shareText": "קום צו מיר אויף 10 Around — געפֿין אָדער אָנהייבן אַ מנין לעבן דיר: {{url}}"
+    },
+    "signOutHintRegistered": "דו קענסט זיך ווידער אַרײַנלאָגירן ווען עס איז."
   },
   "notifications": {
     "title": "מעלדונגען",
@@ -460,7 +486,8 @@
     "back": "צוריק צום מנין",
     "messageHeader": "דרינגענד — מנין דאַרף באַטייליקטע",
     "messageStatus": "סטאַטוס: 9/10 — נאָר 1 מענטש פֿעלט נאָך",
-    "messageCta": "באַשטעטיקט באַטייליקונג באַלד דורך 10 Around"
+    "messageCta": "באַשטעטיקט באַטייליקונג באַלד דורך 10 Around",
+    "messageAt": "אום"
   },
   "success": {
     "confirmed": "מנין באַשטעטיקט",
@@ -623,10 +650,25 @@
     "decisionCancel": "אָפּזאָגן דעם מנין",
     "decisionYesOk": "דער מנין איז באַשטעטיקט!",
     "decisionPendingOther": "וואַרטנדיק אויף דעם אָרגאַניזאַטאָר'ס באַשלוס",
-    "reportMinyan": "Report this minyan",
-    "blockOrganizer": "Block organizer",
-    "reportMinyanTitle": "Report this minyan?",
-    "reportMinyanBody": "We’ll review it and take action if it violates community guidelines. The organizer won’t be notified that you reported them."
+    "reportMinyan": "מעלדן דעם מנין",
+    "blockOrganizer": "בלאָקירן דעם אָרגאַניזאַטאָר",
+    "reportMinyanTitle": "מעלדן דעם מנין?",
+    "reportMinyanBody": "מיר וועלן עס דורכקוקן און האַנדלען אויב עס ברעכט די קהילה־כּללים. דער אָרגאַניזאַטאָר וועט נישט וויסן אַז איר האָט געמעלדן.",
+    "missingSheet": {
+      "title": "עס פֿעלן {{count}} מענטשן — טייל איצט",
+      "title_one": "עס פֿעלט {{count}} מענטש — טייל איצט",
+      "title_other": "עס פֿעלן {{count}} מענטשן — טייל איצט",
+      "body": "דו ביסט דערין. שיק דעם לינק צו פֿרײַנד אין דער געגנט — זיי זעען די תּפֿילה, די צײַט און די שטאָט, און קענען זיך אָנשליסן מיט איין דריק.",
+      "joined": "{{count}} פֿון {{total}} זענען דערין",
+      "shareNow": "טייל איצט",
+      "notNow": "נישט איצט"
+    },
+    "calendar": {
+      "add": "צולייגן צום קאַלענדאַר",
+      "eventTitle": "{{prayer}} — 10 Around",
+      "eventDescription": "געפּלאַנטער מנין אויף 10 Around",
+      "error": "מען האָט נישט געקענט עפֿענען דעם קאַלענדאַר. פּרוּווט נאָך אַ מאָל."
+    }
   },
   "kaddish": {
     "title": "בעטן אַ מנין פֿאַר קדיש",
@@ -873,6 +915,59 @@
       "ashkenaze": "אַשכּנז",
       "sepharade": "ספֿרד",
       "habad": "חב״ד"
+    }
+  },
+  "minyanim": {
+    "title": "מנינים",
+    "subtitle": "לעבעדיק אַרום דיר · דײַן געשיכטע",
+    "mapCaption": "נאָר מנינים · דריק צו עפֿענען די מאַפּע",
+    "within1km": "אין 1 ק״מ · קיינמאָל נישט געוויזן אויף דער מאַפּע",
+    "fewerThan3Title": "ווייניקער ווי 3",
+    "fewerThan3Sub": "מענטשן אַרום דיר · אין 1 ק״מ",
+    "inviteHint": "מער מענטשן = מער מנינים",
+    "inviteFriends": "פֿאַרבעטן פֿרײַנד",
+    "joinNow": "שליס זיך אָן יעצט",
+    "live": "לעבעדיק",
+    "noMinyanTitle": "קיין מנין נישטאָ אַרום דיר יעצט",
+    "noMinyanSub": "הייב אָן איינעם — מענטשן לעבן דיר מיט אָנגעצונדענע אַלערטן באַקומען אַ מעלדונג.",
+    "notifyMe": "לאָז מיך וויסן",
+    "alertsOn": "אַלערטן אָנגעצונדן",
+    "alertsOnToast": "דו וועסט באַקומען אַ מעלדונג ווען אַ מנין הייבט זיך אָן לעבן דיר.",
+    "alertsError": "מע האָט נישט געקענט אָנצינדן די אַלערטן. פּרוּווט שפּעטער.",
+    "startMinyan": "אָנהייבן אַ מנין",
+    "enableLocation": "צינד אָן דעם אָרט צו זען מנינים אַרום דיר",
+    "history": "דײַן געשיכטע",
+    "statJoined": "{{count}} אָנגעשלאָסן",
+    "statReached": "{{count}} דערגרייכט",
+    "statMonth": "{{count}} דעם חודש",
+    "statSince": "זינט {{date}}",
+    "noHistoryTitle": "נאָך קיין געשיכטע",
+    "noHistorySub": "יעדער מנין וואָס דו שליסט זיך אָן ווערט דאָ געוויזן, מיט צי עס האָט דערגרייכט 10.",
+    "showMore": "ווייזן מער",
+    "kind": {
+      "street": "גאַס",
+      "scheduled": "פּלאַנירט",
+      "stay": "אויפֿנטהאַלט"
+    },
+    "detail": {
+      "kindMinyan": {
+        "street": "גאַס־מנין",
+        "scheduled": "פּלאַנירטער מנין",
+        "stay": "אויפֿנטהאַלט־מנין"
+      },
+      "reached": "דערגרייכט",
+      "notReached": "נישט דערגרייכט",
+      "reachedTitle": "דערגרייכט — דער מנין איז געווען פֿול",
+      "notReachedTitle": "נישט דערגרייכט — {{count}} פֿון 10 זענען געקומען",
+      "place": "אָרט",
+      "near": "לעבן {{city}}",
+      "type": "סאָרט",
+      "you": "דו",
+      "roleCreator": "אָנגעהויבן פֿון דיר",
+      "roleParticipant": "אָנגעשלאָסן",
+      "time": "צײַט",
+      "finalCount": "לעצטע צאָל",
+      "notFound": "דער אײַנטראָג איז מער נישט פֿאַראַן."
     }
   }
 }

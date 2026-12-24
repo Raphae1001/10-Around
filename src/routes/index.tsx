@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { MapPin, ArrowRight } from "lucide-react";
 import { Trans, useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
-import { BRAND_BLUE, BRAND_TEXT, BRAND_TEXT_SOFT, BRAND_HALO, BRAND_SHADOW } from "@/lib/brand";
+import { btn } from "@/components/ui-bits";
+import { BRAND_BLUE, BRAND_TEXT, BRAND_TEXT_SOFT, BRAND_HALO } from "@/lib/brand";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -101,18 +102,18 @@ function Splash() {
           </div>
         </div>
 
-        <div className="px-6 pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+1rem))] space-y-3 relative">
+        <div className="px-4 pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+1rem))] space-y-2 relative">
           <Link
             to="/onboarding"
-            className="flex items-center justify-center gap-2 w-full h-14 text-white font-semibold rounded-2xl"
-            style={{ backgroundColor: BRAND_BLUE, boxShadow: BRAND_SHADOW }}
+            className={btn("primary", "lg", "w-full text-white")}
+            style={{ backgroundColor: BRAND_BLUE }}
           >
             {t("splash.begin")}
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             to="/auth"
-            className="block text-center text-sm py-2"
+            className={btn("ghost", "md", "w-full")}
             style={{ color: BRAND_TEXT_SOFT }}
           >
             {t("splash.haveAccount")}

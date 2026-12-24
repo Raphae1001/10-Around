@@ -37,7 +37,7 @@ function Support() {
     <MobileFrame showLegal={false}>
       <ScreenHeader title={t("support.title")} subtitle={t("support.subtitle")} back />
 
-      <div className="px-5 pb-8 space-y-4">
+      <div className="px-4 pb-8 space-y-4">
         <div className="flex items-center gap-3">
           <div className="h-12 w-12 rounded-2xl gold-gradient text-gold-foreground flex items-center justify-center shrink-0">
             <LifeBuoy className="h-6 w-6" />
@@ -128,11 +128,11 @@ function Support() {
           </p>
         </Card>
 
-        <div className="pt-4 flex justify-center gap-4 text-xs text-muted-foreground">
-          <Link to="/privacy" className="underline">
+        <div className="pt-2 flex justify-center gap-2 text-xs text-muted-foreground">
+          <Link to="/privacy" className="inline-flex h-11 items-center px-2 underline">
             {t("common.privacy")}
           </Link>
-          <Link to="/terms" className="underline">
+          <Link to="/terms" className="inline-flex h-11 items-center px-2 underline">
             {t("common.terms")}
           </Link>
         </div>

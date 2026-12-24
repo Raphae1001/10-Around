@@ -13,12 +13,16 @@
  * what the RLS fix in 20260726121500_close_world_read_rls.sql just closed.
  */
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Users, Download } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Users, Download, CalendarPlus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { appOrigin } from "@/lib/share";
 import { Logo } from "@/components/Logo";
 import { BRAND_BLUE, BRAND_TEXT, BRAND_TEXT_SOFT } from "@/lib/brand";
 import { QUORUM_SIZE } from "@/lib/constants";
+import { btn } from "@/components/ui-bits";
+import { icsFromHash, openIcsInBrowser } from "@/lib/calendar";
 
 type PublicSummary = {
   id: string;
@@ -30,6 +34,8 @@ type PublicSummary = {
   confirmed_at: string | null;
   is_live: boolean;
   expires_at: string;
+  /** IANA zone of the minyan, if the RPC exposes it (optional — no time shown otherwise). */
+  time_zone?: string | null;
 } | null;
 
 const PRAYER_LABEL: Record<string, string> = {
@@ -42,6 +48,36 @@ const PRAYER_LABEL: Record<string, string> = {
 
 const NEEDED = QUORUM_SIZE;
 
+function dayKey(d: Date, timeZone: string): string {
+  return d.toLocaleDateString("en-CA", { timeZone });
+}
+
+/**
+ * "Live now" / "Today 13:30" / "Tomorrow 07:00" / "Fri 13:30" in the minyan's
+ * own time zone. Rendered server-side for crawlers, so without a known zone
+ * we show no clock time rather than a wrong one.
+ */
+function whenLabel(m: NonNullable<PublicSummary>): string | null {
+  if (!m.scheduled_at) return m.is_live ? "Live now" : null;
+  const tz = m.time_zone;
+  if (!tz) return null;
+  try {
+    const at = new Date(m.scheduled_at);
+    const now = new Date();
+    const time = at.toLocaleTimeString("en-GB", {
+      timeZone: tz,
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    if (dayKey(at, tz) === dayKey(now, tz)) return `Today ${time}`;
+    if (dayKey(at, tz) === dayKey(new Date(now.getTime() + 86_400_000), tz))
+      return `Tomorrow ${time}`;
+    return `${at.toLocaleDateString("en-GB", { timeZone: tz, weekday: "short" })} ${time}`;
+  } catch {
+    return null;
+  }
+}
+
 export const Route = createFileRoute("/minyan_/$id")({
   ssr: true,
   loader: async ({ params }): Promise<PublicSummary> => {
@@ -51,16 +87,30 @@ export const Route = createFileRoute("/minyan_/$id")({
   head: ({ loaderData, params }) => {
     const m = loaderData;
     const url = `${appOrigin()}/minyan/${params.id}`;
+    const image = `${appOrigin()}/og/og-minyan.png`;
+    const imageMeta = [
+      { property: "og:image", content: image },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "10 Around — minyan forming" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: image },
+    ];
     if (!m) {
       return {
         meta: [
           { title: "Minyan — 10 Around" },
           { name: "description", content: "Join a minyan on 10 Around." },
+          { property: "og:url", content: url },
+          ...imageMeta,
         ],
       };
     }
     const prayerLabel = PRAYER_LABEL[m.prayer] ?? "Minyan";
-    const title = `${m.present_count}/${NEEDED} · ${prayerLabel}${m.city ? " · " + m.city : ""}`;
+    // City only — never the street or neighborhood (privacy).
+    const title = [`${m.present_count}/${NEEDED}`, prayerLabel, whenLabel(m), m.city]
+      .filter(Boolean)
+      .join(" · ");
     const description = m.confirmed_at
       ? "This minyan is confirmed — join now on 10 Around."
       : `${m.present_count}/${NEEDED} confirmed so far — help make the minyan on 10 Around.`;
@@ -71,8 +121,7 @@ export const Route = createFileRoute("/minyan_/$id")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:url", content: url },
-        { property: "og:image", content: `${appOrigin()}/icon-512.png` },
-        { name: "twitter:card", content: "summary_large_image" },
+        ...imageMeta,
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: description },
       ],
@@ -81,9 +130,38 @@ export const Route = createFileRoute("/minyan_/$id")({
   component: PublicMinyanPage,
 });
 
+/**
+ * "Add to calendar" hand-off from the native app (see lib/calendar.ts): the
+ * .ics arrives in the URL fragment, which never reaches the server.
+ */
+function useIcsFromHash(): string | null {
+  const [ics, setIcs] = useState<string | null>(null);
+  useEffect(() => {
+    const found = icsFromHash(window.location.hash);
+    if (!found) return;
+    setIcs(found);
+    openIcsInBrowser(found);
+  }, []);
+  return ics;
+}
+
+function CalendarHandoff({ ics }: { ics: string }) {
+  const { t } = useTranslation();
+  return (
+    <button
+      type="button"
+      onClick={() => openIcsInBrowser(ics)}
+      className={btn("primary", "lg", "mt-8 w-full max-w-xs")}
+    >
+      <CalendarPlus /> {t("minyan.calendar.add")}
+    </button>
+  );
+}
+
 function PublicMinyanPage() {
   const m = Route.useLoaderData();
   const { id } = Route.useParams();
+  const ics = useIcsFromHash();
 
   if (!m) {
     return (
@@ -92,7 +170,8 @@ function PublicMinyanPage() {
         <h1 className="font-semibold text-xl mt-6" style={{ color: BRAND_TEXT }}>
           This minyan is no longer available.
         </h1>
-        <Link to="/" className="mt-6 text-sm underline" style={{ color: BRAND_BLUE }}>
+        {ics && <CalendarHandoff ics={ics} />}
+        <Link to="/" className={btn("tertiary", "md", "mt-4")}>
           Open 10 Around
         </Link>
       </div>
@@ -105,7 +184,7 @@ function PublicMinyanPage() {
   const inAppUrl = `/minyan?id=${encodeURIComponent(id)}`;
 
   return (
-    <div className="min-h-dvh w-full flex flex-col items-center px-6 pt-[max(3.5rem,calc(env(safe-area-inset-top)+1rem))] pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+1rem))] text-center bg-background">
+    <div className="min-h-dvh w-full flex flex-col items-center px-4 pt-[max(3.5rem,calc(env(safe-area-inset-top)+1rem))] pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+1rem))] text-center bg-background">
       <Logo size={56} />
 
       <div
@@ -134,15 +213,19 @@ function PublicMinyanPage() {
         {count} {count === 1 ? "person" : "people"}
       </div>
 
+      {ics && <CalendarHandoff ics={ics} />}
       <a
         href={inAppUrl}
-        className="mt-10 w-full max-w-xs flex items-center justify-center gap-2 rounded-2xl py-4 font-semibold text-white shadow-lift"
-        style={{ backgroundColor: BRAND_BLUE }}
+        className={btn(
+          ics ? "secondary" : "primary",
+          "lg",
+          `${ics ? "mt-2" : "mt-10"} w-full max-w-xs`,
+        )}
       >
-        <Download className="h-4 w-4" />
+        <Download />
         Open in 10 Around
       </a>
-      <Link to="/" className="mt-4 text-xs underline" style={{ color: BRAND_TEXT_SOFT }}>
+      <Link to="/" className={btn("tertiary", "sm", "mt-2 text-ink-soft")}>
         Don't have the app? Get 10 Around
       </Link>
     </div>

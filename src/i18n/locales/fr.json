@@ -4,7 +4,8 @@
     "map": "Carte",
     "planned": "Planifié",
     "create": "Maintenant",
-    "profile": "Profil"
+    "profile": "Profil",
+    "minyanim": "Minyanim"
   },
   "common": {
     "back": "Retour",
@@ -110,7 +111,8 @@
       "emptySubtitle": "Personne autour pour l'instant — lance un minyan",
       "openList": "Voir les minyanim proches",
       "minyanimNearby_one": "{{count}} minyan près de vous",
-      "minyanimNearby_other": "{{count}} minyanim près de vous"
+      "minyanimNearby_other": "{{count}} minyanim près de vous",
+      "minyanimNearby_many": "{{count}} minyanim près de vous"
     },
     "recenter": "Recentrer sur moi",
     "tapGps": "Toucher pour activer le GPS",
@@ -145,7 +147,28 @@
     },
     "joinConflict": "Déjà inscrit à un minyan à {{time}}",
     "joinConflictToast": "Vous êtes déjà inscrit à un autre minyan qui commence dans les 30 minutes.",
-    "joinError": "Inscription impossible"
+    "joinError": "Inscription impossible",
+    "v2": {
+      "peopleAround_one": "personne autour de vous",
+      "peopleAround_other": "personnes autour de vous",
+      "fewerThan3": "Moins de 3 personnes autour de vous",
+      "countOnly": "Nombre seulement — aucune position n'est affichée",
+      "minyanimToJoin_one": "{{count}} minyan à rejoindre près de vous",
+      "minyanimToJoin_other": "{{count}} minyanim à rejoindre près de vous",
+      "seeAll": "Tout voir",
+      "noneNearby": "Aucun minyan à proximité pour le moment",
+      "startHere": "Lancer un minyan ici",
+      "live": "en direct",
+      "collapse": "Masquer le panneau",
+      "expand": "Afficher le panneau",
+      "minyanimToJoin_many": "{{count}} minyanim à rejoindre près de vous",
+      "peopleAround_many": "personnes autour de vous"
+    },
+    "inMin": "dans {{count}} min",
+    "inHour": "dans {{count}} h",
+    "startingNow": "commence maintenant",
+    "startedAgo": "commencé il y a {{count}} min",
+    "startedAgoHour": "commencé il y a {{count}} h"
   },
   "planned": {
     "title": "Planifié",
@@ -194,7 +217,8 @@
     "blockedToast": "Utilisateur bloqué",
     "blockError": "Impossible de mettre à jour les utilisateurs bloqués",
     "blockedUserFallback": "Utilisateur bloqué · {{date}}",
-    "contentNotAllowed": "Ce message contient un contenu interdit par nos Conditions."
+    "contentNotAllowed": "Ce message contient un contenu interdit par nos Conditions.",
+    "peerCount_many": "{{count}} personnes"
   },
   "createScheduled": {
     "title": "Planifier un minyan",
@@ -250,7 +274,10 @@
     "hourAgo_other": "il y a {{count}} h",
     "dayAgo_one": "il y a {{count}} j",
     "dayAgo_other": "il y a {{count}} j",
-    "unknown": "—"
+    "unknown": "—",
+    "minAgo_many": "il y a {{count}} min",
+    "hourAgo_many": "il y a {{count}} h",
+    "dayAgo_many": "il y a {{count}} j"
   },
   "ctx": {
     "Street": "Rue",
@@ -327,7 +354,8 @@
       "body": "Le lieu de ce minyan ou de ce voyage — votre position actuelle ou l'adresse choisie — sera visible par les personnes proches pour qu'elles puissent vous rejoindre. Votre position n'est pas suivie ensuite. Si vous choisissez « Ne pas publier », rien n'est publié : personne à proximité ne verra ce minyan ni ne pourra le rejoindre.",
       "confirm": "Afficher sur la carte",
       "cancel": "Ne pas publier"
-    }
+    },
+    "howMany_many": "Je suis avec {{count}} personnes"
   },
   "onboarding": {
     "welcome": "Bienvenue",
@@ -395,7 +423,13 @@
     "firstName": "Prénom",
     "lastName": "Nom",
     "nameRequired": "Le prénom et le nom sont requis",
-    "nameSaveError": "Impossible d'enregistrer le nom"
+    "nameSaveError": "Impossible d'enregistrer le nom",
+    "invite": {
+      "title": "Inviter des amis",
+      "subtitle": "Plus de monde autour de toi = plus de minyanim",
+      "shareText": "Rejoins-moi sur 10 Around — trouve ou lance un minyan autour de toi : {{url}}"
+    },
+    "signOutHintRegistered": "Tu peux te reconnecter à tout moment."
   },
   "notifications": {
     "title": "Alertes",
@@ -459,7 +493,8 @@
     "back": "Retour au minyan",
     "messageHeader": "URGENT — Le minyan a besoin de participants",
     "messageStatus": "Statut : 9/10 — Plus qu'une personne",
-    "messageCta": "Confirme ta présence instantanément via 10 Around"
+    "messageCta": "Confirme ta présence instantanément via 10 Around",
+    "messageAt": "à"
   },
   "success": {
     "confirmed": "Minyan confirmé",
@@ -625,7 +660,23 @@
     "reportMinyan": "Signaler ce minyan",
     "blockOrganizer": "Bloquer l’organisateur",
     "reportMinyanTitle": "Signaler ce minyan ?",
-    "reportMinyanBody": "Nous l’examinerons et agirons s’il enfreint les règles de la communauté. L’organisateur ne sera pas informé de votre signalement."
+    "reportMinyanBody": "Nous l’examinerons et agirons s’il enfreint les règles de la communauté. L’organisateur ne sera pas informé de votre signalement.",
+    "missingSheet": {
+      "title": "Il manque {{count}} personnes — partage maintenant",
+      "title_one": "Il manque {{count}} personne — partage maintenant",
+      "title_other": "Il manque {{count}} personnes — partage maintenant",
+      "body": "Tu es inscrit. Envoie le lien à des amis proches — ils voient la prière, l'heure et la ville, et peuvent rejoindre en un geste.",
+      "joined": "{{count}} sur {{total}} inscrits",
+      "shareNow": "Partager maintenant",
+      "notNow": "Plus tard",
+      "title_many": "Il manque {{count}} personnes — partage maintenant"
+    },
+    "calendar": {
+      "add": "Ajouter au calendrier",
+      "eventTitle": "{{prayer}} — 10 Around",
+      "eventDescription": "Minyan planifié sur 10 Around",
+      "error": "Impossible d'ouvrir ton calendrier. Réessaie."
+    }
   },
   "kaddish": {
     "title": "Demander un minyan pour Kaddish",
@@ -872,6 +923,59 @@
       "ashkenaze": "Achkénaze",
       "sepharade": "Séfarade",
       "habad": "Habad"
+    }
+  },
+  "minyanim": {
+    "title": "Minyanim",
+    "subtitle": "En direct autour de vous · votre historique",
+    "mapCaption": "Minyanim uniquement · touchez pour ouvrir la carte",
+    "within1km": "Dans un rayon de 1 km · jamais affichées sur la carte",
+    "fewerThan3Title": "Moins de 3",
+    "fewerThan3Sub": "personnes autour de vous · dans un rayon de 1 km",
+    "inviteHint": "Plus de monde = plus de minyanim",
+    "inviteFriends": "Inviter des amis",
+    "joinNow": "Rejoindre maintenant",
+    "live": "En direct",
+    "noMinyanTitle": "Aucun minyan autour de vous pour le moment",
+    "noMinyanSub": "Lancez-en un — les personnes à proximité ayant activé les alertes sont prévenues.",
+    "notifyMe": "Me prévenir",
+    "alertsOn": "Alertes activées",
+    "alertsOnToast": "Vous serez prévenu quand un minyan commence près de vous.",
+    "alertsError": "Impossible d'activer les alertes. Réessayez plus tard.",
+    "startMinyan": "Lancer un minyan",
+    "enableLocation": "Activez la localisation pour voir les minyanim autour de vous",
+    "history": "Votre historique",
+    "statJoined": "{{count}} rejoints",
+    "statReached": "{{count}} atteints",
+    "statMonth": "{{count}} ce mois-ci",
+    "statSince": "depuis {{date}}",
+    "noHistoryTitle": "Pas encore d'historique",
+    "noHistorySub": "Chaque minyan rejoint apparaît ici, avec s'il a atteint 10.",
+    "showMore": "Afficher plus",
+    "kind": {
+      "street": "Rue",
+      "scheduled": "Planifié",
+      "stay": "Séjour"
+    },
+    "detail": {
+      "kindMinyan": {
+        "street": "Minyan de rue",
+        "scheduled": "Minyan planifié",
+        "stay": "Minyan de séjour"
+      },
+      "reached": "Atteint",
+      "notReached": "Non atteint",
+      "reachedTitle": "Atteint — le minyan était complet",
+      "notReachedTitle": "Non atteint — {{count}} sur 10 sont venus",
+      "place": "Lieu",
+      "near": "Près de {{city}}",
+      "type": "Type",
+      "you": "Vous",
+      "roleCreator": "Lancé par vous",
+      "roleParticipant": "Rejoint",
+      "time": "Heure",
+      "finalCount": "Nombre final",
+      "notFound": "Cet élément n'est plus disponible."
     }
   }
 }

@@ -5,30 +5,16 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
-import { EmptyState, LiveBadge } from "@/components/ui-bits";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+import { EmptyState, LiveBadge, btn } from "@/components/ui-bits";
 import { MapPin, Users, Sunrise, Sun, Moon, Check, Loader2, Navigation } from "lucide-react";
-import { tapLight, tapMedium, successHaptic } from "@/lib/haptics";
-import { joinMinyan, useNearbyMinyanim, type MinyanRow } from "@/hooks/use-minyanim";
+import { tapLight, tapMedium } from "@/lib/haptics";
+import { useNearbyMinyanim, type MinyanRow } from "@/hooks/use-minyanim";
 import type { GeoPosition } from "@/hooks/use-geolocation";
 import { openDirections } from "@/lib/directions";
-import { downloadIcs } from "@/lib/native";
 import { QUORUM_SIZE } from "@/lib/constants";
 import { isNearbySoon, minyanStartMs } from "@/lib/minyan-live";
-import { findJoinConflict, isJoinSpacingError } from "@/lib/join-rules";
+import { useJoinFlow } from "@/components/minyanim/useJoinFlow";
 import { useBlockedUsers } from "@/hooks/use-blocked-users";
-import { useMyRegistrations } from "@/hooks/use-my-registrations";
-import { supabase } from "@/integrations/supabase/client";
 
 type Props = {
   position: GeoPosition | null;
@@ -39,7 +25,6 @@ export function HomeNearbyList({ position, userId }: Props) {
   const { t } = useTranslation();
   const { data: allMinyanim, loading, refresh } = useNearbyMinyanim(position, 5000);
   const { blockedIds } = useBlockedUsers(userId);
-  const { registrations, refresh: refreshRegistrations } = useMyRegistrations(userId);
   const [nowMs, setNowMs] = useState(() => Date.now());
   useEffect(() => {
     const i = setInterval(() => setNowMs(Date.now()), 30_000);
@@ -55,52 +40,12 @@ export function HomeNearbyList({ position, userId }: Props) {
         : [],
     [allMinyanim, position, nowMs, blockedIds],
   );
-  const [pending, setPending] = useState<MinyanRow | null>(null);
-  const [justJoined, setJustJoined] = useState<MinyanRow | null>(null);
-  const [joinedIds, setJoinedIds] = useState<Set<string>>(new Set());
+  const { requestJoin, joinedIds, conflictFor, dialogs } = useJoinFlow(userId, minyanim);
   const [pullDistance, setPullDistance] = useState(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const touchStartY = useRef(-1);
   const PULL_THRESHOLD = 64;
-
-  useEffect(() => {
-    supabase
-      .from("minyan_participants")
-      .select("minyan_id")
-      .eq("user_id", userId)
-      .then(({ data }) => {
-        if (data) setJoinedIds(new Set(data.map((r) => r.minyan_id)));
-      });
-  }, [userId, minyanim]);
-
-  const confirmJoin = async (readyNow: boolean) => {
-    if (!pending) return;
-    const { error } = await joinMinyan(pending.id, userId, readyNow);
-    if (error) {
-      if (isJoinSpacingError(error.message)) {
-        toast.error(t("home.joinConflictToast"));
-        void refreshRegistrations();
-      } else {
-        toast.error(t("home.joinError"), { description: error.message });
-      }
-    } else {
-      void refreshRegistrations();
-      void successHaptic();
-      toast.success(t("home.youreIn"), { description: pending.address ?? "" });
-      const start = pending.scheduled_at ? new Date(pending.scheduled_at) : new Date();
-      downloadIcs({
-        title: `Minyan · ${pending.prayer}`,
-        description: pending.message ?? "Minyan via 10 Around",
-        location: pending.address ?? undefined,
-        start,
-        durationMinutes: 20,
-      });
-      setJustJoined(pending);
-      setJoinedIds((s) => new Set(s).add(pending.id));
-    }
-    setPending(null);
-  };
 
   return (
     <div className="flex flex-col h-full min-h-0">
@@ -172,7 +117,8 @@ export function HomeNearbyList({ position, userId }: Props) {
                 </p>
                 <Link
                   to="/create"
-                  className="inline-block mt-1.5 text-[13px] font-semibold text-accent"
+                  search={{ from: "map" }}
+                  className={btn("tertiary", "sm", "-ms-2")}
                 >
                   {t("home.startCta")}
                 </Link>
@@ -187,12 +133,8 @@ export function HomeNearbyList({ position, userId }: Props) {
                 key={m.id}
                 m={m}
                 joined={joinedIds.has(m.id)}
-                conflict={
-                  joinedIds.has(m.id)
-                    ? null
-                    : findJoinConflict(registrations, m.id, minyanStartMs(m))
-                }
-                onJoinRequest={() => setPending(m)}
+                conflict={conflictFor(m)}
+                onJoinRequest={() => requestJoin(m)}
                 isLast={idx === minyanim.length - 1}
               />
             ))}
@@ -200,53 +142,7 @@ export function HomeNearbyList({ position, userId }: Props) {
         )}
       </div>
 
-      <AlertDialog open={!!pending} onOpenChange={(o) => !o && setPending(null)}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t("home.willYouShow")}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {pending &&
-                t("home.commitText", { prayer: pending.prayer, address: pending.address ?? "" })}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{t("home.notYet")}</AlertDialogCancel>
-            <AlertDialogAction onClick={() => confirmJoin(false)}>
-              {t("minyan.willWait")}
-            </AlertDialogAction>
-            <AlertDialogAction onClick={() => confirmJoin(true)}>
-              {t("minyan.readyNow")}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-
-      <AlertDialog open={!!justJoined} onOpenChange={(o) => !o && setJustJoined(null)}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t("home.wantDirections")}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {justJoined && t("home.openMapTo", { address: justJoined.address ?? "" })}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{t("common.later")}</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={() => {
-                if (justJoined)
-                  openDirections(
-                    justJoined.latitude,
-                    justJoined.longitude,
-                    justJoined.address ?? undefined,
-                  );
-                setJustJoined(null);
-              }}
-            >
-              {t("home.openDirections")}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      {dialogs}
     </div>
   );
 }
@@ -276,11 +172,12 @@ function NearbyRow({
   const PrayerIcon = m.prayer === "shacharit" ? Sunrise : m.prayer === "mincha" ? Sun : Moon;
   const scheduled = m.scheduled_at ? new Date(m.scheduled_at) : null;
   const [now, setNow] = useState(() => Date.now());
+  const hasSchedule = scheduled != null;
   useEffect(() => {
-    if (!scheduled) return;
+    if (!hasSchedule) return;
     const i = setInterval(() => setNow(Date.now()), 30_000);
     return () => clearInterval(i);
-  }, [scheduled?.getTime()]);
+  }, [hasSchedule]);
   const diffMin = scheduled ? Math.round((scheduled.getTime() - now) / 60000) : 0;
   const countdown = scheduled
     ? diffMin > 0
@@ -402,7 +299,11 @@ function NearbyRow({
           }}
           disabled={joined || !!conflict}
           aria-label={t("common.join")}
-          className={`h-9 px-3.5 rounded-full flex items-center justify-center gap-1 text-[13px] font-semibold transition-all active:scale-[0.97] shrink-0 ${joined ? "bg-success text-white" : conflict ? "bg-muted text-muted-foreground" : "bg-accent text-accent-foreground"}`}
+          className={btn(
+            "primary",
+            "sm",
+            `shrink-0 ${joined ? "bg-success text-white disabled:opacity-100" : ""}`,
+          )}
         >
           {joined ? <Check className="h-4 w-4" strokeWidth={2.8} /> : t("common.join")}
         </button>

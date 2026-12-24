@@ -4,7 +4,8 @@
     "map": "מפה",
     "planned": "מתוכנן",
     "create": "עכשיו",
-    "profile": "פרופיל"
+    "profile": "פרופיל",
+    "minyanim": "מניינים"
   },
   "common": {
     "back": "חזרה",
@@ -110,7 +111,8 @@
       "emptySubtitle": "אין אף אחד בסביבה עדיין — התחל מניין",
       "openList": "מניינים בקרבת מקום",
       "minyanimNearby_one": "מניין אחד קרוב אליכם",
-      "minyanimNearby_other": "{{count}} מניינים קרובים אליכם"
+      "minyanimNearby_other": "{{count}} מניינים קרובים אליכם",
+      "minyanimNearby_two": "שני מניינים קרובים אליכם"
     },
     "recenter": "מרכז עליי",
     "tapGps": "הקש להפעלת GPS",
@@ -145,7 +147,28 @@
     },
     "joinConflict": "כבר נרשמתם למניין בשעה {{time}}",
     "joinConflictToast": "כבר נרשמתם למניין אחר שמתחיל בתוך 30 דקות.",
-    "joinError": "ההרשמה נכשלה"
+    "joinError": "ההרשמה נכשלה",
+    "v2": {
+      "peopleAround_one": "אדם סביבך",
+      "peopleAround_other": "אנשים סביבך",
+      "fewerThan3": "פחות מ־3 אנשים סביבך",
+      "countOnly": "רק מספר — מיקומים לעולם אינם מוצגים",
+      "minyanimToJoin_one": "מניין אחד להצטרף אליו בקרבת מקום",
+      "minyanimToJoin_other": "{{count}} מניינים להצטרף אליהם בקרבת מקום",
+      "seeAll": "הצג הכול",
+      "noneNearby": "אין מניין בקרבת מקום כרגע",
+      "startHere": "התחל מניין כאן",
+      "live": "חי",
+      "collapse": "הסתר חלונית",
+      "expand": "הצג חלונית",
+      "minyanimToJoin_two": "שני מניינים להצטרף אליהם בקרבת מקום",
+      "peopleAround_two": "אנשים סביבך"
+    },
+    "inMin": "בעוד {{count}} דק׳",
+    "inHour": "בעוד {{count}} שע׳",
+    "startingNow": "מתחיל עכשיו",
+    "startedAgo": "התחיל לפני {{count}} דק׳",
+    "startedAgoHour": "התחיל לפני {{count}} שע׳"
   },
   "planned": {
     "title": "מתוכנן",
@@ -194,7 +217,8 @@
     "blockedToast": "המשתמש נחסם",
     "blockError": "לא ניתן היה לעדכן משתמשים חסומים",
     "blockedUserFallback": "משתמש חסום · {{date}}",
-    "contentNotAllowed": "This message contains content that is not allowed by our Terms."
+    "contentNotAllowed": "ההודעה מכילה תוכן שאינו מותר לפי התנאים שלנו.",
+    "peerCount_two": "{{count}} אנשים"
   },
   "createScheduled": {
     "title": "תכנון מניין",
@@ -252,7 +276,10 @@
     "hourAgo_other": "לפני {{count}} שעות",
     "dayAgo_one": "לפני יום",
     "dayAgo_other": "לפני {{count}} ימים",
-    "unknown": "—"
+    "unknown": "—",
+    "minAgo_two": "לפני {{count}} דקות",
+    "hourAgo_two": "לפני שעתיים",
+    "dayAgo_two": "לפני יומיים"
   },
   "ctx": {
     "Street": "רחוב",
@@ -396,7 +423,13 @@
     "firstName": "שם פרטי",
     "lastName": "שם משפחה",
     "nameRequired": "שם פרטי ושם משפחה נדרשים",
-    "nameSaveError": "לא ניתן לשמור את השם"
+    "nameSaveError": "לא ניתן לשמור את השם",
+    "invite": {
+      "title": "הזמנת חברים",
+      "subtitle": "יותר אנשים סביבך = יותר מניינים",
+      "shareText": "הצטרפו אליי ל-10 Around — מצאו או פתחו מניין לידכם: {{url}}"
+    },
+    "signOutHintRegistered": "אפשר להתחבר שוב בכל עת."
   },
   "notifications": {
     "title": "התראות",
@@ -460,7 +493,8 @@
     "back": "חזרה למניין",
     "messageHeader": "דחוף — המניין זקוק למשתתפים",
     "messageStatus": "סטטוס: 9/10 — חסר עוד אדם אחד",
-    "messageCta": "אשר נוכחות מיידית דרך 10 Around"
+    "messageCta": "אשר נוכחות מיידית דרך 10 Around",
+    "messageAt": "בשעה"
   },
   "success": {
     "confirmed": "המניין אושר",
@@ -623,10 +657,26 @@
     "decisionCancel": "בטל מניין",
     "decisionYesOk": "המניין אושר!",
     "decisionPendingOther": "ממתין להחלטת המארגן",
-    "reportMinyan": "Report this minyan",
-    "blockOrganizer": "Block organizer",
-    "reportMinyanTitle": "Report this minyan?",
-    "reportMinyanBody": "We’ll review it and take action if it violates community guidelines. The organizer won’t be notified that you reported them."
+    "reportMinyan": "דיווח על המניין",
+    "blockOrganizer": "חסימת המארגן",
+    "reportMinyanTitle": "לדווח על המניין?",
+    "reportMinyanBody": "נבדוק את הדיווח ונפעל אם הוא מפר את כללי הקהילה. המארגן לא יקבל הודעה על הדיווח שלך.",
+    "missingSheet": {
+      "title": "חסרים {{count}} אנשים — שתפו עכשיו",
+      "title_one": "חסר אדם אחד — שתפו עכשיו",
+      "title_two": "חסרים {{count}} אנשים — שתפו עכשיו",
+      "title_other": "חסרים {{count}} אנשים — שתפו עכשיו",
+      "body": "נרשמת. שלחו את הקישור לחברים בסביבה — הם יראו את התפילה, השעה והעיר, ויוכלו להצטרף בהקשה אחת.",
+      "joined": "{{count}} מתוך {{total}} הצטרפו",
+      "shareNow": "שתפו עכשיו",
+      "notNow": "לא עכשיו"
+    },
+    "calendar": {
+      "add": "הוספה ליומן",
+      "eventTitle": "{{prayer}} — 10 Around",
+      "eventDescription": "מניין מתוכנן ב-10 Around",
+      "error": "לא הצלחנו לפתוח את היומן. נסו שוב."
+    }
   },
   "kaddish": {
     "title": "בקש מניין לקדיש",
@@ -873,6 +923,59 @@
       "ashkenaze": "אשכנז",
       "sepharade": "ספרד",
       "habad": "חב״ד"
+    }
+  },
+  "minyanim": {
+    "title": "מניינים",
+    "subtitle": "בזמן אמת סביבך · ההיסטוריה שלך",
+    "mapCaption": "מניינים בלבד · הקש לפתיחת המפה",
+    "within1km": "בטווח 1 ק״מ · לעולם לא מוצגים במפה",
+    "fewerThan3Title": "פחות מ־3",
+    "fewerThan3Sub": "אנשים סביבך · בטווח 1 ק״מ",
+    "inviteHint": "יותר אנשים = יותר מניינים",
+    "inviteFriends": "הזמן חברים",
+    "joinNow": "הצטרף עכשיו",
+    "live": "חי",
+    "noMinyanTitle": "אין מניין סביבך כרגע",
+    "noMinyanSub": "התחילו אחד — אנשים בסביבה שהפעילו התראות יקבלו הודעה.",
+    "notifyMe": "עדכן אותי",
+    "alertsOn": "התראות פעילות",
+    "alertsOnToast": "תקבלו הודעה כשמניין יתחיל בקרבת מקום.",
+    "alertsError": "לא ניתן להפעיל התראות. נסו שוב מאוחר יותר.",
+    "startMinyan": "התחל מניין",
+    "enableLocation": "הפעילו מיקום כדי לראות מניינים סביבכם",
+    "history": "ההיסטוריה שלך",
+    "statJoined": "{{count}} הצטרפויות",
+    "statReached": "{{count}} הושלמו",
+    "statMonth": "{{count}} החודש",
+    "statSince": "מאז {{date}}",
+    "noHistoryTitle": "אין עדיין היסטוריה",
+    "noHistorySub": "כל מניין שתצטרפו אליו יופיע כאן, יחד עם האם הגיע ל־10.",
+    "showMore": "הצג עוד",
+    "kind": {
+      "street": "רחוב",
+      "scheduled": "מתוכנן",
+      "stay": "שהייה"
+    },
+    "detail": {
+      "kindMinyan": {
+        "street": "מניין רחוב",
+        "scheduled": "מניין מתוכנן",
+        "stay": "מניין בשהייה"
+      },
+      "reached": "הושלם",
+      "notReached": "לא הושלם",
+      "reachedTitle": "הושלם — המניין היה מלא",
+      "notReachedTitle": "לא הושלם — הגיעו {{count}} מתוך 10",
+      "place": "מקום",
+      "near": "ליד {{city}}",
+      "type": "סוג",
+      "you": "אתה",
+      "roleCreator": "התחלת אותו",
+      "roleParticipant": "הצטרפת",
+      "time": "שעה",
+      "finalCount": "מספר סופי",
+      "notFound": "הפריט הזה כבר אינו זמין."
     }
   }
 }

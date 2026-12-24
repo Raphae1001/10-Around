@@ -4,7 +4,8 @@
     "map": "Mapa",
     "planned": "Zaplanowane",
     "create": "Teraz",
-    "profile": "Profil"
+    "profile": "Profil",
+    "minyanim": "Minyanim"
   },
   "common": {
     "back": "Wstecz",
@@ -110,7 +111,9 @@
       "emptySubtitle": "Jeszcze nikogo w okolicy — rozpocznij minjan",
       "openList": "Zobacz minjanim w pobliżu",
       "minyanimNearby_one": "{{count}} minjan w pobliżu",
-      "minyanimNearby_other": "{{count}} minjanim w pobliżu"
+      "minyanimNearby_other": "{{count}} minjanim w pobliżu",
+      "minyanimNearby_few": "{{count}} minjanim w pobliżu",
+      "minyanimNearby_many": "{{count}} minjanim w pobliżu"
     },
     "recenter": "Wyśrodkuj na mnie",
     "tapGps": "Dotknij, aby włączyć GPS",
@@ -145,7 +148,30 @@
     },
     "joinConflict": "Już zapisano na minjan o {{time}}",
     "joinConflictToast": "Jesteś już zapisany na inny minjan, który zaczyna się w ciągu 30 minut.",
-    "joinError": "Nie udało się zapisać"
+    "joinError": "Nie udało się zapisać",
+    "v2": {
+      "peopleAround_one": "osoba wokół ciebie",
+      "peopleAround_other": "osób wokół ciebie",
+      "peopleAround_few": "osoby wokół ciebie",
+      "peopleAround_many": "osób wokół ciebie",
+      "fewerThan3": "Mniej niż 3 osoby wokół ciebie",
+      "countOnly": "Tylko liczba — lokalizacje nigdy nie są pokazywane",
+      "minyanimToJoin_one": "Minjanim w pobliżu: {{count}}",
+      "minyanimToJoin_other": "Minjanim w pobliżu: {{count}}",
+      "seeAll": "Zobacz wszystkie",
+      "noneNearby": "Teraz brak minjanu w pobliżu",
+      "startHere": "Rozpocznij minjan tutaj",
+      "live": "na żywo",
+      "collapse": "Ukryj panel",
+      "expand": "Pokaż panel",
+      "minyanimToJoin_few": "Minjanim w pobliżu: {{count}}",
+      "minyanimToJoin_many": "Minjanim w pobliżu: {{count}}"
+    },
+    "inMin": "za {{count}} min",
+    "inHour": "za {{count}} godz.",
+    "startingNow": "zaczyna się teraz",
+    "startedAgo": "zaczął się {{count}} min temu",
+    "startedAgoHour": "zaczął się {{count}} godz. temu"
   },
   "planned": {
     "title": "Zaplanowane",
@@ -194,7 +220,9 @@
     "blockedToast": "Użytkownik zablokowany",
     "blockError": "Nie udało się zaktualizować zablokowanych użytkowników",
     "blockedUserFallback": "Zablokowany użytkownik · {{date}}",
-    "contentNotAllowed": "This message contains content that is not allowed by our Terms."
+    "contentNotAllowed": "Ta wiadomość zawiera treści niedozwolone przez nasz Regulamin.",
+    "peerCount_few": "{{count}} osoby",
+    "peerCount_many": "{{count}} osób"
   },
   "createScheduled": {
     "title": "Zaplanuj minjan",
@@ -250,9 +278,15 @@
     "minAgo_other": "{{count}} min temu",
     "hourAgo_one": "{{count}} godz. temu",
     "hourAgo_other": "{{count}} godz. temu",
-    "dayAgo_one": "{{count}} dni temu",
+    "dayAgo_one": "{{count}} dzień temu",
     "dayAgo_other": "{{count}} dni temu",
-    "unknown": "—"
+    "unknown": "—",
+    "minAgo_few": "{{count}} min temu",
+    "minAgo_many": "{{count}} min temu",
+    "hourAgo_few": "{{count}} godz. temu",
+    "hourAgo_many": "{{count}} godz. temu",
+    "dayAgo_few": "{{count}} dni temu",
+    "dayAgo_many": "{{count}} dni temu"
   },
   "ctx": {
     "Street": "Ulica",
@@ -396,7 +430,13 @@
     "firstName": "Imię",
     "lastName": "Nazwisko",
     "nameRequired": "Imię i nazwisko są wymagane",
-    "nameSaveError": "Nie udało się zapisać imienia"
+    "nameSaveError": "Nie udało się zapisać imienia",
+    "invite": {
+      "title": "Zaproś znajomych",
+      "subtitle": "Więcej osób wokół ciebie = więcej minjanów",
+      "shareText": "Dołącz do mnie w 10 Around — znajdź lub zacznij minjan w pobliżu: {{url}}"
+    },
+    "signOutHintRegistered": "Możesz zalogować się ponownie w każdej chwili."
   },
   "notifications": {
     "title": "Alerty",
@@ -460,7 +500,8 @@
     "back": "Powrót do minyanu",
     "messageHeader": "PILNE — Minyan potrzebuje uczestników",
     "messageStatus": "Status: 9/10 — Brakuje tylko 1 osoby",
-    "messageCta": "Potwierdź obecność natychmiast przez 10 Around"
+    "messageCta": "Potwierdź obecność natychmiast przez 10 Around",
+    "messageAt": "o"
   },
   "success": {
     "confirmed": "Minyan potwierdzony",
@@ -623,10 +664,27 @@
     "decisionCancel": "Odwołaj minyan",
     "decisionYesOk": "Minyan potwierdzony!",
     "decisionPendingOther": "Oczekiwanie na decyzję organizatora",
-    "reportMinyan": "Report this minyan",
-    "blockOrganizer": "Block organizer",
-    "reportMinyanTitle": "Report this minyan?",
-    "reportMinyanBody": "We’ll review it and take action if it violates community guidelines. The organizer won’t be notified that you reported them."
+    "reportMinyan": "Zgłoś ten minjan",
+    "blockOrganizer": "Zablokuj organizatora",
+    "reportMinyanTitle": "Zgłosić ten minjan?",
+    "reportMinyanBody": "Sprawdzimy zgłoszenie i podejmiemy działania, jeśli narusza zasady społeczności. Organizator nie dowie się o Twoim zgłoszeniu.",
+    "missingSheet": {
+      "title": "Brakuje {{count}} osób — udostępnij teraz",
+      "title_one": "Brakuje {{count}} osoby — udostępnij teraz",
+      "title_few": "Brakuje {{count}} osób — udostępnij teraz",
+      "title_many": "Brakuje {{count}} osób — udostępnij teraz",
+      "title_other": "Brakuje {{count}} osoby — udostępnij teraz",
+      "body": "Jesteś zapisany. Wyślij link znajomym w pobliżu — zobaczą modlitwę, godzinę i miasto, i dołączą jednym dotknięciem.",
+      "joined": "{{count}} z {{total}} zapisanych",
+      "shareNow": "Udostępnij teraz",
+      "notNow": "Nie teraz"
+    },
+    "calendar": {
+      "add": "Dodaj do kalendarza",
+      "eventTitle": "{{prayer}} — 10 Around",
+      "eventDescription": "Zaplanowany minjan w 10 Around",
+      "error": "Nie udało się otworzyć kalendarza. Spróbuj ponownie."
+    }
   },
   "kaddish": {
     "title": "Poproś o minyan na Kaddisz",
@@ -873,6 +931,59 @@
       "ashkenaze": "Aszkenazyjski",
       "sepharade": "Sefardyjski",
       "habad": "Chabad"
+    }
+  },
+  "minyanim": {
+    "title": "Minjanim",
+    "subtitle": "Na żywo wokół ciebie · twoja historia",
+    "mapCaption": "Tylko minjanim · dotknij, aby otworzyć mapę",
+    "within1km": "W promieniu 1 km · nigdy nie pokazywane na mapie",
+    "fewerThan3Title": "Mniej niż 3",
+    "fewerThan3Sub": "osoby wokół ciebie · w promieniu 1 km",
+    "inviteHint": "Więcej osób = więcej minjanim",
+    "inviteFriends": "Zaproś znajomych",
+    "joinNow": "Dołącz teraz",
+    "live": "Na żywo",
+    "noMinyanTitle": "Teraz brak minjanu wokół ciebie",
+    "noMinyanSub": "Rozpocznij — osoby w pobliżu z włączonymi alertami dostaną powiadomienie.",
+    "notifyMe": "Powiadom mnie",
+    "alertsOn": "Alerty włączone",
+    "alertsOnToast": "Dostaniesz powiadomienie, gdy w pobliżu zacznie się minjan.",
+    "alertsError": "Nie udało się włączyć alertów. Spróbuj później.",
+    "startMinyan": "Rozpocznij minjan",
+    "enableLocation": "Włącz lokalizację, aby zobaczyć minjanim wokół",
+    "history": "Twoja historia",
+    "statJoined": "Udziały: {{count}}",
+    "statReached": "Zebrane: {{count}}",
+    "statMonth": "W tym miesiącu: {{count}}",
+    "statSince": "od {{date}}",
+    "noHistoryTitle": "Brak historii",
+    "noHistorySub": "Każdy minjan, do którego dołączysz, pojawi się tutaj — z informacją, czy zebrano 10.",
+    "showMore": "Pokaż więcej",
+    "kind": {
+      "street": "Ulica",
+      "scheduled": "Zaplanowany",
+      "stay": "Pobyt"
+    },
+    "detail": {
+      "kindMinyan": {
+        "street": "Minjan uliczny",
+        "scheduled": "Zaplanowany minjan",
+        "stay": "Minjan na pobycie"
+      },
+      "reached": "Zebrany",
+      "notReached": "Niezebrany",
+      "reachedTitle": "Zebrany — minjan był pełny",
+      "notReachedTitle": "Niezebrany — przyszło {{count}} z 10",
+      "place": "Miejsce",
+      "near": "W pobliżu: {{city}}",
+      "type": "Rodzaj",
+      "you": "Ty",
+      "roleCreator": "Rozpoczęty przez ciebie",
+      "roleParticipant": "Dołączono",
+      "time": "Godzina",
+      "finalCount": "Liczba końcowa",
+      "notFound": "Ten wpis nie jest już dostępny."
     }
   }
 }

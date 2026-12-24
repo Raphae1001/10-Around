@@ -3,11 +3,13 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { MobileFrame } from "@/components/MobileFrame";
-import { ScreenHeader } from "@/components/ui-bits";
+import { ScreenHeader, btn } from "@/components/ui-bits";
+import { MissingPeopleSheet } from "@/components/MissingPeopleSheet";
 import {
   MapPin,
   Clock,
   CalendarDays,
+  CalendarPlus,
   Navigation2,
   Users,
   Check,
@@ -38,17 +40,21 @@ import { tapLight, tapMedium } from "@/lib/haptics";
 import { navigateBack } from "@/lib/navigate-back";
 import { isJoinSpacingError } from "@/lib/join-rules";
 import { QUORUM_SIZE } from "@/lib/constants";
+import { addMinyanToCalendar } from "@/lib/calendar";
 
 export const Route = createFileRoute("/minyan")({
-  validateSearch: (s: Record<string, unknown>) => ({
+  validateSearch: (s: Record<string, unknown>): { id?: string; created?: 1 } => ({
     id: typeof s.id === "string" ? s.id : undefined,
+    // `created=1`: just published by this user → offer the "Missing N people" share sheet.
+    ...(s.created === 1 || s.created === "1" ? { created: 1 as const } : {}),
   }),
   component: Details,
 });
 
 const NEEDED = QUORUM_SIZE;
-const SECONDARY_BTN =
-  "flex items-center justify-center gap-2 rounded-2xl bg-surface-muted text-ink py-3.5 text-[14px] font-medium active:scale-[0.99] disabled:opacity-45 disabled:cursor-not-allowed";
+
+/** Keep "Add to calendar" visible a few minutes after the start, in case someone is late. */
+const CALENDAR_GRACE_MS = 5 * 60_000;
 
 function minutesLeft(targetMs: number, nowMs: number): number {
   return Math.max(0, Math.ceil((targetMs - nowMs) / 60000));
@@ -66,9 +72,9 @@ function relTime(iso: string | null, t: (k: string, o?: any) => string) {
   const past = -diffMin;
   if (past < 60)
     return t("home.startedAgo", { count: past, defaultValue: "started {{count}} min ago" });
-  return t("home.startedAgo", {
+  return t("home.startedAgoHour", {
     count: Math.round(past / 60),
-    defaultValue: "started {{count}} min ago",
+    defaultValue: "started {{count}} h ago",
   });
 }
 
@@ -76,7 +82,7 @@ function Details() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const router = useRouter();
-  const { id } = Route.useSearch();
+  const { id, created } = Route.useSearch();
   const { user } = useAuth();
   const [minyan, setMinyan] = useState<MinyanRow | null>(null);
   const [joined, setJoined] = useState(false);
@@ -87,6 +93,7 @@ function Details() {
   const [blockOpen, setBlockOpen] = useState(false);
   const [moderating, setModerating] = useState(false);
   const { block } = useBlockedUsers(user?.id);
+  const [justJoined, setJustJoined] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -195,9 +202,15 @@ function Details() {
       toast.error(isJoinSpacingError(error.message) ? t("home.joinConflictToast") : error.message);
     else {
       setJoined(true);
+      const after = (minyan.present_count ?? 0) + 1;
       setMinyan((m) => (m ? { ...m, present_count: (m.present_count ?? 0) + 1 } : m));
       toast.success(t("minyan.youreIn"));
-      navigate({ to: "/success", search: { id: minyan.id } });
+      if (after < NEEDED) {
+        // Incomplete: stay here and offer to share right away.
+        setJustJoined(true);
+      } else {
+        navigate({ to: "/success", search: { id: minyan.id } });
+      }
     }
   }
 
@@ -277,6 +290,27 @@ function Details() {
       url,
     });
     void shareAny({ title: `10 Around — ${prayerLabel}`, text, url });
+  }
+
+  async function handleAddToCalendar() {
+    if (!minyan?.scheduled_at) return;
+    void tapLight();
+    const place = [minyan.address, minyan.city]
+      .filter((v): v is string => !!v)
+      .filter((v, i, arr) => i === 0 || !arr[0].toLowerCase().includes(v.toLowerCase()))
+      .join(", ");
+    const ok = await addMinyanToCalendar(
+      {
+        uid: minyan.id,
+        title: t("minyan.calendar.eventTitle", { prayer: prayerLabel }),
+        start: new Date(minyan.scheduled_at),
+        location: place || null,
+        url: `${appOrigin()}/minyan/${minyan.id}`,
+        description: t("minyan.calendar.eventDescription"),
+      },
+      minyan.id,
+    );
+    if (!ok) toast.error(t("minyan.calendar.error"));
   }
 
   async function handleOpenChat() {
@@ -373,6 +407,11 @@ function Details() {
     isOrganizer && isScheduled && scheduledAt && scheduledAt.getTime() - Date.now() <= 20 * 60_000;
 
   const detailSubtitle = prayerLabel;
+  const showCalendar =
+    isScheduled &&
+    (joined || isOrganizer) &&
+    !!scheduledAt &&
+    scheduledAt.getTime() > now - CALENDAR_GRACE_MS;
 
   const isStreet = minyan.type === "street";
   const deadlineMs = startsAtIso ? new Date(startsAtIso).getTime() : null;
@@ -407,17 +446,18 @@ function Details() {
         back
         right={
           <button
+            type="button"
             onClick={handleShare}
             aria-label={t("minyan.share")}
-            className="h-10 w-10 rounded-full bg-surface shadow-soft flex items-center justify-center active:scale-95 transition-transform"
+            className={btn("icon", "icon")}
           >
-            <Share2 className="h-[18px] w-[18px] text-ink" />
+            <Share2 />
           </button>
         }
       />
 
       <div className="flex-1 overflow-y-auto overscroll-y-contain min-h-0">
-        <div className="px-5 pb-8">
+        <div className="px-4 pb-8">
           <div className="mb-4">
             <h1 className="text-[22px] font-semibold text-ink leading-tight tracking-tight">
               {minyan.address ?? t("minyan.title")}
@@ -458,12 +498,12 @@ function Details() {
                 (isOrganizer ? (
                   <div className="space-y-3">
                     <p className="text-[13px] text-ink-soft">{t("minyan.decisionPrompt")}</p>
-                    <div className="flex gap-2">
+                    <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         disabled={busy}
                         onClick={() => handleCreatorDecide(false)}
-                        className="flex-1 rounded-xl bg-surface-muted py-2.5 text-sm font-semibold disabled:opacity-50"
+                        className={btn("secondary", "md", "w-full")}
                       >
                         {t("minyan.decisionCancel")}
                       </button>
@@ -471,7 +511,7 @@ function Details() {
                         type="button"
                         disabled={busy}
                         onClick={() => handleCreatorDecide(true)}
-                        className="flex-1 rounded-xl bg-accent text-accent-foreground py-2.5 text-sm font-semibold disabled:opacity-50"
+                        className={btn("primary", "md", "w-full")}
                       >
                         {t("minyan.decisionYes")}
                       </button>
@@ -540,66 +580,90 @@ function Details() {
           </div>
 
           {/* Actions — juste sous les infos, pas collées en bas avec un vide */}
-          <div className="mt-5 space-y-2.5">
+          <div className="mt-6 space-y-2">
             {joined ? (
               <button
+                type="button"
                 disabled={busy}
                 onClick={handleLeave}
-                className="w-full bg-surface-muted text-ink font-semibold py-4 rounded-2xl flex items-center justify-center gap-2 active:scale-[0.99] transition-transform"
+                className={btn("secondary", "lg", "w-full")}
               >
-                <X className="h-5 w-5" /> {t("minyan.cancel")}
+                <X /> {t("minyan.cancel")}
               </button>
             ) : (
               <>
                 <button
+                  type="button"
                   disabled={busy || !user}
                   onClick={() => handleJoin(true)}
-                  className="w-full bg-accent text-accent-foreground font-semibold py-4 rounded-2xl shadow-fab flex items-center justify-center gap-2 disabled:opacity-50 active:scale-[0.99] transition-transform"
+                  className={btn("primary", "lg", "w-full")}
                 >
-                  <Check className="h-5 w-5" /> {t("minyan.readyNow")}
+                  <Check /> {t("minyan.readyNow")}
                 </button>
                 <button
                   type="button"
                   disabled={busy || !user}
                   onClick={() => handleJoin(false)}
-                  className="w-full text-center text-[13px] font-semibold text-accent py-1 active:opacity-60 transition-opacity disabled:opacity-40"
+                  className={btn("tertiary", "md", "w-full")}
                 >
                   {t("minyan.willWaitCta")}
                 </button>
               </>
             )}
-            <div className="grid grid-cols-2 gap-2.5">
-              <button type="button" onClick={handleDirections} className={SECONDARY_BTN}>
-                <Navigation2 className="h-4 w-4 shrink-0" /> {t("common.directions")}
+            {showCalendar && (
+              <button
+                type="button"
+                onClick={() => void handleAddToCalendar()}
+                className={btn("secondary", "lg", "w-full")}
+              >
+                <CalendarPlus /> {t("minyan.calendar.add")}
+              </button>
+            )}
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={handleDirections}
+                className={btn("secondary", "md", "w-full")}
+              >
+                <Navigation2 /> {t("common.directions")}
               </button>
               <button
                 type="button"
                 onClick={handleOpenChat}
                 disabled={!joined}
-                className={SECONDARY_BTN}
+                className={btn("secondary", "md", "w-full")}
               >
-                <MessageCircle className="h-4 w-4 shrink-0" /> {t("minyan.groupChat")}
+                <MessageCircle /> {t("minyan.groupChat")}
               </button>
             </div>
 
             {!isOrganizer && !!user && (
-              <div className="grid grid-cols-2 gap-2.5">
-                <button type="button" onClick={() => setReportOpen(true)} className={SECONDARY_BTN}>
-                  <Flag className="h-4 w-4 shrink-0" /> {t("minyan.reportMinyan")}
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setReportOpen(true)}
+                  className={btn("destructive-soft", "md", "w-full")}
+                >
+                  <Flag /> {t("minyan.reportMinyan")}
                 </button>
-                <button type="button" onClick={() => setBlockOpen(true)} className={SECONDARY_BTN}>
-                  <Ban className="h-4 w-4 shrink-0" /> {t("minyan.blockOrganizer")}
+                <button
+                  type="button"
+                  onClick={() => setBlockOpen(true)}
+                  className={btn("destructive-soft", "md", "w-full")}
+                >
+                  <Ban /> {t("minyan.blockOrganizer")}
                 </button>
               </div>
             )}
 
             {canCancel && (
-              <div className="pt-2 text-center">
-                <p className="text-[11px] text-ink-soft mb-1.5">{t("minyan.cancelMinyanHint")}</p>
+              <div className="pt-4 text-center">
+                <p className="text-[12px] text-ink-soft mb-2">{t("minyan.cancelMinyanHint")}</p>
                 <button
+                  type="button"
                   disabled={busy}
                   onClick={handleCancelMinyan}
-                  className="text-accent text-[13px] font-semibold py-2 px-3 active:opacity-60 transition-opacity disabled:opacity-40"
+                  className={btn("destructive-soft", "md", "w-full")}
                 >
                   {t("minyan.cancelMinyan")}
                 </button>
@@ -615,24 +679,36 @@ function Details() {
       </div>
 
       <Link to="/home" className="hidden" aria-hidden />
+      <MissingPeopleSheet
+        minyanId={minyan.id}
+        userId={user?.id}
+        // Right after this user created (?created=1) or joined it here, while
+        // it is still live and incomplete. The sheet itself shows once per minyan.
+        eligible={
+          (!!created || justJoined) && !complete && new Date(minyan.expires_at).getTime() > now
+        }
+        present={present}
+        contextLabel={`${prayerLabel} · ${whenLabel}`}
+        onShare={handleShare}
+      />
       <AlertDialog open={reportOpen} onOpenChange={setReportOpen}>
         <AlertDialogContent className="max-w-[340px]">
           <AlertDialogHeader>
             <AlertDialogTitle>{t("minyan.reportMinyanTitle")}</AlertDialogTitle>
             <AlertDialogDescription>{t("minyan.reportMinyanBody")}</AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter className="flex-col gap-2 sm:flex-col">
+          <AlertDialogFooter>
             <AlertDialogAction
               disabled={moderating}
               onClick={(e) => {
                 e.preventDefault();
                 void submitMinyanReport();
               }}
-              className="w-full bg-urgent text-white hover:bg-urgent/90"
+              className={btn("destructive", "md", "w-full")}
             >
               {moderating ? <Loader2 className="h-4 w-4 animate-spin" /> : t("chats.reportConfirm")}
             </AlertDialogAction>
-            <AlertDialogCancel className="w-full mt-0">{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -643,18 +719,18 @@ function Details() {
             <AlertDialogTitle>{t("chats.blockTitle")}</AlertDialogTitle>
             <AlertDialogDescription>{t("chats.blockBody")}</AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter className="flex-col gap-2 sm:flex-col">
+          <AlertDialogFooter>
             <AlertDialogAction
               disabled={moderating}
               onClick={(e) => {
                 e.preventDefault();
                 void submitBlockOrganizer();
               }}
-              className="w-full bg-urgent text-white hover:bg-urgent/90"
+              className={btn("destructive", "md", "w-full")}
             >
               {moderating ? <Loader2 className="h-4 w-4 animate-spin" /> : t("chats.blockConfirm")}
             </AlertDialogAction>
-            <AlertDialogCancel className="w-full mt-0">{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

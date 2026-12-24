@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { MobileFrame } from "@/components/MobileFrame";
-import { ScreenHeader, StatusPill } from "@/components/ui-bits";
+import { StatusPill } from "@/components/ui-bits";
 import { Sunset, Check, MapPin, Calendar } from "lucide-react";
 import { guardLegacyScreen } from "@/lib/legacy-route";
 

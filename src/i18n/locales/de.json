@@ -4,7 +4,8 @@
     "map": "Karte",
     "planned": "Geplant",
     "create": "Jetzt",
-    "profile": "Profil"
+    "profile": "Profil",
+    "minyanim": "Minyanim"
   },
   "common": {
     "back": "Zurück",
@@ -145,7 +146,26 @@
     },
     "joinConflict": "Bereits für einen Minjan um {{time}} angemeldet",
     "joinConflictToast": "Du bist bereits für einen anderen Minjan angemeldet, der innerhalb von 30 Minuten beginnt.",
-    "joinError": "Anmeldung nicht möglich"
+    "joinError": "Anmeldung nicht möglich",
+    "v2": {
+      "peopleAround_one": "Person in deiner Nähe",
+      "peopleAround_other": "Personen in deiner Nähe",
+      "fewerThan3": "Weniger als 3 Personen in deiner Nähe",
+      "countOnly": "Nur die Anzahl — Standorte werden nie angezeigt",
+      "minyanimToJoin_one": "{{count}} Minjan in der Nähe zum Mitmachen",
+      "minyanimToJoin_other": "{{count}} Minjanim in der Nähe zum Mitmachen",
+      "seeAll": "Alle ansehen",
+      "noneNearby": "Gerade kein Minjan in der Nähe",
+      "startHere": "Hier einen Minjan starten",
+      "live": "live",
+      "collapse": "Bereich ausblenden",
+      "expand": "Bereich einblenden"
+    },
+    "inMin": "in {{count}} Min.",
+    "inHour": "in {{count}} Std.",
+    "startingNow": "beginnt jetzt",
+    "startedAgo": "begann vor {{count}} Min.",
+    "startedAgoHour": "begann vor {{count}} Std."
   },
   "planned": {
     "title": "Geplant",
@@ -194,7 +214,7 @@
     "blockedToast": "Nutzer blockiert",
     "blockError": "Blockierte Nutzer konnten nicht aktualisiert werden",
     "blockedUserFallback": "Blockierter Nutzer · {{date}}",
-    "contentNotAllowed": "This message contains content that is not allowed by our Terms."
+    "contentNotAllowed": "Diese Nachricht enthält Inhalte, die nach unseren Nutzungsbedingungen nicht erlaubt sind."
   },
   "createScheduled": {
     "title": "Minyan planen",
@@ -396,7 +416,13 @@
     "firstName": "Vorname",
     "lastName": "Nachname",
     "nameRequired": "Vorname und Nachname sind erforderlich",
-    "nameSaveError": "Name konnte nicht gespeichert werden"
+    "nameSaveError": "Name konnte nicht gespeichert werden",
+    "invite": {
+      "title": "Freunde einladen",
+      "subtitle": "Mehr Leute in deiner Nähe = mehr Minjanim",
+      "shareText": "Komm zu 10 Around — finde oder starte einen Minjan in deiner Nähe: {{url}}"
+    },
+    "signOutHintRegistered": "Du kannst dich jederzeit wieder anmelden."
   },
   "notifications": {
     "title": "Benachrichtigungen",
@@ -460,7 +486,8 @@
     "back": "Zurück zum Minyan",
     "messageHeader": "DRINGEND – Minyan benötigt Teilnehmer",
     "messageStatus": "Status: 9/10 – Nur noch 1 Person benötigt",
-    "messageCta": "Teilnahme sofort über 10 Around bestätigen"
+    "messageCta": "Teilnahme sofort über 10 Around bestätigen",
+    "messageAt": "um"
   },
   "success": {
     "confirmed": "Minyan bestätigt",
@@ -623,10 +650,25 @@
     "decisionCancel": "Minyan absagen",
     "decisionYesOk": "Minyan bestätigt!",
     "decisionPendingOther": "Warte auf die Entscheidung des Organisators",
-    "reportMinyan": "Report this minyan",
-    "blockOrganizer": "Block organizer",
-    "reportMinyanTitle": "Report this minyan?",
-    "reportMinyanBody": "We’ll review it and take action if it violates community guidelines. The organizer won’t be notified that you reported them."
+    "reportMinyan": "Diesen Minjan melden",
+    "blockOrganizer": "Organisator blockieren",
+    "reportMinyanTitle": "Diesen Minjan melden?",
+    "reportMinyanBody": "Wir prüfen die Meldung und handeln, wenn gegen die Community-Richtlinien verstoßen wird. Der Organisator erfährt nicht, dass du ihn gemeldet hast.",
+    "missingSheet": {
+      "title": "Es fehlen {{count}} Personen — jetzt teilen",
+      "title_one": "Es fehlt {{count}} Person — jetzt teilen",
+      "title_other": "Es fehlen {{count}} Personen — jetzt teilen",
+      "body": "Du bist dabei. Schick den Link an Freunde in der Nähe — sie sehen Gebet, Uhrzeit und Stadt und können mit einem Tippen beitreten.",
+      "joined": "{{count}} von {{total}} dabei",
+      "shareNow": "Jetzt teilen",
+      "notNow": "Nicht jetzt"
+    },
+    "calendar": {
+      "add": "Zum Kalender hinzufügen",
+      "eventTitle": "{{prayer}} — 10 Around",
+      "eventDescription": "Geplanter Minjan auf 10 Around",
+      "error": "Kalender konnte nicht geöffnet werden. Bitte erneut versuchen."
+    }
   },
   "kaddish": {
     "title": "Einen Minyan für Kaddisch anfragen",
@@ -873,6 +915,59 @@
       "ashkenaze": "Aschkenasisch",
       "sepharade": "Sephardisch",
       "habad": "Chabad"
+    }
+  },
+  "minyanim": {
+    "title": "Minjanim",
+    "subtitle": "Live in deiner Nähe · dein Verlauf",
+    "mapCaption": "Nur Minjanim · tippen, um die Karte zu öffnen",
+    "within1km": "Im Umkreis von 1 km · nie auf der Karte gezeigt",
+    "fewerThan3Title": "Weniger als 3",
+    "fewerThan3Sub": "Personen in deiner Nähe · im Umkreis von 1 km",
+    "inviteHint": "Mehr Leute = mehr Minjanim",
+    "inviteFriends": "Freunde einladen",
+    "joinNow": "Jetzt mitmachen",
+    "live": "Live",
+    "noMinyanTitle": "Gerade kein Minjan in deiner Nähe",
+    "noMinyanSub": "Starte einen — Personen in der Nähe mit aktivierten Hinweisen werden benachrichtigt.",
+    "notifyMe": "Benachrichtigen",
+    "alertsOn": "Hinweise aktiv",
+    "alertsOnToast": "Du wirst benachrichtigt, wenn in der Nähe ein Minjan startet.",
+    "alertsError": "Hinweise konnten nicht aktiviert werden. Versuch es später erneut.",
+    "startMinyan": "Minjan starten",
+    "enableLocation": "Aktiviere den Standort, um Minjanim in deiner Nähe zu sehen",
+    "history": "Dein Verlauf",
+    "statJoined": "{{count}} teilgenommen",
+    "statReached": "{{count}} erreicht",
+    "statMonth": "{{count}} diesen Monat",
+    "statSince": "seit {{date}}",
+    "noHistoryTitle": "Noch kein Verlauf",
+    "noHistorySub": "Jeder Minjan, bei dem du mitmachst, erscheint hier — mit der Angabe, ob 10 erreicht wurden.",
+    "showMore": "Mehr anzeigen",
+    "kind": {
+      "street": "Straße",
+      "scheduled": "Geplant",
+      "stay": "Aufenthalt"
+    },
+    "detail": {
+      "kindMinyan": {
+        "street": "Straßen-Minjan",
+        "scheduled": "Geplanter Minjan",
+        "stay": "Aufenthalts-Minjan"
+      },
+      "reached": "Erreicht",
+      "notReached": "Nicht erreicht",
+      "reachedTitle": "Erreicht — der Minjan war vollständig",
+      "notReachedTitle": "Nicht erreicht — {{count}} von 10 kamen",
+      "place": "Ort",
+      "near": "Bei {{city}}",
+      "type": "Art",
+      "you": "Du",
+      "roleCreator": "Von dir gestartet",
+      "roleParticipant": "Mitgemacht",
+      "time": "Zeit",
+      "finalCount": "Endstand",
+      "notFound": "Dieser Eintrag ist nicht mehr verfügbar."
     }
   }
 }

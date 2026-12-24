@@ -5,7 +5,8 @@ import { Loader2, UserRound } from "lucide-react";
 import { signInWithProvider } from "@/lib/native-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { LegalDocSheet, type LegalDocKind } from "@/components/onboarding/LegalDocSheet";
-import { BRAND_BLUE, BRAND_TEXT, BRAND_TEXT_SOFT, BRAND_SHADOW } from "@/lib/brand";
+import { BRAND_BLUE, BRAND_TEXT, BRAND_TEXT_SOFT } from "@/lib/brand";
+import { btn } from "@/components/ui-bits";
 
 type Provider = "apple" | "google";
 type Busy = Provider | "guest" | "email" | null;
@@ -114,12 +115,16 @@ export function AuthMethodStep({ onProviderContinue, onGuestContinue }: Props) {
 
         <div className="flex-1" />
 
-        <div className="space-y-3">
+        <div className="space-y-2">
           <button
             type="button"
             onClick={() => void handleProvider("apple")}
             disabled={busy !== null}
-            className="w-full h-14 flex items-center justify-center gap-2.5 rounded-2xl bg-black text-white font-semibold transition-transform active:scale-[0.99] disabled:opacity-60"
+            className={btn(
+              "primary",
+              "lg",
+              "w-full bg-black text-white shadow-none hover:bg-black/90",
+            )}
           >
             {busy === "apple" ? <Loader2 className="h-4 w-4 animate-spin" /> : <AppleLogo />}
             {t("auth.continueApple")}
@@ -129,7 +134,7 @@ export function AuthMethodStep({ onProviderContinue, onGuestContinue }: Props) {
             type="button"
             onClick={() => void handleProvider("google")}
             disabled={busy !== null}
-            className="w-full h-14 flex items-center justify-center gap-2.5 rounded-2xl border border-border bg-white text-[#1f1f1f] font-semibold transition-transform active:scale-[0.99] disabled:opacity-60"
+            className={btn("secondary", "lg", "w-full bg-white text-[#1f1f1f] hover:bg-white/90")}
           >
             {busy === "google" ? <Loader2 className="h-4 w-4 animate-spin" /> : <GoogleLogo />}
             {t("auth.continueGoogle")}
@@ -139,8 +144,8 @@ export function AuthMethodStep({ onProviderContinue, onGuestContinue }: Props) {
             type="button"
             onClick={() => void handleGuest()}
             disabled={busy !== null}
-            className="w-full h-14 flex items-center justify-center gap-2.5 rounded-2xl text-white font-semibold transition-transform active:scale-[0.99] disabled:opacity-60"
-            style={{ backgroundColor: BRAND_BLUE, boxShadow: BRAND_SHADOW }}
+            className={btn("primary", "lg", "w-full text-white")}
+            style={{ backgroundColor: BRAND_BLUE }}
           >
             {busy === "guest" ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -180,7 +185,7 @@ export function AuthMethodStep({ onProviderContinue, onGuestContinue }: Props) {
               <button
                 type="submit"
                 disabled={busy !== null}
-                className="w-full h-11 rounded-xl border border-border text-sm font-semibold disabled:opacity-60"
+                className={btn("secondary", "md", "w-full bg-white")}
                 style={{ color: BRAND_TEXT }}
               >
                 {busy === "email" ? (
@@ -194,7 +199,7 @@ export function AuthMethodStep({ onProviderContinue, onGuestContinue }: Props) {
             <button
               type="button"
               onClick={() => setReviewOpen(true)}
-              className="block mx-auto text-[11px] underline underline-offset-2"
+              className="mx-auto flex h-11 items-center px-3 text-[11px] underline underline-offset-2"
               style={{ color: BRAND_TEXT_SOFT }}
             >
               {t("auth.reviewSignIn")}
@@ -204,12 +209,12 @@ export function AuthMethodStep({ onProviderContinue, onGuestContinue }: Props) {
       </div>
 
       <div
-        className="pt-6 flex items-center justify-center gap-4 text-xs"
+        className="pt-4 flex items-center justify-center gap-3 text-xs"
         style={{ color: BRAND_TEXT_SOFT }}
       >
         <button
           type="button"
-          className="underline underline-offset-2"
+          className="inline-flex h-11 items-center px-1 underline underline-offset-2"
           onClick={() => setDoc("terms")}
         >
           {t("common.terms")}
@@ -217,7 +222,7 @@ export function AuthMethodStep({ onProviderContinue, onGuestContinue }: Props) {
         <span aria-hidden="true">·</span>
         <button
           type="button"
-          className="underline underline-offset-2"
+          className="inline-flex h-11 items-center px-1 underline underline-offset-2"
           onClick={() => setDoc("privacy")}
         >
           {t("common.privacy")}

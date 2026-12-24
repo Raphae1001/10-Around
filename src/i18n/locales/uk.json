@@ -4,7 +4,8 @@
     "map": "Карта",
     "planned": "Заплановано",
     "create": "Зараз",
-    "profile": "Профіль"
+    "profile": "Профіль",
+    "minyanim": "Міньяни"
   },
   "common": {
     "back": "Назад",
@@ -110,7 +111,9 @@
       "emptySubtitle": "Поки нікого поруч — почніть міньян",
       "openList": "Дивитися міньяни поруч",
       "minyanimNearby_one": "{{count}} мінʼян поруч із вами",
-      "minyanimNearby_other": "{{count}} мінʼянів поруч із вами"
+      "minyanimNearby_other": "{{count}} мінʼянів поруч із вами",
+      "minyanimNearby_few": "{{count}} мінʼяни поруч із вами",
+      "minyanimNearby_many": "{{count}} мінʼянів поруч із вами"
     },
     "recenter": "Центрувати на мені",
     "tapGps": "Натисніть, щоб увімкнути GPS",
@@ -145,7 +148,30 @@
     },
     "joinConflict": "Ви вже записані на мінʼян о {{time}}",
     "joinConflictToast": "Ви вже записані на інший мінʼян, який починається протягом 30 хвилин.",
-    "joinError": "Не вдалося записатися"
+    "joinError": "Не вдалося записатися",
+    "v2": {
+      "peopleAround_one": "людина поруч із вами",
+      "peopleAround_other": "людей поруч із вами",
+      "peopleAround_few": "людини поруч із вами",
+      "peopleAround_many": "людей поруч із вами",
+      "fewerThan3": "Менше 3 людей поруч із вами",
+      "countOnly": "Лише кількість — місця ніколи не показуються",
+      "minyanimToJoin_one": "Міньянів поруч: {{count}}",
+      "minyanimToJoin_other": "Міньянів поруч: {{count}}",
+      "seeAll": "Усі",
+      "noneNearby": "Зараз поруч немає міньяну",
+      "startHere": "Почати міньян тут",
+      "live": "наживо",
+      "collapse": "Сховати панель",
+      "expand": "Показати панель",
+      "minyanimToJoin_few": "Міньянів поруч: {{count}}",
+      "minyanimToJoin_many": "Міньянів поруч: {{count}}"
+    },
+    "inMin": "через {{count}} хв",
+    "inHour": "через {{count}} год",
+    "startingNow": "починається зараз",
+    "startedAgo": "почався {{count}} хв тому",
+    "startedAgoHour": "почався {{count}} год тому"
   },
   "planned": {
     "title": "Заплановано",
@@ -194,7 +220,9 @@
     "blockedToast": "Користувача заблоковано",
     "blockError": "Не вдалося оновити заблокованих користувачів",
     "blockedUserFallback": "Заблокований користувач · {{date}}",
-    "contentNotAllowed": "This message contains content that is not allowed by our Terms."
+    "contentNotAllowed": "Це повідомлення містить вміст, заборонений нашими Умовами.",
+    "peerCount_few": "{{count}} особи",
+    "peerCount_many": "{{count}} осіб"
   },
   "createScheduled": {
     "title": "Запланувати міньян",
@@ -252,7 +280,13 @@
     "hourAgo_other": "{{count}} год тому",
     "dayAgo_one": "{{count}} дн тому",
     "dayAgo_other": "{{count}} дн тому",
-    "unknown": "—"
+    "unknown": "—",
+    "minAgo_few": "{{count}} хв тому",
+    "minAgo_many": "{{count}} хв тому",
+    "hourAgo_few": "{{count}} год тому",
+    "hourAgo_many": "{{count}} год тому",
+    "dayAgo_few": "{{count}} дн тому",
+    "dayAgo_many": "{{count}} дн тому"
   },
   "ctx": {
     "Street": "Вулиця",
@@ -396,7 +430,13 @@
     "firstName": "Ім'я",
     "lastName": "Прізвище",
     "nameRequired": "Ім'я та прізвище обов'язкові",
-    "nameSaveError": "Не вдалося зберегти ім'я"
+    "nameSaveError": "Не вдалося зберегти ім'я",
+    "invite": {
+      "title": "Запросити друзів",
+      "subtitle": "Більше людей поруч = більше міньянів",
+      "shareText": "Приєднуйся до мене в 10 Around — знайди або почни міньян поруч: {{url}}"
+    },
+    "signOutHintRegistered": "Ви можете знову увійти будь-коли."
   },
   "notifications": {
     "title": "Сповіщення",
@@ -460,7 +500,8 @@
     "back": "Назад до міньяну",
     "messageHeader": "ТЕРМІНОВО — Міньяну потрібні учасники",
     "messageStatus": "Статус: 9/10 — Потрібна ще 1 людина",
-    "messageCta": "Підтвердіть участь миттєво через 10 Around"
+    "messageCta": "Підтвердіть участь миттєво через 10 Around",
+    "messageAt": "о"
   },
   "success": {
     "confirmed": "Міньян підтверджено",
@@ -623,10 +664,27 @@
     "decisionCancel": "Скасувати міньян",
     "decisionYesOk": "Міньян підтверджено!",
     "decisionPendingOther": "Очікування рішення організатора",
-    "reportMinyan": "Report this minyan",
-    "blockOrganizer": "Block organizer",
-    "reportMinyanTitle": "Report this minyan?",
-    "reportMinyanBody": "We’ll review it and take action if it violates community guidelines. The organizer won’t be notified that you reported them."
+    "reportMinyan": "Поскаржитися на міньян",
+    "blockOrganizer": "Заблокувати організатора",
+    "reportMinyanTitle": "Поскаржитися на цей міньян?",
+    "reportMinyanBody": "Ми перевіримо скаргу й ужиємо заходів, якщо правила спільноти порушено. Організатор не дізнається про вашу скаргу.",
+    "missingSheet": {
+      "title": "Бракує {{count}} осіб — поділіться зараз",
+      "title_one": "Бракує {{count}} особи — поділіться зараз",
+      "title_few": "Бракує {{count}} осіб — поділіться зараз",
+      "title_many": "Бракує {{count}} осіб — поділіться зараз",
+      "title_other": "Бракує {{count}} особи — поділіться зараз",
+      "body": "Ви записані. Надішліть посилання друзям поблизу — вони побачать молитву, час і місто та зможуть приєднатися одним дотиком.",
+      "joined": "{{count}} з {{total}} записалися",
+      "shareNow": "Поділитися",
+      "notNow": "Не зараз"
+    },
+    "calendar": {
+      "add": "Додати до календаря",
+      "eventTitle": "{{prayer}} — 10 Around",
+      "eventDescription": "Запланований міньян у 10 Around",
+      "error": "Не вдалося відкрити календар. Спробуйте ще раз."
+    }
   },
   "kaddish": {
     "title": "Запросити міньян для Кадішу",
@@ -873,6 +931,59 @@
       "ashkenaze": "Ашкеназький",
       "sepharade": "Сефардський",
       "habad": "Хабад"
+    }
+  },
+  "minyanim": {
+    "title": "Міньяни",
+    "subtitle": "Наживо поруч · ваша історія",
+    "mapCaption": "Лише міньяни · торкніться, щоб відкрити карту",
+    "within1km": "У радіусі 1 км · ніколи не показуються на карті",
+    "fewerThan3Title": "Менше 3",
+    "fewerThan3Sub": "людей поруч · у радіусі 1 км",
+    "inviteHint": "Більше людей — більше міньянів",
+    "inviteFriends": "Запросити друзів",
+    "joinNow": "Приєднатися зараз",
+    "live": "Наживо",
+    "noMinyanTitle": "Зараз поруч немає міньяну",
+    "noMinyanSub": "Почніть самі — люди поруч з увімкненими сповіщеннями отримають повідомлення.",
+    "notifyMe": "Сповістити мене",
+    "alertsOn": "Сповіщення увімкнено",
+    "alertsOnToast": "Ви отримаєте сповіщення, коли поруч почнеться міньян.",
+    "alertsError": "Не вдалося увімкнути сповіщення. Спробуйте пізніше.",
+    "startMinyan": "Почати міньян",
+    "enableLocation": "Увімкніть геолокацію, щоб бачити міньяни поруч",
+    "history": "Ваша історія",
+    "statJoined": "Участей: {{count}}",
+    "statReached": "Зібрано: {{count}}",
+    "statMonth": "Цього місяця: {{count}}",
+    "statSince": "з {{date}}",
+    "noHistoryTitle": "Історії ще немає",
+    "noHistorySub": "Тут з'явиться кожен міньян, до якого ви приєднаєтеся, і чи зібралося 10.",
+    "showMore": "Показати ще",
+    "kind": {
+      "street": "Вулиця",
+      "scheduled": "Запланований",
+      "stay": "Поїздка"
+    },
+    "detail": {
+      "kindMinyan": {
+        "street": "Вуличний міньян",
+        "scheduled": "Запланований міньян",
+        "stay": "Міньян у поїздці"
+      },
+      "reached": "Зібрався",
+      "notReached": "Не зібрався",
+      "reachedTitle": "Зібрався — міньян був повним",
+      "notReachedTitle": "Не зібрався — прийшло {{count}} з 10",
+      "place": "Місце",
+      "near": "Поруч: {{city}}",
+      "type": "Тип",
+      "you": "Ви",
+      "roleCreator": "Розпочатий вами",
+      "roleParticipant": "Ви приєдналися",
+      "time": "Час",
+      "finalCount": "Підсумок",
+      "notFound": "Цей запис більше недоступний."
     }
   }
 }

@@ -49,14 +49,11 @@ export function useShowOnMapConfirm() {
             {t("create.showOnMap.body")}
           </AlertDialogDescription>
         </AlertDialogHeader>
-        <AlertDialogFooter className="flex-col gap-2 sm:flex-col">
-          <AlertDialogAction
-            onClick={() => settle(true)}
-            className="w-full bg-accent text-accent-foreground border-0 hover:bg-accent"
-          >
+        <AlertDialogFooter stacked>
+          <AlertDialogAction onClick={() => settle(true)}>
             {t("create.showOnMap.confirm")}
           </AlertDialogAction>
-          <AlertDialogCancel onClick={() => settle(false)} className="w-full mt-0">
+          <AlertDialogCancel onClick={() => settle(false)}>
             {t("create.showOnMap.cancel")}
           </AlertDialogCancel>
         </AlertDialogFooter>

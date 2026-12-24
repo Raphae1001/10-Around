@@ -4,7 +4,8 @@
     "map": "الخريطة",
     "planned": "مخطط",
     "create": "الآن",
-    "profile": "الملف الشخصي"
+    "profile": "الملف الشخصي",
+    "minyanim": "منيانيم"
   },
   "common": {
     "back": "رجوع",
@@ -110,7 +111,11 @@
       "emptySubtitle": "لا أحد في الجوار بعد — ابدأ منيان",
       "openList": "عرض المنانيم القريبة",
       "minyanimNearby_one": "{{count}} منيان بالقرب منك",
-      "minyanimNearby_other": "{{count}} منيانيم بالقرب منك"
+      "minyanimNearby_other": "{{count}} منيانيم بالقرب منك",
+      "minyanimNearby_zero": "لا يوجد منيان بالقرب منك",
+      "minyanimNearby_two": "منيانان بالقرب منك",
+      "minyanimNearby_few": "{{count}} منيانيم بالقرب منك",
+      "minyanimNearby_many": "{{count}} منيانًا بالقرب منك"
     },
     "recenter": "التمركز عليّ",
     "tapGps": "انقر لتفعيل GPS",
@@ -145,7 +150,34 @@
     },
     "joinConflict": "أنت مسجّل بالفعل في منيان عند {{time}}",
     "joinConflictToast": "أنت مسجّل بالفعل في منيان آخر يبدأ خلال 30 دقيقة.",
-    "joinError": "تعذّر التسجيل"
+    "joinError": "تعذّر التسجيل",
+    "v2": {
+      "peopleAround_one": "شخص حولك",
+      "peopleAround_other": "أشخاص حولك",
+      "peopleAround_few": "أشخاص حولك",
+      "peopleAround_many": "شخصًا حولك",
+      "fewerThan3": "أقل من 3 أشخاص حولك",
+      "countOnly": "العدد فقط — لا تُعرض المواقع أبدًا",
+      "minyanimToJoin_one": "منيان واحد للانضمام بالقرب منك",
+      "minyanimToJoin_other": "{{count}} منيانيم للانضمام بالقرب منك",
+      "seeAll": "عرض الكل",
+      "noneNearby": "لا يوجد منيان بالقرب منك الآن",
+      "startHere": "ابدأ منيانًا هنا",
+      "live": "مباشر",
+      "collapse": "إخفاء اللوحة",
+      "expand": "إظهار اللوحة",
+      "minyanimToJoin_zero": "لا يوجد منيان للانضمام بالقرب منك",
+      "minyanimToJoin_two": "منيانان للانضمام بالقرب منك",
+      "minyanimToJoin_few": "{{count}} منيانيم للانضمام بالقرب منك",
+      "minyanimToJoin_many": "{{count}} منيانًا للانضمام بالقرب منك",
+      "peopleAround_zero": "أشخاص حولك",
+      "peopleAround_two": "شخصان حولك"
+    },
+    "inMin": "بعد {{count}} د",
+    "inHour": "بعد {{count}} س",
+    "startingNow": "يبدأ الآن",
+    "startedAgo": "بدأ منذ {{count}} د",
+    "startedAgoHour": "بدأ منذ {{count}} س"
   },
   "planned": {
     "title": "مخطط",
@@ -194,7 +226,11 @@
     "blockedToast": "تم حظر المستخدم",
     "blockError": "تعذّر تحديث المستخدمين المحظورين",
     "blockedUserFallback": "مستخدم محظور · {{date}}",
-    "contentNotAllowed": "This message contains content that is not allowed by our Terms."
+    "contentNotAllowed": "تحتوي هذه الرسالة على محتوى غير مسموح به وفق شروطنا.",
+    "peerCount_zero": "{{count}} شخص",
+    "peerCount_two": "شخصان",
+    "peerCount_few": "{{count}} أشخاص",
+    "peerCount_many": "{{count}} شخصًا"
   },
   "createScheduled": {
     "title": "خطّط لمنيان",
@@ -252,7 +288,19 @@
     "hourAgo_other": "منذ {{count}} ساعة",
     "dayAgo_one": "منذ {{count}} يوم",
     "dayAgo_other": "منذ {{count}} يوم",
-    "unknown": "—"
+    "unknown": "—",
+    "minAgo_zero": "منذ {{count}} دقيقة",
+    "minAgo_two": "منذ دقيقتين",
+    "minAgo_few": "منذ {{count}} دقائق",
+    "minAgo_many": "منذ {{count}} دقيقة",
+    "hourAgo_zero": "منذ {{count}} ساعة",
+    "hourAgo_two": "منذ ساعتين",
+    "hourAgo_few": "منذ {{count}} ساعات",
+    "hourAgo_many": "منذ {{count}} ساعة",
+    "dayAgo_zero": "منذ {{count}} يوم",
+    "dayAgo_two": "منذ يومين",
+    "dayAgo_few": "منذ {{count}} أيام",
+    "dayAgo_many": "منذ {{count}} يومًا"
   },
   "ctx": {
     "Street": "شارع",
@@ -396,7 +444,13 @@
     "firstName": "الاسم الأول",
     "lastName": "اسم العائلة",
     "nameRequired": "الاسم الأول واسم العائلة مطلوبان",
-    "nameSaveError": "تعذّر حفظ الاسم"
+    "nameSaveError": "تعذّر حفظ الاسم",
+    "invite": {
+      "title": "دعوة الأصدقاء",
+      "subtitle": "المزيد من الناس حولك = المزيد من المنيانيم",
+      "shareText": "انضم إليّ على 10 Around — ابحث عن منيان أو ابدأ واحدًا بالقرب منك: {{url}}"
+    },
+    "signOutHintRegistered": "يمكنك تسجيل الدخول مجددًا في أي وقت."
   },
   "notifications": {
     "title": "التنبيهات",
@@ -460,7 +514,8 @@
     "back": "العودة إلى المينيان",
     "messageHeader": "عاجل — المينيان يحتاج مشاركين",
     "messageStatus": "الحالة: 9/10 — مطلوب شخص واحد فقط",
-    "messageCta": "أكد الحضور فورًا عبر 10 Around"
+    "messageCta": "أكد الحضور فورًا عبر 10 Around",
+    "messageAt": "في"
   },
   "success": {
     "confirmed": "تم تأكيد المينيان",
@@ -623,10 +678,29 @@
     "decisionCancel": "إلغاء المينيان",
     "decisionYesOk": "تم تأكيد المينيان!",
     "decisionPendingOther": "بانتظار قرار المنظّم",
-    "reportMinyan": "Report this minyan",
-    "blockOrganizer": "Block organizer",
-    "reportMinyanTitle": "Report this minyan?",
-    "reportMinyanBody": "We’ll review it and take action if it violates community guidelines. The organizer won’t be notified that you reported them."
+    "reportMinyan": "الإبلاغ عن هذا المنيان",
+    "blockOrganizer": "حظر المنظّم",
+    "reportMinyanTitle": "الإبلاغ عن هذا المنيان؟",
+    "reportMinyanBody": "سنراجع البلاغ ونتخذ إجراءً إذا كان يخالف قواعد المجتمع. لن يُبلَّغ المنظّم بأنك أبلغت عنه.",
+    "missingSheet": {
+      "title": "ينقص {{count}} أشخاص — شارك الآن",
+      "title_zero": "ينقص {{count}} أشخاص — شارك الآن",
+      "title_one": "ينقص شخص واحد — شارك الآن",
+      "title_two": "ينقص شخصان — شارك الآن",
+      "title_few": "ينقص {{count}} أشخاص — شارك الآن",
+      "title_many": "ينقص {{count}} شخصًا — شارك الآن",
+      "title_other": "ينقص {{count}} شخص — شارك الآن",
+      "body": "أنت مسجّل. أرسل الرابط إلى أصدقاء قريبين — سيرون الصلاة والوقت والمدينة، ويمكنهم الانضمام بلمسة واحدة.",
+      "joined": "{{count}} من {{total}} انضموا",
+      "shareNow": "شارك الآن",
+      "notNow": "ليس الآن"
+    },
+    "calendar": {
+      "add": "إضافة إلى التقويم",
+      "eventTitle": "{{prayer}} — 10 Around",
+      "eventDescription": "منيان مجدول على 10 Around",
+      "error": "تعذّر فتح التقويم. حاول مرة أخرى."
+    }
   },
   "kaddish": {
     "title": "اطلب مينيان لصلابة القاديش",
@@ -873,6 +947,59 @@
       "ashkenaze": "أشكنازي",
       "sepharade": "سفاردي",
       "habad": "حباד"
+    }
+  },
+  "minyanim": {
+    "title": "المنانيم",
+    "subtitle": "مباشر حولك · سجلّك",
+    "mapCaption": "المنانيم فقط · اضغط لفتح الخريطة",
+    "within1km": "ضمن 1 كم · لا يظهرون على الخريطة أبدًا",
+    "fewerThan3Title": "أقل من 3",
+    "fewerThan3Sub": "أشخاص حولك · ضمن 1 كم",
+    "inviteHint": "أشخاص أكثر = منانيم أكثر",
+    "inviteFriends": "ادعُ أصدقاءك",
+    "joinNow": "انضم الآن",
+    "live": "مباشر",
+    "noMinyanTitle": "لا يوجد منيان حولك الآن",
+    "noMinyanSub": "ابدأ واحدًا — يتلقى الأشخاص القريبون الذين فعّلوا التنبيهات إشعارًا.",
+    "notifyMe": "نبّهني",
+    "alertsOn": "التنبيهات مفعّلة",
+    "alertsOnToast": "سيصلك إشعار عندما يبدأ منيان بالقرب منك.",
+    "alertsError": "تعذّر تفعيل التنبيهات. حاول لاحقًا.",
+    "startMinyan": "ابدأ منيانًا",
+    "enableLocation": "فعّل الموقع لرؤية المنانيم حولك",
+    "history": "سجلّك",
+    "statJoined": "انضمامات: {{count}}",
+    "statReached": "مكتملة: {{count}}",
+    "statMonth": "هذا الشهر: {{count}}",
+    "statSince": "منذ {{date}}",
+    "noHistoryTitle": "لا يوجد سجل بعد",
+    "noHistorySub": "يظهر هنا كل منيان تنضم إليه، مع ما إذا اكتمل العدد 10.",
+    "showMore": "عرض المزيد",
+    "kind": {
+      "street": "شارع",
+      "scheduled": "مجدول",
+      "stay": "إقامة"
+    },
+    "detail": {
+      "kindMinyan": {
+        "street": "منيان في الشارع",
+        "scheduled": "منيان مجدول",
+        "stay": "منيان إقامة"
+      },
+      "reached": "مكتمل",
+      "notReached": "غير مكتمل",
+      "reachedTitle": "مكتمل — اكتمل المنيان",
+      "notReachedTitle": "غير مكتمل — حضر {{count}} من 10",
+      "place": "المكان",
+      "near": "قرب {{city}}",
+      "type": "النوع",
+      "you": "أنت",
+      "roleCreator": "بدأته أنت",
+      "roleParticipant": "انضممت",
+      "time": "الوقت",
+      "finalCount": "العدد النهائي",
+      "notFound": "هذا العنصر لم يعد متاحًا."
     }
   }
 }

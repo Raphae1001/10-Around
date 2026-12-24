@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { MobileFrame } from "@/components/MobileFrame";
-import { ArrowLeft, Check, Navigation2, Share2, Footprints } from "lucide-react";
+import { ArrowLeft, Check, Navigation2, Share2 } from "lucide-react";
+import { btn } from "@/components/ui-bits";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
@@ -63,7 +64,11 @@ function Success() {
           to="/minyan"
           search={{ id }}
           aria-label={t("share.back")}
-          className="absolute left-4 z-10 h-11 w-11 rounded-full bg-white/10 text-white flex items-center justify-center active:scale-95 transition-transform"
+          className={btn(
+            "icon",
+            "icon",
+            "absolute left-4 z-10 bg-white/10 text-white shadow-none hover:bg-white/15",
+          )}
           style={{ top: "calc(env(safe-area-inset-top, 0px) + 12px)" }}
         >
           <ArrowLeft className="h-5 w-5" />
@@ -121,22 +126,22 @@ function Success() {
         )}
       </div>
 
-      <div className="px-6 pb-10 pt-6 space-y-3 relative">
-        <Link
-          to="/minyan"
-          search={{ id }}
-          className="flex items-center justify-center gap-2 w-full font-semibold py-4 rounded-2xl gold-gradient text-gold-foreground shadow-glow-gold"
-        >
-          <Navigation2 className="h-5 w-5" /> {t("success.getDirections")}
+      <div className="px-4 pb-[max(1rem,calc(env(safe-area-inset-bottom)+0.5rem))] pt-6 space-y-2 relative">
+        <Link to="/minyan" search={{ id }} className={btn("primary", "lg", "w-full")}>
+          <Navigation2 /> {t("success.getDirections")}
         </Link>
         <Link
           to="/share"
           search={{ id }}
-          className="flex items-center justify-center gap-2 w-full text-white/70 text-sm py-2"
+          className={btn(
+            "secondary",
+            "lg",
+            "w-full bg-white/10 border-white/20 text-white hover:bg-white/15",
+          )}
         >
-          <Share2 className="h-4 w-4" /> {t("success.shareWithGroup")}
+          <Share2 /> {t("success.shareWithGroup")}
         </Link>
-        <Link to="/home" className="block text-center text-white/60 text-sm pt-2">
+        <Link to="/home" className={btn("ghost", "md", "w-full text-white/70 hover:bg-white/10")}>
           {t("success.backHome")}
         </Link>
       </div>

@@ -112,3 +112,12 @@ export async function shareAny(opts: { title?: string; text: string; url?: strin
     duration: 8000,
   });
 }
+
+/** "Invite friends": shares the app link with a ready-made, translated message.
+ *  `t` must resolve `profile.invite.shareText` (with a `{{url}}` placeholder). */
+export function shareAppInvite(t: (key: string, opts?: Record<string, unknown>) => string) {
+  const url = appOrigin();
+  // The link is already part of the text — passing `url` too would paste it
+  // twice in most share targets.
+  void shareAny({ title: "10 Around", text: t("profile.invite.shareText", { url }) });
+}

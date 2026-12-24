@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Loader2, MapPin } from "lucide-react";
 import { MobileFrame } from "@/components/MobileFrame";
-import { ScreenHeader } from "@/components/ui-bits";
+import { ScreenHeader, btn } from "@/components/ui-bits";
 import { useAuth } from "@/hooks/use-auth";
 import { useGeolocation } from "@/hooks/use-geolocation";
 import { supabase } from "@/integrations/supabase/client";
@@ -77,14 +77,14 @@ function Zmanim() {
     <MobileFrame>
       <ScreenHeader title={t("zmanim.title")} subtitle={t("zmanim.subtitle")} back />
 
-      <div className="px-6">
+      <div className="px-4">
         <div className="flex gap-2">
           {OPINIONS.map((op) => (
             <button
               key={op}
               type="button"
               onClick={() => void chooseOpinion(op)}
-              className={`flex-1 rounded-2xl py-2.5 text-sm font-semibold transition-colors ${
+              className={`flex-1 h-11 rounded-md text-sm font-semibold transition-colors active:scale-[0.98] ${
                 opinion === op
                   ? "bg-accent text-accent-foreground"
                   : "bg-surface-muted text-ink-soft"
@@ -104,7 +104,7 @@ function Zmanim() {
         )}
       </div>
 
-      <div className="px-6 mt-5 flex-1">
+      <div className="px-4 mt-5 flex-1">
         {!position ? (
           <div className="rounded-2xl bg-surface shadow-soft p-6 text-center">
             {locLoading ? (
@@ -118,7 +118,7 @@ function Zmanim() {
                 <button
                   type="button"
                   onClick={() => void request()}
-                  className="text-sm font-semibold text-accent"
+                  className={btn("tertiary", "md")}
                 >
                   {t("zmanim.enableLocation")}
                 </button>

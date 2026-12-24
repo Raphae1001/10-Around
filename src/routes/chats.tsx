@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MobileFrame } from "@/components/MobileFrame";
-import { ScreenHeader, EmptyState } from "@/components/ui-bits";
+import { ScreenHeader, EmptyState, btn } from "@/components/ui-bits";
 import { MessageCircle, Users, MapPin, ChevronRight, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -90,7 +90,7 @@ function ChatsPage() {
     <MobileFrame>
       <ScreenHeader title={t("chats.title")} subtitle={t("chats.subtitle")} back />
 
-      <div className="flex-1 overflow-y-auto overscroll-y-contain px-6 space-y-6 pb-8">
+      <div className="flex-1 overflow-y-auto overscroll-y-contain px-4 space-y-6 pb-8">
         {loading ? (
           <div className="flex items-center justify-center py-16 text-muted-foreground">
             <Loader2 className="h-5 w-5 animate-spin" />
@@ -101,11 +101,7 @@ function ChatsPage() {
             title={t("chats.emptyTitle")}
             description={t("chats.emptyDesc")}
             action={
-              <Link
-                to="/planned"
-                onClick={() => void tapLight()}
-                className="text-gold font-semibold text-sm"
-              >
+              <Link to="/planned" onClick={() => void tapLight()} className={btn("tertiary", "md")}>
                 {t("chats.emptyCta")}
               </Link>
             }

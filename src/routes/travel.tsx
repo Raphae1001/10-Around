@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { MobileFrame } from "@/components/MobileFrame";
-import { ScreenHeader, StatusPill, LiveBadge } from "@/components/ui-bits";
+import { ScreenHeader, StatusPill, LiveBadge, btn } from "@/components/ui-bits";
 import {
   Plane,
   Calendar,
@@ -156,7 +156,7 @@ function TravelMinyan() {
       />
 
       {/* TRIP SETUP */}
-      <div className="px-6">
+      <div className="px-4">
         <div className="rounded-3xl navy-gradient text-white p-5 shadow-lift relative overflow-hidden">
           <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gold/20 blur-3xl" />
           <div className="relative">
@@ -234,10 +234,7 @@ function TravelMinyan() {
           </div>
         </div>
 
-        <button
-          onClick={createTrip}
-          className="mt-4 w-full rounded-2xl gold-gradient text-gold-foreground font-semibold py-3.5 shadow-glow-gold active:scale-[0.99] transition-transform flex items-center justify-center gap-2"
-        >
+        <button onClick={createTrip} className={btn("primary", "lg", "mt-4 w-full")}>
           {tripCreated ? (
             <>
               <Check className="h-4 w-4" /> Trip saved · updating live
@@ -249,7 +246,7 @@ function TravelMinyan() {
       </div>
 
       {/* SCHEDULE */}
-      <div className="px-6 mt-7">
+      <div className="px-4 mt-7">
         <div className="flex items-center justify-between mb-3">
           <div>
             <h2 className="font-semibold text-xl">During your stay</h2>
@@ -315,7 +312,7 @@ function TravelMinyan() {
       </div>
 
       {/* Notification reminder */}
-      <div className="px-6 mt-6 mb-8">
+      <div className="px-4 mt-6 mb-8">
         <div className="rounded-2xl border border-gold/30 bg-gold/5 p-4 flex items-start gap-3">
           <Bell className="h-5 w-5 text-gold mt-0.5" />
           <div className="text-sm leading-snug">
@@ -424,10 +421,10 @@ function ScheduledCard({ m, onJoin }: { m: ScheduledMinyan; onJoin: () => void }
         </div>
         <button
           onClick={onJoin}
-          className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition-all active:scale-[0.97] ${
+          className={`relative shrink-0 h-9 rounded-full px-3.5 text-[13px] font-semibold transition-all active:scale-[0.98] after:absolute after:inset-x-0 after:-inset-y-1 ${
             m.joined
               ? "bg-success/15 text-success border border-success/30"
-              : "gold-gradient text-gold-foreground shadow-glow-gold"
+              : "bg-accent text-accent-foreground"
           }`}
         >
           {m.joined ? (

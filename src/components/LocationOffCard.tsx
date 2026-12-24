@@ -1,14 +1,17 @@
 import { useTranslation } from "react-i18next";
 import { MapPinOff } from "lucide-react";
+import { btn } from "@/components/ui-bits";
 
 type Props = {
   /** The user refused location: only the iOS Settings app can turn it back on. */
   denied: boolean;
   onTurnOn: () => void;
+  /** Creating a minyan stays possible without location (address picked by hand). */
+  onStart?: () => void;
 };
 
 /** Shown on the home map when location is off: explains what is missing and offers to turn it on. */
-export function LocationOffCard({ denied, onTurnOn }: Props) {
+export function LocationOffCard({ denied, onTurnOn, onStart }: Props) {
   const { t } = useTranslation();
   return (
     <div className="absolute bottom-4 left-4 right-4 z-20 rounded-2xl bg-surface shadow-lifted px-4 py-4">
@@ -25,13 +28,14 @@ export function LocationOffCard({ denied, onTurnOn }: Props) {
           </p>
         </div>
       </div>
-      <button
-        type="button"
-        onClick={onTurnOn}
-        className="mt-3 w-full h-11 rounded-xl bg-accent text-accent-foreground font-semibold text-[15px] active:scale-[0.99] transition-transform"
-      >
+      <button type="button" onClick={onTurnOn} className={btn("primary", "md", "mt-3 w-full")}>
         {denied ? t("home.locationOff.openSettings") : t("home.locationOff.turnOn")}
       </button>
+      {onStart && (
+        <button type="button" onClick={onStart} className={btn("secondary", "md", "mt-2 w-full")}>
+          {t("home.startCta")}
+        </button>
+      )}
     </div>
   );
 }

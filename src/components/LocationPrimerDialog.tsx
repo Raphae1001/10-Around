@@ -36,13 +36,8 @@ export function LocationPrimerDialog({ open, onAllow }: Props) {
             </div>
           </AlertDialogDescription>
         </AlertDialogHeader>
-        <AlertDialogFooter className="flex-col gap-2 sm:flex-col">
-          <AlertDialogAction
-            onClick={onAllow}
-            className="w-full bg-accent text-accent-foreground border-0 hover:bg-accent"
-          >
-            {t("home.locationPrimer.allow")}
-          </AlertDialogAction>
+        <AlertDialogFooter>
+          <AlertDialogAction onClick={onAllow}>{t("home.locationPrimer.allow")}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

@@ -4,7 +4,8 @@ import { MapPin } from "lucide-react";
 import { Logo, Wordmark } from "@/components/Logo";
 import { LegalDocSheet, type LegalDocKind } from "@/components/onboarding/LegalDocSheet";
 import { cn } from "@/lib/utils";
-import { BRAND_BLUE, BRAND_TEXT, BRAND_TEXT_SOFT, BRAND_HALO, BRAND_SHADOW } from "@/lib/brand";
+import { BRAND_BLUE, BRAND_TEXT, BRAND_TEXT_SOFT, BRAND_HALO } from "@/lib/brand";
+import { btn } from "@/components/ui-bits";
 
 type Props = {
   accepted: boolean;
@@ -108,8 +109,8 @@ export function WelcomeTermsStep({ accepted, onAcceptedChange, onContinue }: Pro
           type="button"
           onClick={onContinue}
           disabled={!accepted}
-          className="w-full h-14 text-white font-semibold rounded-2xl transition-transform active:scale-[0.99] disabled:opacity-40 disabled:active:scale-100"
-          style={{ backgroundColor: BRAND_BLUE, boxShadow: BRAND_SHADOW }}
+          className={btn("primary", "lg", "w-full text-white")}
+          style={{ backgroundColor: BRAND_BLUE }}
         >
           {t("common.continue")}
         </button>

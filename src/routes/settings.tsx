@@ -42,7 +42,7 @@ function Settings() {
     <MobileFrame>
       <ScreenHeader title={t("settings.title")} back />
 
-      <div className="flex-1 overflow-y-auto overscroll-y-contain px-6 space-y-6 pb-8">
+      <div className="flex-1 overflow-y-auto overscroll-y-contain px-4 space-y-6 pb-8">
         <SettingsSection title={t("settings.language")} icon={Globe}>
           <div className="relative">
             <div className="flex items-center gap-3 px-4 py-3.5 pointer-events-none">

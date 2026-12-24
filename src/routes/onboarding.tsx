@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BRAND_BLUE, BRAND_TEXT, BRAND_TEXT_SOFT, BRAND_HALO, BRAND_SHADOW } from "@/lib/brand";
 import { MapPin, Users, Sunrise, ArrowRight } from "lucide-react";
+import { btn } from "@/components/ui-bits";
 
 export const Route = createFileRoute("/onboarding")({
   head: () => ({
@@ -56,7 +57,7 @@ function Onboarding() {
           })}
         </svg>
 
-        <div className="relative flex justify-between items-center px-6 pt-[max(1.5rem,calc(env(safe-area-inset-top)+0.5rem))]">
+        <div className="relative flex justify-between items-center px-4 pt-[max(1.5rem,calc(env(safe-area-inset-top)+0.5rem))]">
           <div className="flex gap-1.5">
             {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
               <span
@@ -69,7 +70,11 @@ function Onboarding() {
               />
             ))}
           </div>
-          <Link to="/auth" className="text-xs" style={{ color: BRAND_TEXT_SOFT }}>
+          <Link
+            to="/auth"
+            className="-mr-2 inline-flex h-11 items-center px-2 text-xs"
+            style={{ color: BRAND_TEXT_SOFT }}
+          >
             {t("common.skip")}
           </Link>
         </div>
@@ -107,11 +112,11 @@ function Onboarding() {
           )}
         </div>
 
-        <div className="relative px-6 pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+1rem))] space-y-3">
+        <div className="relative px-4 pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+1rem))] space-y-2">
           <button
             onClick={next}
-            className="w-full h-14 flex items-center justify-center gap-2 text-white font-semibold rounded-2xl"
-            style={{ backgroundColor: BRAND_BLUE, boxShadow: BRAND_SHADOW }}
+            className={btn("primary", "lg", "w-full text-white")}
+            style={{ backgroundColor: BRAND_BLUE }}
           >
             {step === TOTAL_STEPS ? t("onboarding.join") : t("common.continue")}
             <ArrowRight className="h-4 w-4" />
@@ -119,7 +124,7 @@ function Onboarding() {
           {step > 1 && (
             <button
               onClick={() => setStep(step - 1)}
-              className="block w-full text-center text-sm py-1"
+              className={btn("ghost", "md", "w-full")}
               style={{ color: BRAND_TEXT_SOFT }}
             >
               {t("common.back")}
