@@ -6,6 +6,11 @@ import { MobileFrame } from "@/components/MobileFrame";
 import { Wordmark } from "@/components/Logo";
 import { GoogleMapCanvas, type MapPinDatum } from "@/components/GoogleMap";
 import { LocationPrimerDialog } from "@/components/LocationPrimerDialog";
+import { PrayerCompassSheet } from "@/components/PrayerCompass";
+import { LiveCompassButton } from "@/components/LiveCompassButton";
+import type { CompassPermission } from "@/lib/compass";
+import { initialsFor } from "@/lib/initials";
+import { supabase } from "@/integrations/supabase/client";
 import { HomePresenceCard } from "@/components/HomePresenceCard";
 import { LocationOffCard } from "@/components/LocationOffCard";
 import { HomeNearbyList } from "@/components/HomeNearbyList";
@@ -18,7 +23,7 @@ import { useGeolocation } from "@/hooks/use-geolocation";
 import { useBlockedUsers } from "@/hooks/use-blocked-users";
 import { usePresence } from "@/hooks/use-presence";
 import { useNearbyMinyanim } from "@/hooks/use-minyanim";
-import { supabase } from "@/integrations/supabase/client";
+import { QUORUM_SIZE } from "@/lib/constants";
 import { tapLight } from "@/lib/haptics";
 import { getAppPref, setAppPref } from "@/lib/app-prefs";
 import { isLiveOnMap, isNearbySoon, minyanStartMs } from "@/lib/minyan-live";
@@ -61,12 +66,15 @@ function Home() {
     [allMinyanim, blockedIds],
   );
   const { refresh: refreshPresence } = usePresence(position, !!user, user?.id);
-  const [firstName, setFirstName] = useState("");
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [primerOpen, setPrimerOpen] = useState(false);
   const [permState, setPermState] = useState<LocationPermissionState | null>(null);
   const [listSheet, setListSheet] = useState<ListSheet>("closed");
   const [recenterNonce, setRecenterNonce] = useState(0);
+  const [compassOpen, setCompassOpen] = useState(false);
+  const [compassPermission, setCompassPermission] = useState<CompassPermission>("pending");
+  const openCompass = useCallback(() => setCompassOpen(true), []);
+  const homeRef = useRef<HTMLDivElement | null>(null);
+  const [userInitials, setUserInitials] = useState("");
   const [nowTick, setNowTick] = useState(() => Date.now());
   useEffect(() => {
     const i = setInterval(() => setNowTick(Date.now()), 15_000);
@@ -133,14 +141,25 @@ function Home() {
     }
   }, []);
 
+  // Name for the initials in the "you are here" bubble.
+  // Guests (no name yet) get the initial of the localized "Guest" label, so
+  // the blue disc always shows letters.
   useEffect(() => {
     if (!user) return;
-    supabase.rpc("get_my_profile").then(({ data }) => {
+    let cancelled = false;
+    const guestInitials = initialsFor(null, null, t("profile.guest"));
+    setUserInitials((prev) => prev || guestInitials);
+    void supabase.rpc("get_my_profile").then(({ data }) => {
+      if (cancelled) return;
       const row = Array.isArray(data) ? data[0] : data;
-      if (row?.first_name) setFirstName(row.first_name as string);
-      if (row?.avatar_url) setAvatarUrl(row.avatar_url as string);
+      setUserInitials(
+        initialsFor(row?.first_name, row?.last_name, row?.display_name) || guestInitials,
+      );
     });
-  }, [user]);
+    return () => {
+      cancelled = true;
+    };
+  }, [user, t]);
 
   useEffect(() => {
     if (!authLoading && !user) navigate({ to: "/auth" });
@@ -192,47 +211,22 @@ function Home() {
   }, [requestGeo, goToCreate]);
 
   const center = position ?? FALLBACK_CENTER;
-  // nowTick ticks every 15s (see effect above), but the arrival countdown
-  // label only has minute granularity and only exists for minyanim actively
-  // in their 10-min arrival window. Without this, `pins` — and therefore
-  // every Google Maps marker plus the whole MarkerClusterer, which
-  // ClusteredPins fully recreates whenever `pins` gets a new reference —
-  // would get rebuilt every 15s regardless of whether anything on the map
-  // actually changed. Keying off a value that only changes when an arrival
-  // countdown is actually running (and even then only once a minute) makes
-  // `pins` reuse the same reference the rest of the time.
-  const arrivalTick = minyanim.some(
-    (m) => m.arrival_deadline != null && new Date(m.arrival_deadline).getTime() > nowTick,
-  )
-    ? Math.floor(nowTick / 60_000)
-    : 0;
-
+  // Every minyan pin shows "registered / 10" — the same present_count the
+  // minyan page displays — accent while open, success green once complete.
   const pins: MapPinDatum[] = useMemo(
     () =>
       minyanim.map((m) => {
-        const present = m.present_count ?? 1;
-        // Confirmed street minyan in its 10-min arrival window — surface the
-        // countdown on the pin itself, visible even to non-participants.
-        const arrivalDeadline = m.arrival_deadline ? new Date(m.arrival_deadline).getTime() : null;
-        const arriving = arrivalDeadline != null && arrivalDeadline > nowTick;
+        const present = Math.max(0, Math.min(m.present_count ?? 1, QUORUM_SIZE));
         return {
           id: m.id,
           lat: m.latitude,
           lng: m.longitude,
-          label: arriving
-            ? `${Math.max(0, Math.ceil((arrivalDeadline - nowTick) / 60000))}m`
-            : String(present),
-          tone: arriving ? "success" : present >= 10 ? "success" : present >= 9 ? "urgent" : "gold",
+          label: `${present}/${QUORUM_SIZE}`,
+          tone: present >= QUORUM_SIZE ? "success" : "gold",
           onClick: () => navigate({ to: "/minyan", search: { id: m.id } }),
         } satisfies MapPinDatum;
       }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- arrivalTick stands in for nowTick, see comment above
-    [minyanim, navigate, arrivalTick],
-  );
-
-  const initial = useMemo(
-    () => (firstName?.[0] ?? user?.email?.[0] ?? "?").toUpperCase(),
-    [firstName, user],
+    [minyanim, navigate],
   );
 
   /** Location is off: explain what is missing and let the user turn it on. */
@@ -266,7 +260,7 @@ function Home() {
 
   return (
     <MobileFrame bg="map">
-      <div className="flex-1 relative min-h-0">
+      <div ref={homeRef} className="flex-1 relative min-h-0">
         {geoLoading && !position ? (
           <div className="absolute inset-0 flex items-center justify-center bg-background/80 z-10">
             <Loader2 className="h-6 w-6 animate-spin text-accent" />
@@ -275,8 +269,7 @@ function Home() {
           <GoogleMapCanvas
             center={center}
             user={position}
-            userAvatarUrl={avatarUrl}
-            userInitial={initial}
+            userInitials={userInitials}
             pins={pins}
             theme={theme}
             recenterNonce={recenterNonce}
@@ -288,6 +281,12 @@ function Home() {
         <div className="absolute top-0 left-0 right-0 z-50 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-4 flex items-center justify-between pointer-events-none bg-gradient-to-b from-background/90 via-background/50 to-transparent">
           <Wordmark className="text-[22px] pointer-events-auto" legacyFont />
           <div className="flex items-center gap-2 pointer-events-auto relative z-50">
+            <LiveCompassButton
+              position={position}
+              gestureTarget={homeRef}
+              onOpen={openCompass}
+              onPermission={setCompassPermission}
+            />
             <Button
               variant="icon"
               size="icon"
@@ -398,6 +397,12 @@ function Home() {
         )}
       </div>
 
+      <PrayerCompassSheet
+        open={compassOpen}
+        onOpenChange={setCompassOpen}
+        position={position}
+        permission={compassPermission}
+      />
       <LocationPrimerDialog open={primerOpen} onAllow={() => void handlePrimerAllow()} />
     </MobileFrame>
   );

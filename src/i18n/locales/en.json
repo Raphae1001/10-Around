@@ -87,7 +87,7 @@
     "lastNamePlaceholder": "e.g. Cohen",
     "notificationsPrimer": {
       "title": "Know when a minyan starts near you",
-      "body": "We can notify you when a minyan starts near you or needs one more person. If you allow notifications on the next screen, your approximate area (about 1 km) is kept on our server to do this. It is never shown to other users, and you can turn this off anytime in Settings. If you decline, you won't receive these alerts and nothing is stored.",
+      "body": "We can notify you when a minyan starts near you or needs one more person. If you allow notifications on the next screen, your approximate area (about 1 km) is kept on our server to do this. Your position is never shown to other users — you only count, anonymously, in the number of people around (shown only from 3 people). You can turn this off anytime in Settings. If you decline, you won't receive these alerts and nothing is stored.",
       "allow": "Continue"
     },
     "reviewSignIn": "App Review sign-in",
@@ -165,7 +165,28 @@
     "inHour": "in {{count}} h",
     "startingNow": "starting now",
     "startedAgo": "started {{count}} min ago",
-    "startedAgoHour": "started {{count}} h ago"
+    "startedAgoHour": "started {{count}} h ago",
+    "compass": {
+      "open": "Direction for prayer",
+      "title": "Direction for prayer",
+      "subtitle": "Which way to face Jerusalem",
+      "noLocation": "Turn on location to get the direction",
+      "face": "Face {{cardinal}} · {{deg}}°",
+      "distance": "{{km}} km to Jerusalem",
+      "inJerusalem": "You are in Jerusalem — face the Temple Mount",
+      "aligned": "You are facing Jerusalem",
+      "unavailable": "Hold your phone flat; compass unavailable — use the bearing",
+      "cardinal": {
+        "N": "north",
+        "NE": "northeast",
+        "E": "east",
+        "SE": "southeast",
+        "S": "south",
+        "SW": "southwest",
+        "W": "west",
+        "NW": "northwest"
+      }
+    }
   },
   "planned": {
     "title": "Planned",
@@ -795,7 +816,7 @@
     "nearbyAlerts": "Nearby alerts",
     "nearbyAlertsLabel": "Alert me when a minyan starts near me",
     "nearbyAlertsDesc": "Uses your approximate area (~1 km).",
-    "nearbyAlertsFootnote": "Your area is only used to send you these alerts. It is never shown to other users. Turning this off erases it.",
+    "nearbyAlertsFootnote": "Your area is only used to send you these alerts and to count you, anonymously, in the number of people around (about 1 km, shown only from 3 people). Your position and identity are never shown. Turning this off erases it.",
     "blockedUsers": "Blocked users",
     "noBlocked": "You haven't blocked anyone.",
     "unblock": "Unblock",
@@ -816,7 +837,7 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "updated": "Last updated: November 2026",
+    "updated": "Last updated: December 2026",
     "intro": "10 Around helps Jewish people find or start a minyan anywhere in the world. We take your privacy seriously.",
     "sections": {
       "data": {
@@ -829,7 +850,7 @@
       },
       "location": {
         "title": "Location",
-        "body": "GPS is used only while the app is open — to show the minyanim near you and to create a minyan where you stand. Your position is never shown to other users; only the place of a minyan you publish is shown. If you turn on nearby alerts, we keep an approximate area (~1 km) that only our server uses to notify you; turning it off erases it. Before each publication you confirm “Show this place on the map?”; if you decline, nothing is published. We do not track your location in the background, and you can withdraw access at any time in your device settings."
+        "body": "GPS is used only while the app is open — to show the minyanim near you and to create a minyan where you stand. Your position is never shown to other users; only the place of a minyan you publish is shown. If you turn on nearby alerts, we keep an approximate area (~1 km) on our server to notify you; turning it off erases it. Members who turn on nearby alerts are counted, anonymously, in an aggregated number of people around (within about 1 km) shown to other users — never their position or identity; numbers under 3 are not shown. Before each publication you confirm “Show this place on the map?”; if you decline, nothing is published. We do not track your location in the background, and you can withdraw access at any time in your device settings."
       },
       "sharing": {
         "title": "Data sharing",
@@ -963,5 +984,10 @@
       "finalCount": "Final count",
       "notFound": "This entry is no longer available."
     }
+  },
+  "notifyPermission": {
+    "deniedTitle": "Notifications are off",
+    "deniedBody": "To get alerts, allow notifications in Settings → 10 Around → Notifications.",
+    "openSettings": "Open Settings"
   }
 }

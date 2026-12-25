@@ -87,7 +87,7 @@
     "lastNamePlaceholder": "bijv. Cohen",
     "notificationsPrimer": {
       "title": "Weet wanneer er een minyan bij jou in de buurt begint",
-      "body": "We kunnen je waarschuwen wanneer er een minyan bij jou in de buurt begint of er nog iemand nodig is. Als je op het volgende scherm meldingen toestaat, wordt hiervoor je geschatte gebied (ongeveer 1 km) op onze server bewaard. Het wordt nooit aan andere gebruikers getoond en je kunt dit altijd uitzetten in Instellingen. Als je weigert, ontvang je deze meldingen niet en wordt er niets bewaard.",
+      "body": "We kunnen je waarschuwen wanneer er een minyan bij jou in de buurt begint of er nog iemand nodig is. Als je op het volgende scherm meldingen toestaat, wordt hiervoor je geschatte gebied (ongeveer 1 km) op onze server bewaard. Je positie wordt nooit aan andere gebruikers getoond — je telt alleen anoniem mee in het aantal mensen in de buurt (pas getoond vanaf 3 mensen). Je kunt dit altijd uitzetten in Instellingen. Als je weigert, ontvang je deze meldingen niet en wordt er niets bewaard.",
       "allow": "Doorgaan"
     },
     "reviewSignIn": "App Review sign-in",
@@ -165,7 +165,28 @@
     "inHour": "over {{count}} u",
     "startingNow": "begint nu",
     "startedAgo": "{{count}} min geleden begonnen",
-    "startedAgoHour": "{{count}} u geleden begonnen"
+    "startedAgoHour": "{{count}} u geleden begonnen",
+    "compass": {
+      "open": "Gebedsrichting",
+      "title": "Gebedsrichting",
+      "subtitle": "Welke kant op naar Jeruzalem",
+      "noLocation": "Zet je locatie aan om de richting te zien",
+      "face": "Richting {{cardinal}} · {{deg}}°",
+      "distance": "{{km}} km naar Jeruzalem",
+      "inJerusalem": "Je bent in Jeruzalem — kijk naar de Tempelberg",
+      "aligned": "Je kijkt richting Jeruzalem",
+      "unavailable": "Houd je telefoon plat; kompas niet beschikbaar — gebruik de koers",
+      "cardinal": {
+        "N": "noord",
+        "NE": "noordoost",
+        "E": "oost",
+        "SE": "zuidoost",
+        "S": "zuid",
+        "SW": "zuidwest",
+        "W": "west",
+        "NW": "noordwest"
+      }
+    }
   },
   "planned": {
     "title": "Gepland",
@@ -801,7 +822,7 @@
     "nearbyAlerts": "Meldingen in de buurt",
     "nearbyAlertsLabel": "Waarschuw me als een minyan bij mij in de buurt begint",
     "nearbyAlertsDesc": "Gebruikt je geschatte gebied (~1 km).",
-    "nearbyAlertsFootnote": "Je gebied wordt alleen gebruikt om je deze meldingen te sturen. Het wordt nooit aan andere gebruikers getoond. Uitzetten wist het.",
+    "nearbyAlertsFootnote": "Je gebied wordt alleen gebruikt om je deze meldingen te sturen en om je anoniem mee te tellen in het aantal mensen in de buurt (ongeveer 1 km, pas getoond vanaf 3 mensen). Je positie en identiteit worden nooit getoond. Uitzetten wist het.",
     "blockedUsers": "Geblokkeerde gebruikers",
     "noBlocked": "Je hebt niemand geblokkeerd.",
     "unblock": "Deblokkeren",
@@ -822,7 +843,7 @@
   },
   "privacy": {
     "title": "Privacybeleid",
-    "updated": "Laatst bijgewerkt: november 2026",
+    "updated": "Laatst bijgewerkt: december 2026",
     "intro": "MinyanStreet helpt Joodse mensen overal ter wereld een minyan te vinden of te starten. We nemen je privacy serieus.",
     "sections": {
       "data": {
@@ -835,7 +856,7 @@
       },
       "location": {
         "title": "Locatie",
-        "body": "GPS wordt alleen gebruikt terwijl de app open is — om minyanim bij jou in de buurt te tonen en een minyan te maken waar je bent. Je positie wordt nooit aan andere gebruikers getoond; alleen de plek van een minyan die je publiceert wordt getoond. Als je meldingen in de buurt aanzet, bewaren we een geschat gebied (~1 km) dat alleen onze server gebruikt om je te waarschuwen; uitzetten wist het. Vóór elke publicatie bevestig je „Deze plek op de kaart tonen?”; als je weigert, wordt er niets gepubliceerd. We volgen je locatie niet op de achtergrond en je kunt de toegang op elk moment intrekken in de apparaatinstellingen."
+        "body": "GPS wordt alleen gebruikt terwijl de app open is — om minyanim bij jou in de buurt te tonen en een minyan te maken waar je bent. Je positie wordt nooit aan andere gebruikers getoond; alleen de plek van een minyan die je publiceert wordt getoond. Als je meldingen in de buurt aanzet, bewaren we op onze server een geschat gebied (~1 km) om je te waarschuwen; uitzetten wist het. Leden die meldingen in de buurt aanzetten, worden anoniem meegeteld in een opgeteld aantal mensen in de buurt (binnen ongeveer 1 km) dat aan andere gebruikers wordt getoond — nooit hun positie of identiteit; aantallen onder 3 worden niet getoond. Vóór elke publicatie bevestig je „Deze plek op de kaart tonen?”; als je weigert, wordt er niets gepubliceerd. We volgen je locatie niet op de achtergrond en je kunt de toegang op elk moment intrekken in de apparaatinstellingen."
       },
       "sharing": {
         "title": "Gegevens delen",
@@ -969,5 +990,10 @@
       "finalCount": "Eindaantal",
       "notFound": "Dit item is niet meer beschikbaar."
     }
+  },
+  "notifyPermission": {
+    "deniedTitle": "Meldingen staan uit",
+    "deniedBody": "Sta meldingen toe via Instellingen → 10 Around → Meldingen om waarschuwingen te krijgen.",
+    "openSettings": "Open Instellingen"
   }
 }

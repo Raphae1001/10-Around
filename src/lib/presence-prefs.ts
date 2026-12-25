@@ -4,8 +4,9 @@ import { supabase } from "@/integrations/supabase/client";
 /**
  * Nearby minyan alerts. "ponctual" = the user opted in (the name is kept
  * because the server rows use it); "off" = no consent, nothing is stored.
- * The stored zone is only ever used by the server to decide who gets a push;
- * it is never shown to other users.
+ * The stored zone is used by the server to decide who gets a push and to
+ * count, anonymously, the number of people around (never shown under 3).
+ * The zone itself is never shown to other users.
  */
 export type PresenceLevel = "off" | "ponctual";
 

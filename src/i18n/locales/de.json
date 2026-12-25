@@ -87,7 +87,7 @@
     "lastNamePlaceholder": "z.B. Cohen",
     "notificationsPrimer": {
       "title": "Erfahre, wenn in deiner Nähe ein Minjan beginnt",
-      "body": "Wir können dich benachrichtigen, wenn ein Minjan in deiner Nähe beginnt oder noch eine Person fehlt. Wenn du auf dem nächsten Bildschirm Benachrichtigungen erlaubst, wird dazu dein ungefährer Bereich (etwa 1 km) auf unserem Server gespeichert. Er wird anderen Nutzern nie angezeigt, und du kannst das jederzeit in den Einstellungen ausschalten. Wenn du ablehnst, erhältst du diese Benachrichtigungen nicht und es wird nichts gespeichert.",
+      "body": "Wir können dich benachrichtigen, wenn ein Minjan in deiner Nähe beginnt oder noch eine Person fehlt. Wenn du auf dem nächsten Bildschirm Benachrichtigungen erlaubst, wird dazu dein ungefährer Bereich (etwa 1 km) auf unserem Server gespeichert. Deine Position wird anderen Nutzern nie angezeigt — du zählst nur anonym zur Anzahl der Personen in der Nähe (erst ab 3 Personen angezeigt). Du kannst das jederzeit in den Einstellungen ausschalten. Wenn du ablehnst, erhältst du diese Benachrichtigungen nicht und es wird nichts gespeichert.",
       "allow": "Weiter"
     },
     "reviewSignIn": "App Review sign-in",
@@ -165,7 +165,28 @@
     "inHour": "in {{count}} Std.",
     "startingNow": "beginnt jetzt",
     "startedAgo": "begann vor {{count}} Min.",
-    "startedAgoHour": "begann vor {{count}} Std."
+    "startedAgoHour": "begann vor {{count}} Std.",
+    "compass": {
+      "open": "Gebetsrichtung",
+      "title": "Gebetsrichtung",
+      "subtitle": "In welche Richtung nach Jerusalem",
+      "noLocation": "Schalte den Standort ein, um die Richtung zu sehen",
+      "face": "Richtung {{cardinal}} · {{deg}}°",
+      "distance": "{{km}} km bis Jerusalem",
+      "inJerusalem": "Du bist in Jerusalem — wende dich zum Tempelberg",
+      "aligned": "Du schaust Richtung Jerusalem",
+      "unavailable": "Halte dein Telefon flach; Kompass nicht verfügbar — nutze die Gradangabe",
+      "cardinal": {
+        "N": "Norden",
+        "NE": "Nordosten",
+        "E": "Osten",
+        "SE": "Südosten",
+        "S": "Süden",
+        "SW": "Südwesten",
+        "W": "Westen",
+        "NW": "Nordwesten"
+      }
+    }
   },
   "planned": {
     "title": "Geplant",
@@ -801,7 +822,7 @@
     "nearbyAlerts": "Hinweise in der Nähe",
     "nearbyAlertsLabel": "Benachrichtige mich, wenn in meiner Nähe ein Minjan beginnt",
     "nearbyAlertsDesc": "Nutzt dein ungefähres Gebiet (~1 km).",
-    "nearbyAlertsFootnote": "Dein Gebiet wird nur verwendet, um dir diese Hinweise zu senden. Es wird anderen Nutzern nie angezeigt. Beim Ausschalten wird es gelöscht.",
+    "nearbyAlertsFootnote": "Dein Gebiet wird nur verwendet, um dir diese Hinweise zu senden und dich anonym zur Anzahl der Personen in der Nähe zu zählen (etwa 1 km, erst ab 3 Personen angezeigt). Deine Position und Identität werden nie angezeigt. Beim Ausschalten wird es gelöscht.",
     "blockedUsers": "Blockierte Nutzer",
     "noBlocked": "Du hast niemanden blockiert.",
     "unblock": "Freigeben",
@@ -822,7 +843,7 @@
   },
   "privacy": {
     "title": "Datenschutzerklärung",
-    "updated": "Zuletzt aktualisiert: November 2026",
+    "updated": "Zuletzt aktualisiert: Dezember 2026",
     "intro": "MinyanStreet hilft jüdischen Menschen, überall auf der Welt einen Minyan zu finden oder zu starten. Wir nehmen deinen Datenschutz ernst.",
     "sections": {
       "data": {
@@ -835,7 +856,7 @@
       },
       "location": {
         "title": "Standort",
-        "body": "GPS wird nur verwendet, solange die App geöffnet ist — um Minjanim in deiner Nähe zu zeigen und einen Minjan dort zu erstellen, wo du bist. Deine Position wird anderen Nutzern nie angezeigt; nur der Ort eines von dir veröffentlichten Minjans wird gezeigt. Wenn du Alarme in der Nähe aktivierst, speichern wir einen ungefähren Bereich (~1 km), den nur unser Server nutzt, um dich zu benachrichtigen; das Ausschalten löscht ihn. Vor jeder Veröffentlichung bestätigst du „Diesen Ort auf der Karte anzeigen?“; wenn du ablehnst, wird nichts veröffentlicht. Wir verfolgen deinen Standort nicht im Hintergrund, und du kannst den Zugriff jederzeit in den Geräteeinstellungen widerrufen."
+        "body": "GPS wird nur verwendet, solange die App geöffnet ist — um Minjanim in deiner Nähe zu zeigen und einen Minjan dort zu erstellen, wo du bist. Deine Position wird anderen Nutzern nie angezeigt; nur der Ort eines von dir veröffentlichten Minjans wird gezeigt. Wenn du Alarme in der Nähe aktivierst, speichern wir auf unserem Server einen ungefähren Bereich (~1 km), um dich zu benachrichtigen; das Ausschalten löscht ihn. Mitglieder, die Alarme in der Nähe aktivieren, werden anonym in einer zusammengefassten Anzahl von Personen in der Nähe (im Umkreis von etwa 1 km) gezählt, die anderen Nutzern angezeigt wird — nie ihre Position oder Identität; Zahlen unter 3 werden nicht angezeigt. Vor jeder Veröffentlichung bestätigst du „Diesen Ort auf der Karte anzeigen?“; wenn du ablehnst, wird nichts veröffentlicht. Wir verfolgen deinen Standort nicht im Hintergrund, und du kannst den Zugriff jederzeit in den Geräteeinstellungen widerrufen."
       },
       "sharing": {
         "title": "Datenweitergabe",
@@ -969,5 +990,10 @@
       "finalCount": "Endstand",
       "notFound": "Dieser Eintrag ist nicht mehr verfügbar."
     }
+  },
+  "notifyPermission": {
+    "deniedTitle": "Mitteilungen sind aus",
+    "deniedBody": "Um Hinweise zu erhalten, erlaube Mitteilungen unter Einstellungen → 10 Around → Mitteilungen.",
+    "openSettings": "Einstellungen öffnen"
   }
 }

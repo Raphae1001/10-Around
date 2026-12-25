@@ -5,6 +5,14 @@ import { useEffect, useRef, useState } from "react";
 import { mapStyleForTheme } from "@/lib/map-styles";
 import { tapLight } from "@/lib/haptics";
 import { useHtmlOverlay } from "@/components/map/useHtmlOverlay";
+import {
+  bearingToJerusalem,
+  distanceToJerusalemKm,
+  needleRotation,
+  normalizeDeg,
+  unwrapAngle,
+  watchHeading,
+} from "@/lib/compass";
 
 const API_KEY = import.meta.env.VITE_GOOGLE_MAPS_BROWSER_KEY as string | undefined;
 
@@ -33,16 +41,18 @@ export type DensityHalo = {
 };
 
 /**
- * Map pin fills. "gold" (the default tone) always follows the live
- * --accent CSS variable — read live since these SVGs are detached data
- * URIs that Google's renderer draws outside the page's CSS cascade, so
- * var(--accent) inside them would never resolve. urgent/success/sky stay
- * fixed semantic colors regardless of theme.
+ * Map pin fills come from the live theme tokens (--accent for open minyanim,
+ * --success for complete ones). The pin SVGs are detached data URIs that
+ * Google's renderer draws outside the page's CSS cascade, so var(--accent)
+ * would never resolve inside them: the token is read off <html> and
+ * normalised to rgb() (tokens may be oklch / color-mix) before baking.
+ * urgent/sky are legacy semantic tones kept for the old map screen.
  */
-const toneColor: Record<Exclude<NonNullable<MapPinDatum["tone"]>, "gold">, string> = {
-  urgent: "#A88B72",
-  success: "#6E7F74",
-  sky: "#7A8FA3",
+const toneToken: Record<NonNullable<MapPinDatum["tone"]>, [string, string]> = {
+  gold: ["--accent", "#1f95bc"],
+  success: ["--success", "#2fae7a"],
+  urgent: ["--accent", "#1f95bc"],
+  sky: ["--accent", "#1f95bc"],
 };
 
 /** Reads a CSS custom property's live value off <html> (theme-aware). */
@@ -52,8 +62,74 @@ function readCssVar(name: string, fallback: string): string {
   return v || fallback;
 }
 
-/** Navy label on every tone — same typography treatment as gold / avatar. */
-const PIN_LABEL = "#1A1A2E";
+let colorCanvas: CanvasRenderingContext2D | null | undefined;
+
+/** Any CSS color (oklch, color-mix, hex…) → rgb() string safe inside an SVG data URI. */
+function toRgb(color: string, fallback: string): string {
+  if (typeof document === "undefined") return fallback;
+  if (colorCanvas === undefined) {
+    const c = document.createElement("canvas");
+    c.width = c.height = 1;
+    colorCanvas = c.getContext("2d", { willReadFrequently: true });
+  }
+  const ctx = colorCanvas;
+  if (!ctx) return fallback;
+  ctx.clearRect(0, 0, 1, 1);
+  ctx.fillStyle = fallback;
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, 1, 1);
+  const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+  return a === 0 ? fallback : `rgb(${r},${g},${b})`;
+}
+
+/** Resolved fill color of a token, ready for SVG. */
+function tokenColor(name: string, fallback: string): string {
+  return toRgb(readCssVar(name, fallback), fallback);
+}
+
+const PIN_FONT = "-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif";
+const PIN_FONT_SIZE = 13;
+const PIN_HEIGHT = 28;
+const PIN_PAD_X = 10;
+/** Room around the pill for the soft drop shadow. */
+const PIN_SHADOW_PAD = 6;
+
+let measureCtx: CanvasRenderingContext2D | null | undefined;
+
+function measurePinText(text: string): number {
+  if (typeof document !== "undefined") {
+    if (measureCtx === undefined) measureCtx = document.createElement("canvas").getContext("2d");
+    if (measureCtx) {
+      measureCtx.font = `700 ${PIN_FONT_SIZE}px ${PIN_FONT}`;
+      return Math.ceil(measureCtx.measureText(text).width);
+    }
+  }
+  return Math.ceil(text.length * 7.6);
+}
+
+/**
+ * "7/10" pill pin: token fill, white bold count, 2px white border, soft
+ * shadow. Same recipe as the Minyanim tab mini-map pins.
+ */
+function pinIcon(tone: NonNullable<MapPinDatum["tone"]>, label = "") {
+  const [token, fallback] = toneToken[tone];
+  const fill = tokenColor(token, fallback);
+  const pillW = Math.max(PIN_HEIGHT, measurePinText(label) + PIN_PAD_X * 2);
+  const w = pillW + PIN_SHADOW_PAD * 2;
+  const h = PIN_HEIGHT + PIN_SHADOW_PAD * 2;
+  const fid = `pin-shadow-${tone}`;
+  const esc = label.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+    <defs>
+      <filter id="${fid}" x="-30%" y="-50%" width="160%" height="200%">
+        <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.22"/>
+      </filter>
+    </defs>
+    <rect x="${PIN_SHADOW_PAD + 1}" y="${PIN_SHADOW_PAD + 1}" width="${pillW - 2}" height="${PIN_HEIGHT - 2}" rx="${(PIN_HEIGHT - 2) / 2}" fill="${fill}" stroke="#ffffff" stroke-width="2" filter="url(#${fid})"/>
+    <text x="${w / 2}" y="${h / 2 + 0.5}" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-family="${PIN_FONT.replace(/'/g, "")}" font-size="${PIN_FONT_SIZE}" font-weight="700">${esc}</text>
+  </svg>`;
+  return { url: `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`, w, h };
+}
 
 function Recenter({
   center,
@@ -115,60 +191,35 @@ function ArrivalZoom({ center }: { center: { lat: number; lng: number } }) {
   return null;
 }
 
-/**
- * Round pastille pin — identical treatment for every tone (matches user avatar ring):
- * soft drop shadow, 2.5px white stroke, same size; only fill color varies.
- * Count is baked into the SVG so Google's Marker label can't diverge per tone.
- */
-function pinIcon(tone: NonNullable<MapPinDatum["tone"]>, label?: string) {
-  const fill = tone === "gold" ? readCssVar("--accent", "#C9A24A") : toneColor[tone];
-  const size = 40;
-  const r = 15;
-  const fid = `pin-shadow-${tone}`;
-  const count = label
-    ? `<text x="${size / 2}" y="${size / 2 + 0.5}" text-anchor="middle" dominant-baseline="central" fill="${PIN_LABEL}" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="800">${label}</text>`
-    : "";
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-    <defs>
-      <filter id="${fid}" x="-50%" y="-50%" width="200%" height="200%">
-        <feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#000000" flood-opacity="0.32"/>
-      </filter>
-    </defs>
-    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="${fill}" stroke="#ffffff" stroke-width="2.5" filter="url(#${fid})"/>
-    ${count}
-  </svg>`;
-  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-}
-
+/** Cluster bubble — same language as the pins: accent fill, white border + bold white count. */
 function makeClusterRenderer() {
-  const accent = readCssVar("--accent", "#C25A2E");
+  const accent = tokenColor("--accent", "#1f95bc");
   return {
     render(cluster: Cluster) {
       const { count, position } = cluster;
-      const size = count < 10 ? 42 : count < 50 ? 50 : 58;
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size + 8}" height="${size + 8}" viewBox="0 0 ${size + 8} ${size + 8}">
+      const size = count < 10 ? 36 : count < 50 ? 42 : 48;
+      const box = size + PIN_SHADOW_PAD * 2;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${box}" height="${box}" viewBox="0 0 ${box} ${box}">
       <defs>
         <filter id="s" x="-50%" y="-50%" width="200%" height="200%">
-          <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity="0.3"/>
+          <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.22"/>
         </filter>
       </defs>
-      <g filter="url(#s)">
-        <circle cx="${(size + 8) / 2}" cy="${(size + 8) / 2}" r="${size / 2}" fill="#1a1a2e" stroke="${accent}" stroke-width="2.5"/>
-      </g>
+      <circle cx="${box / 2}" cy="${box / 2}" r="${size / 2 - 1}" fill="${accent}" stroke="#ffffff" stroke-width="2" filter="url(#s)"/>
     </svg>`;
       return new google.maps.Marker({
         position,
         icon: {
           url: `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`,
-          scaledSize: new google.maps.Size(size + 8, size + 8),
-          anchor: new google.maps.Point((size + 8) / 2, (size + 8) / 2),
-          labelOrigin: new google.maps.Point((size + 8) / 2, (size + 8) / 2),
+          scaledSize: new google.maps.Size(box, box),
+          anchor: new google.maps.Point(box / 2, box / 2),
+          labelOrigin: new google.maps.Point(box / 2, box / 2),
         },
         label: {
           text: String(count),
-          color: accent,
+          color: "#ffffff",
           fontSize: "13px",
-          fontWeight: "800",
+          fontWeight: "700",
         },
         zIndex: 1000 + count,
       });
@@ -207,12 +258,13 @@ function ClusteredPins({ pins, theme }: { pins: MapPinDatum[]; theme: "light" | 
 
       const markers = pins.map((p) => {
         const tone = p.tone ?? "gold";
+        const icon = pinIcon(tone, p.label);
         const marker = new google.maps.Marker({
           position: { lat: p.lat, lng: p.lng },
           icon: {
-            url: pinIcon(tone, p.label),
-            scaledSize: new google.maps.Size(40, 40),
-            anchor: new google.maps.Point(20, 20),
+            url: icon.url,
+            scaledSize: new google.maps.Size(icon.w, icon.h),
+            anchor: new google.maps.Point(icon.w / 2, icon.h / 2),
           },
           // Count is drawn inside the SVG — no Google Label overlay.
         });
@@ -245,69 +297,106 @@ function ClusteredPins({ pins, theme }: { pins: MapPinDatum[]; theme: "light" | 
   return null;
 }
 
-/** Brand accent as hex for Google Maps APIs that don't accept oklch. */
-const INK_HEX = "#1C1F2A";
+const USER_BUBBLE = 44;
+const USER_RING = 4;
+/** Below this distance the bearing is meaningless (standing on the Temple Mount). */
+const TAIL_HIDE_KM = 0.03;
+const PERSON_GLYPH =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 20.2c0-4.2 3.7-7 8.2-7s8.2 2.8 8.2 7c0 .5-.4.8-.9.8H4.7c-.5 0-.9-.3-.9-.8z"/></svg>';
 
-/** User's own avatar (or initial) marker — ink disc, white ring, compact radial halo. */
-function UserAvatarOverlay({
+/**
+ * "You are here" bubble pin: a white ring with an accent-filled disc and the
+ * user's initials (a person glyph for guests), plus a small white tail whose
+ * tip points toward the Temple Mount in Jerusalem for prayer. The map is
+ * north-up, so the on-map direction is the great-circle bearing itself
+ * (minus the map heading, should it ever be rotated). Only the tail rotates;
+ * the disc stays upright. var(--accent) resolves live here (real DOM, not a
+ * data URI), so it follows theme changes without a re-render. The overlay
+ * wrapper is centered on the coordinates, so the disc center is the user.
+ */
+function UserLocationOverlay({
   position,
-  avatarUrl,
-  initial,
+  initials,
 }: {
   position: { lat: number; lng: number };
-  avatarUrl?: string | null;
-  initial: string;
+  initials: string;
 }) {
-  const avatarImgRef = useRef<HTMLImageElement | null>(null);
-  const initialRef = useRef<HTMLSpanElement | null>(null);
+  const map = useMap();
+  const tailRef = useRef<HTMLDivElement | null>(null);
+  const labelRef = useRef<HTMLDivElement | null>(null);
 
   useHtmlOverlay(position, 50, (div) => {
     const wrap = document.createElement("div");
-    wrap.style.cssText =
-      "position:relative;width:30px;height:30px;display:flex;align-items:center;justify-content:center;";
+    wrap.style.cssText = `position:relative;width:${USER_BUBBLE}px;height:${USER_BUBBLE}px;`;
 
-    /* Compact radial halo — ~75px radius. var(--accent) resolves live
-       against the page's cascade (unlike the SVG data URIs above), so this
-       tracks light/dark theme changes automatically without a re-render. */
-    const halo = document.createElement("div");
-    halo.style.cssText =
-      "position:absolute;left:50%;top:50%;width:150px;height:150px;margin-left:-75px;margin-top:-75px;border-radius:9999px;pointer-events:none;background:radial-gradient(circle, color-mix(in oklch, var(--accent) 55%, transparent) 0%, color-mix(in oklch, var(--accent) 15%, transparent) 70%, transparent 100%);";
+    // Tail: a full-size layer rotated around the disc center, with a white
+    // triangle on its top edge (tip outward). Drawn first so the disc covers
+    // its base and the two read as one bubble.
+    const tail = document.createElement("div");
+    tail.style.cssText = `position:absolute;inset:0;transform-origin:50% 50%;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.35));`;
+    tail.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="26" height="20" viewBox="0 0 26 20" style="position:absolute;left:50%;top:-15px;margin-left:-13px;overflow:visible" aria-hidden="true"><path d="M2 19 L13 1.5 L24 19 Z" fill="#ffffff" stroke="rgba(0,0,0,0.28)" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
 
-    const avatar = document.createElement("div");
-    avatar.style.cssText = `position:relative;width:30px;height:30px;border-radius:9999px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:${INK_HEX};color:#fff;font-weight:700;font-size:11px;font-family:Inter,sans-serif;box-shadow:0 0 0 2px oklch(1 0 0), 0 4px 10px -3px oklch(0.2 0.02 250 / 0.35);`;
+    const disc = document.createElement("div");
+    disc.style.cssText = `position:absolute;inset:0;box-sizing:border-box;border-radius:9999px;background:#ffffff;padding:${USER_RING}px;box-shadow:0 0 0 1px rgba(0,0,0,0.12),0 3px 8px rgba(0,0,0,0.22);`;
 
-    if (avatarUrl) {
-      const img = document.createElement("img");
-      img.src = avatarUrl;
-      img.alt = "";
-      img.style.cssText = "width:100%;height:100%;object-fit:cover;";
-      avatar.appendChild(img);
-      avatarImgRef.current = img;
-      initialRef.current = null;
-    } else {
-      const span = document.createElement("span");
-      span.textContent = initial;
-      avatar.appendChild(span);
-      initialRef.current = span;
-      avatarImgRef.current = null;
-    }
+    const inner = document.createElement("div");
+    inner.style.cssText =
+      "width:100%;height:100%;border-radius:9999px;background:var(--accent, #1f95bc);color:#ffffff;display:flex;align-items:center;justify-content:center;font-family:Inter,-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;font-size:15px;font-weight:700;letter-spacing:0.02em;line-height:1;user-select:none;";
 
-    wrap.appendChild(halo);
-    wrap.appendChild(avatar);
+    disc.appendChild(inner);
+    wrap.appendChild(tail);
+    wrap.appendChild(disc);
     div.appendChild(wrap);
+    tailRef.current = tail;
+    labelRef.current = inner;
 
     return () => {
-      avatarImgRef.current = null;
-      initialRef.current = null;
+      tailRef.current = null;
+      labelRef.current = null;
     };
   });
 
   useEffect(() => {
-    if (!avatarUrl && initialRef.current) initialRef.current.textContent = initial;
-    if (avatarUrl && avatarImgRef.current && avatarImgRef.current.src !== avatarUrl) {
-      avatarImgRef.current.src = avatarUrl;
-    }
-  }, [avatarUrl, initial]);
+    const el = labelRef.current;
+    if (!el) return;
+    if (initials) el.textContent = initials;
+    else el.innerHTML = PERSON_GLYPH;
+  }, [initials, map]);
+
+  useEffect(() => {
+    const tail = tailRef.current;
+    if (!tail || !map) return;
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    tail.style.transition = reduceMotion ? "none" : "transform 200ms ease-out";
+    let heading: number | null = null;
+    let shown: number | null = null;
+    const apply = () => {
+      const hide = distanceToJerusalemKm(position) < TAIL_HIDE_KM;
+      tail.style.display = hide ? "none" : "block";
+      const bearing = bearingToJerusalem(position);
+      // With a live device heading the tip behaves like a compass needle:
+      // it turns as the phone turns and points where to face. Without one,
+      // it shows the direction on the north-up map.
+      const target =
+        heading != null
+          ? needleRotation(bearing, heading)
+          : normalizeDeg(bearing - (map.getHeading?.() ?? 0));
+      shown = shown == null ? target : unwrapAngle(shown, target);
+      tail.style.transform = `rotate(${shown}deg)`;
+    };
+    apply();
+    const listener = map.addListener("heading_changed", apply);
+    const stopHeading = watchHeading((h) => {
+      heading = h;
+      apply();
+    });
+    return () => {
+      listener.remove();
+      stopHeading();
+    };
+  }, [map, position.lat, position.lng, position]);
 
   return null;
 }
@@ -406,8 +495,7 @@ function DensityDotsOverlay({
 export function GoogleMapCanvas({
   center,
   user,
-  userAvatarUrl,
-  userInitial = "?",
+  userInitials = "",
   pins = [],
   densityHalos = [],
   theme = "light",
@@ -416,8 +504,8 @@ export function GoogleMapCanvas({
 }: {
   center: { lat: number; lng: number };
   user?: { lat: number; lng: number } | null;
-  userAvatarUrl?: string | null;
-  userInitial?: string;
+  /** Initials shown in the "you are here" bubble; empty → person glyph. */
+  userInitials?: string;
   pins?: MapPinDatum[];
   densityHalos?: DensityHalo[];
   theme?: "light" | "dark";
@@ -504,9 +592,7 @@ export function GoogleMapCanvas({
                 seed={h.id}
               />
             ))}
-          {user && (
-            <UserAvatarOverlay position={user} avatarUrl={userAvatarUrl} initial={userInitial} />
-          )}
+          {user && <UserLocationOverlay position={user} initials={userInitials} />}
           <ClusteredPins pins={pins} theme={theme} />
         </Map>
       </APIProvider>

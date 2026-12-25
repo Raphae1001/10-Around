@@ -3,6 +3,7 @@ import { Bell } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
+  AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
@@ -12,15 +13,22 @@ import {
 
 type Props = {
   open: boolean;
-  /** The only way out: the system permission request always follows this screen. */
+  /** The system permission request always follows this button. */
   onAllow: () => void;
+  /** Optional "Not now" (in-app opt-ins); onboarding has no way out but Continue. */
+  onCancel?: () => void;
 };
 
-export function NotificationsPrimerDialog({ open, onAllow }: Props) {
+export function NotificationsPrimerDialog({ open, onAllow, onCancel }: Props) {
   const { t } = useTranslation();
 
   return (
-    <AlertDialog open={open}>
+    <AlertDialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next && onCancel) onCancel();
+      }}
+    >
       <AlertDialogContent className="max-w-[340px] max-h-[85vh] overflow-y-auto">
         <AlertDialogHeader>
           <div className="mx-auto mb-2 h-12 w-12 rounded-2xl bg-gold-soft dark:bg-gold/20 flex items-center justify-center text-gold">
@@ -36,6 +44,10 @@ export function NotificationsPrimerDialog({ open, onAllow }: Props) {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
+          {onCancel && (
+            // Closing (Later / Escape) goes through onOpenChange above.
+            <AlertDialogCancel>{t("common.later")}</AlertDialogCancel>
+          )}
           <AlertDialogAction onClick={onAllow}>
             {t("auth.notificationsPrimer.allow")}
           </AlertDialogAction>

@@ -87,7 +87,7 @@
     "lastNamePlaceholder": "ex. Cohen",
     "notificationsPrimer": {
       "title": "Saiba quando um minyan começar perto de você",
-      "body": "Podemos avisar-te quando um minyan começa perto de ti ou precisa de mais uma pessoa. Se permitires as notificações no ecrã seguinte, a tua área aproximada (cerca de 1 km) é guardada no nosso servidor para isso. Nunca é mostrada a outros utilizadores e podes desativar a qualquer momento nas Definições. Se recusares, não receberás estes alertas e nada é guardado.",
+      "body": "Podemos avisar-te quando um minyan começa perto de ti ou precisa de mais uma pessoa. Se permitires as notificações no ecrã seguinte, a tua área aproximada (cerca de 1 km) é guardada no nosso servidor para isso. A tua posição nunca é mostrada a outros utilizadores — apenas contas, de forma anónima, no número de pessoas por perto (mostrado só a partir de 3 pessoas). Podes desativar a qualquer momento nas Definições. Se recusares, não receberás estes alertas e nada é guardado.",
       "allow": "Continuar"
     },
     "reviewSignIn": "App Review sign-in",
@@ -168,7 +168,28 @@
     "inHour": "em {{count}} h",
     "startingNow": "começa agora",
     "startedAgo": "começou há {{count}} min",
-    "startedAgoHour": "começou há {{count}} h"
+    "startedAgoHour": "começou há {{count}} h",
+    "compass": {
+      "open": "Direção da reza",
+      "title": "Direção da reza",
+      "subtitle": "Para onde virar em direção a Jerusalém",
+      "noLocation": "Ative a localização para obter a direção",
+      "face": "Vire para {{cardinal}} · {{deg}}°",
+      "distance": "{{km}} km até Jerusalém",
+      "inJerusalem": "Você está em Jerusalém — vire para o Monte do Templo",
+      "aligned": "Você está virado para Jerusalém",
+      "unavailable": "Segure o telefone na horizontal; bússola indisponível — use o rumo",
+      "cardinal": {
+        "N": "norte",
+        "NE": "nordeste",
+        "E": "leste",
+        "SE": "sudeste",
+        "S": "sul",
+        "SW": "sudoeste",
+        "W": "oeste",
+        "NW": "noroeste"
+      }
+    }
   },
   "planned": {
     "title": "Planejado",
@@ -809,7 +830,7 @@
     "nearbyAlerts": "Alertas por proximidade",
     "nearbyAlertsLabel": "Avisar-me quando um minyan começar perto de mim",
     "nearbyAlertsDesc": "Usa sua área aproximada (~1 km).",
-    "nearbyAlertsFootnote": "Sua área é usada apenas para enviar esses alertas. Ela nunca é mostrada a outros usuários. Desativar apaga a área.",
+    "nearbyAlertsFootnote": "A tua área é usada apenas para te enviar estes alertas e para te contar, de forma anónima, no número de pessoas por perto (cerca de 1 km, mostrado só a partir de 3 pessoas). A tua posição e identidade nunca são mostradas. Desativar apaga a área.",
     "blockedUsers": "Usuários bloqueados",
     "noBlocked": "Você não bloqueou ninguém.",
     "unblock": "Desbloquear",
@@ -830,7 +851,7 @@
   },
   "privacy": {
     "title": "Política de Privacidade",
-    "updated": "Última atualização: novembro de 2026",
+    "updated": "Última atualização: dezembro de 2026",
     "intro": "MinyanStreet ajuda pessoas judias a encontrar ou iniciar um minyan em qualquer lugar do mundo. Levamos a sua privacidade a sério.",
     "sections": {
       "data": {
@@ -843,7 +864,7 @@
       },
       "location": {
         "title": "Localização",
-        "body": "O GPS só é usado enquanto a app está aberta — para mostrar os minyanim perto de ti e criar um minyan onde estás. A tua posição nunca é mostrada a outros utilizadores; só é mostrado o local de um minyan que publicas. Se ativares os alertas de proximidade, guardamos uma área aproximada (~1 km) usada apenas pelo nosso servidor para te avisar; desativá-los apaga-a. Antes de cada publicação, confirmas «Mostrar este local no mapa?»; se recusares, nada é publicado. Não seguimos a tua localização em segundo plano e podes retirar o acesso a qualquer momento nas definições do dispositivo."
+        "body": "O GPS só é usado enquanto a app está aberta — para mostrar os minyanim perto de ti e criar um minyan onde estás. A tua posição nunca é mostrada a outros utilizadores; só é mostrado o local de um minyan que publicas. Se ativares os alertas de proximidade, guardamos no nosso servidor uma área aproximada (~1 km) para te avisar; desativá-los apaga-a. Os membros que ativam os alertas de proximidade são contados, de forma anónima, num número agregado de pessoas por perto (num raio de cerca de 1 km) mostrado a outros utilizadores — nunca a sua posição nem a sua identidade; números inferiores a 3 não são mostrados. Antes de cada publicação, confirmas «Mostrar este local no mapa?»; se recusares, nada é publicado. Não seguimos a tua localização em segundo plano e podes retirar o acesso a qualquer momento nas definições do dispositivo."
       },
       "sharing": {
         "title": "Partilha de dados",
@@ -977,5 +998,10 @@
       "finalCount": "Total final",
       "notFound": "Este item não está mais disponível."
     }
+  },
+  "notifyPermission": {
+    "deniedTitle": "Notificações desativadas",
+    "deniedBody": "Para receber alertas, permite as notificações em Definições → 10 Around → Notificações.",
+    "openSettings": "Abrir Definições"
   }
 }

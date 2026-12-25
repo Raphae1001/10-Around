@@ -294,7 +294,7 @@ export function MinyanPinsStrip({
       {pins.map((p) => (
         <span
           key={p.id}
-          className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full px-2.5 py-1 text-[12px] font-semibold tabular-nums text-white shadow-soft ring-2 ring-white ${p.complete ? "bg-success" : "bg-accent"}`}
+          className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full px-2.5 py-1 text-[13px] leading-5 font-bold tabular-nums text-white shadow-soft ring-2 ring-white ${p.complete ? "bg-success" : "bg-accent"}`}
           style={{ left: `${p.x}%`, top: `${p.y}%` }}
         >
           {p.label}

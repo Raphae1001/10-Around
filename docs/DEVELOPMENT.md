@@ -20,7 +20,7 @@ Two build targets:
 - **Web**: `npm run build` → SSR output.
 - **Mobile**: `npm run build:mobile` → static SPA in `dist-mobile/`, loaded by Capacitor from disk (no remote `server.url`).
 
-Brand color: `#006dfd` (logo blue), defined in `src/lib/brand.ts`.
+Brand color: `#1f95bc` (brand blue), defined in `src/lib/brand.ts`.
 
 ## Requirements
 

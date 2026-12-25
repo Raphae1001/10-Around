@@ -21,6 +21,7 @@ import { getAppPref, setAppPref } from "@/lib/app-prefs";
 import { BlockedUsersList } from "@/components/BlockedUsersList";
 import { getPresenceLevel, setPresenceLevel } from "@/lib/presence-prefs";
 import { DangerZone } from "@/components/DangerZone";
+import { useNotifyPermission } from "@/hooks/use-notify-permission";
 
 export const Route = createFileRoute("/settings")({
   component: Settings,
@@ -175,12 +176,21 @@ function NearbyAlertsToggle({ userId }: { userId: string | undefined }) {
       cancelled = true;
     };
   }, [userId]);
+  const [busy, setBusy] = useState(false);
+  const { ensurePermission, primer } = useNotifyPermission(userId);
   async function toggle() {
-    if (!ready) return;
+    if (!ready || busy) return;
     void tapLight();
     const next = !on;
-    setOn(next);
-    await setPresenceLevel(next ? "ponctual" : "off", userId);
+    setBusy(true);
+    try {
+      // Turning alerts on needs notifications allowed first (primer → OS prompt).
+      if (next && !(await ensurePermission())) return;
+      setOn(next);
+      await setPresenceLevel(next ? "ponctual" : "off", userId);
+    } finally {
+      setBusy(false);
+    }
   }
   return (
     <>
@@ -200,6 +210,7 @@ function NearbyAlertsToggle({ userId }: { userId: string | undefined }) {
       <p className="px-4 py-3 text-[11px] text-muted-foreground border-t border-border/60 leading-relaxed">
         {t("settings.nearbyAlertsFootnote")}
       </p>
+      {primer}
     </>
   );
 }

@@ -70,8 +70,8 @@
 
   --shadow-soft: 0 1px 2px oklch(0.2 0.02 60 / 0.04), 0 8px 24px -8px oklch(0.2 0.02 60 / 0.08);
   --shadow-lifted: 0 2px 4px oklch(0.2 0.02 60 / 0.05), 0 16px 40px -12px oklch(0.2 0.02 60 / 0.12);
-  /* Blue-tinted lift for the one Primary action per screen (logo blue #006dfd). */
-  --shadow-fab: 0 6px 16px -4px rgb(0 109 253 / 0.35), 0 2px 6px rgb(0 109 253 / 0.16);
+  /* Blue-tinted lift for the one Primary action per screen (brand blue #1f95bc). */
+  --shadow-fab: 0 6px 16px -4px rgb(31 149 188 / 0.35), 0 2px 6px rgb(31 149 188 / 0.16);
   /* Back-compat aliases */
   --shadow-card: var(--shadow-soft);
   --shadow-lift: var(--shadow-lifted);
@@ -92,9 +92,9 @@
 
   /* Single brand primary — see also src/lib/brand.ts for the fixed-palette
      onboarding/splash screens, which intentionally use the same hex. */
-  --accent: #006dfd;
+  --accent: #1f95bc;
   --accent-foreground: #ffffff;
-  --accent-soft: color-mix(in srgb, #006dfd 12%, white);
+  --accent-soft: color-mix(in srgb, #1f95bc 12%, white);
 
   --dark-surface: oklch(0.22 0.012 250);
   --dark-surface-foreground: oklch(0.97 0.004 250);
@@ -140,9 +140,9 @@
   --ink-soft: oklch(0.7 0.01 250);
   --hairline: oklch(1 0 0 / 12%);
 
-  --accent: #3d8bff;
+  --accent: #3fb3d9;
   --accent-foreground: #ffffff;
-  --accent-soft: color-mix(in srgb, #3d8bff 22%, oklch(0.21 0.012 250));
+  --accent-soft: color-mix(in srgb, #3fb3d9 22%, oklch(0.21 0.012 250));
 
   --dark-surface: oklch(0.18 0.012 250);
   --dark-surface-foreground: oklch(0.97 0.004 250);

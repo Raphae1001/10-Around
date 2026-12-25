@@ -87,7 +87,7 @@
     "lastNamePlaceholder": "ex. Cohen",
     "notificationsPrimer": {
       "title": "Află când începe un minyan lângă tine",
-      "body": "Te putem anunța când începe un minyan lângă tine sau mai are nevoie de o persoană. Dacă permiți notificările pe ecranul următor, zona ta aproximativă (circa 1 km) este păstrată pe serverul nostru pentru asta. Nu este arătată niciodată altor utilizatori, iar poți dezactiva oricând în Setări. Dacă refuzi, nu vei primi aceste alerte și nu se păstrează nimic.",
+      "body": "Te putem anunța când începe un minyan lângă tine sau mai are nevoie de o persoană. Dacă permiți notificările pe ecranul următor, zona ta aproximativă (circa 1 km) este păstrată pe serverul nostru pentru asta. Poziția ta nu este arătată niciodată altor utilizatori — doar ești numărat, anonim, în numărul de persoane din jur (afișat doar de la 3 persoane). Poți dezactiva oricând în Setări. Dacă refuzi, nu vei primi aceste alerte și nu se păstrează nimic.",
       "allow": "Continuă"
     },
     "reviewSignIn": "App Review sign-in",
@@ -168,7 +168,28 @@
     "inHour": "în {{count}} h",
     "startingNow": "începe acum",
     "startedAgo": "a început acum {{count}} min",
-    "startedAgoHour": "a început acum {{count}} h"
+    "startedAgoHour": "a început acum {{count}} h",
+    "compass": {
+      "open": "Direcția rugăciunii",
+      "title": "Direcția rugăciunii",
+      "subtitle": "Încotro să te întorci spre Ierusalim",
+      "noLocation": "Activează locația pentru a afla direcția",
+      "face": "Întoarce-te spre {{cardinal}} · {{deg}}°",
+      "distance": "{{km}} km până la Ierusalim",
+      "inJerusalem": "Ești în Ierusalim — întoarce-te spre Muntele Templului",
+      "aligned": "Ești întors spre Ierusalim",
+      "unavailable": "Ține telefonul orizontal; busola nu e disponibilă — folosește unghiul",
+      "cardinal": {
+        "N": "nord",
+        "NE": "nord-est",
+        "E": "est",
+        "SE": "sud-est",
+        "S": "sud",
+        "SW": "sud-vest",
+        "W": "vest",
+        "NW": "nord-vest"
+      }
+    }
   },
   "planned": {
     "title": "Planificat",
@@ -809,7 +830,7 @@
     "nearbyAlerts": "Alerte din apropiere",
     "nearbyAlertsLabel": "Anunță-mă când începe un minyan lângă mine",
     "nearbyAlertsDesc": "Folosește zona ta aproximativă (~1 km).",
-    "nearbyAlertsFootnote": "Zona ta este folosită doar pentru a-ți trimite aceste alerte. Nu este arătată niciodată altor utilizatori. Dezactivarea o șterge.",
+    "nearbyAlertsFootnote": "Zona ta este folosită doar pentru a-ți trimite aceste alerte și pentru a te număra, anonim, în numărul de persoane din jur (circa 1 km, afișat doar de la 3 persoane). Poziția și identitatea ta nu sunt arătate niciodată. Dezactivarea o șterge.",
     "blockedUsers": "Utilizatori blocați",
     "noBlocked": "Nu ai blocat pe nimeni.",
     "unblock": "Deblochează",
@@ -830,7 +851,7 @@
   },
   "privacy": {
     "title": "Politică de confidențialitate",
-    "updated": "Ultima actualizare: noiembrie 2026",
+    "updated": "Ultima actualizare: decembrie 2026",
     "intro": "MinyanStreet ajută evreii să găsească sau să înceapă un minyan oriunde în lume. Luăm confidențialitatea în serios.",
     "sections": {
       "data": {
@@ -843,7 +864,7 @@
       },
       "location": {
         "title": "Locație",
-        "body": "GPS-ul este folosit doar cât timp aplicația este deschisă — pentru a arăta minyanim lângă tine și a crea un minyan unde te afli. Poziția ta nu este niciodată arătată altor utilizatori; se afișează doar locul unui minyan pe care îl publici. Dacă activezi alertele din apropiere, păstrăm o zonă aproximativă (~1 km) folosită doar de serverul nostru pentru a te anunța; dezactivarea o șterge. Înainte de fiecare publicare confirmi „Afișezi acest loc pe hartă?”; dacă refuzi, nu se publică nimic. Nu îți urmărim locația în fundal și poți retrage accesul oricând din setările dispozitivului."
+        "body": "GPS-ul este folosit doar cât timp aplicația este deschisă — pentru a arăta minyanim lângă tine și a crea un minyan unde te afli. Poziția ta nu este niciodată arătată altor utilizatori; se afișează doar locul unui minyan pe care îl publici. Dacă activezi alertele din apropiere, păstrăm pe serverul nostru o zonă aproximativă (~1 km) pentru a te anunța; dezactivarea o șterge. Membrii care activează alertele din apropiere sunt numărați, anonim, într-un număr agregat de persoane din jur (pe o rază de circa 1 km) afișat altor utilizatori — niciodată poziția sau identitatea lor; numerele sub 3 nu sunt afișate. Înainte de fiecare publicare confirmi „Afișezi acest loc pe hartă?”; dacă refuzi, nu se publică nimic. Nu îți urmărim locația în fundal și poți retrage accesul oricând din setările dispozitivului."
       },
       "sharing": {
         "title": "Partajarea datelor",
@@ -977,5 +998,10 @@
       "finalCount": "Număr final",
       "notFound": "Această intrare nu mai este disponibilă."
     }
+  },
+  "notifyPermission": {
+    "deniedTitle": "Notificările sunt dezactivate",
+    "deniedBody": "Pentru a primi alerte, permite notificările în Setări → 10 Around → Notificări.",
+    "openSettings": "Deschide Setări"
   }
 }

@@ -62,7 +62,7 @@ export const PRIVACY_LEGAL_SECTIONS: LegalSection[] = [
   },
   {
     title: "Push notifications",
-    body: "If you allow notifications, we store an anonymous device push token associated with your account so we can alert you about nearby minyanim and related prompts. The token contains no personal information and is deleted when you uninstall the app or delete your account.",
+    body: "If you allow notifications, we store an anonymous device push token associated with your account so we can alert you about nearby minyanim and related prompts. If you turn on nearby alerts, you are also counted, anonymously, in the number of people around (within about 1 km) shown to other users; your position and identity are never shown, and numbers under 3 are not displayed. The token contains no personal information and is deleted when you uninstall the app or delete your account.",
   },
   {
     title: "Data storage & retention",

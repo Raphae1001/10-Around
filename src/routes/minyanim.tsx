@@ -15,6 +15,7 @@ import { useBlockedUsers } from "@/hooks/use-blocked-users";
 import { useNearbyMinyanim } from "@/hooks/use-minyanim";
 import { usePeopleAround } from "@/hooks/use-people-around";
 import { useHistory } from "@/hooks/use-history";
+import { useNotifyPermission } from "@/hooks/use-notify-permission";
 import { distanceMeters } from "@/lib/geo";
 import { isLiveOnMap, isNearbySoon, minyanStartMs, NEARBY_RADIUS_M } from "@/lib/minyan-live";
 import { getPresenceLevel, setPresenceLevel } from "@/lib/presence-prefs";
@@ -117,11 +118,15 @@ function MinyanimScreen() {
     };
   }, [userId]);
 
+  const { ensurePermission, primer: notifyPrimer } = useNotifyPermission(userId);
+
   const turnOnAlerts = useCallback(async () => {
     if (alertsOn || alertsBusy) return;
     void tapLight();
     setAlertsBusy(true);
     try {
+      // Alerts are push notifications: only opt in once the OS allows them.
+      if (!(await ensurePermission())) return;
       await setPresenceLevel("ponctual", userId);
       if (position) await setNotifyMe(true, position);
       setAlertsOn(true);
@@ -131,7 +136,7 @@ function MinyanimScreen() {
     } finally {
       setAlertsBusy(false);
     }
-  }, [alertsOn, alertsBusy, userId, position, t]);
+  }, [alertsOn, alertsBusy, ensurePermission, userId, position, t]);
 
   const goCreate = useCallback(() => {
     void navigate({ to: "/create", search: { from: "map" } });
@@ -316,6 +321,7 @@ function MinyanimScreen() {
         )}
       </div>
       {dialogs}
+      {notifyPrimer}
     </MobileFrame>
   );
 }
