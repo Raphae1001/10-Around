@@ -4,7 +4,7 @@
 
 <h1 align="center">10 Around</h1>
 
-<p align="center"><strong>Find or start a minyan around you, in real time.</strong></p>
+<p align="center"><strong>From "we need a minyan" to ten people who show up.</strong></p>
 
 <p align="center">
   <a href="https://apps.apple.com/app/id6802715768"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" height="44" /></a>
@@ -14,7 +14,7 @@
   <a href="https://github.com/Raphae1001/10-Around/actions/workflows/ci.yml"><img src="https://github.com/Raphae1001/10-Around/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
 </p>
 
-A minyan, the quorum for Jewish communal prayer, takes ten people. When you are at an airport, at the office or in a new city, the hard part is knowing who else is around. 10 Around shows the minyanim near you, how many people each one still needs, and lets you start your own in a few seconds.
+A minyan is the quorum of ten needed for Jewish communal prayer. Away from home or between fixed prayer times, finding one is uncertain. 10 Around shows the minyanim near you, lets you start one where you are, and tells you whether it is really going to happen.
 
 It runs on iPhone and on the web from a single codebase, in 14 languages including Hebrew, Yiddish and Arabic (right to left).
 
@@ -32,11 +32,18 @@ It runs on iPhone and on the web from a single codebase, in 14 languages includi
 
 <sub>Screenshots use sample data.</sub>
 
+## From interest to attendance
+
+1. **Start.** Anyone opens a minyan. People nearby who turned on alerts are notified.
+2. **Commit.** Each participant says "I'm ready now" or "I'll wait instead".
+3. **Confirm.** When ten are ready, everyone has 10 minutes to arrive. If the time passes without ten, the organizer decides.
+4. **Follow up.** Participants say whether they made it, which builds a trust score.
+
 ## Features
 
 - **Live map** of minyanim, with the count out of ten and a compass that points to Jerusalem.
 - **Start or schedule** a minyan. Two minyanim cannot be opened at the same place and time.
-- **Confirmation at ten**: everyone is notified and gets ten minutes to arrive.
+- **Guest mode**: use the app without creating an account.
 - **Notifications** when a minyan starts nearby, and ten minutes before one you planned.
 - **Trips abroad**: find other travelers in the same city on the same dates.
 - **Group chat** for each minyan and each city.
