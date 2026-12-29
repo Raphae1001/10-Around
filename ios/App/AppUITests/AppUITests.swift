@@ -171,13 +171,19 @@ final class AppUITests: XCTestCase {
         XCTAssertTrue(waitForAny(["Settings"], timeout: 10), "Settings not shown")
         tap("Back")
 
-        // Create screen: open and leave without publishing.
-        tap("Now")
-        XCTAssertTrue(waitForAny(["Start a minyan"], timeout: 10), "Create screen not shown")
+        // From Home: Profile also shows a "Minyanim" stat, which would match first.
+        tap("Home")
+        tap("Minyanim")
+        XCTAssertTrue(waitForAny(["Notify me", "Start a minyan"], timeout: 15), "Minyanim tab not shown")
+        assertAlive("minyanim")
+
+        // Create screen, opened from the map: back returns to the map, nothing is published.
+        tap("Home")
+        tapUntil("Start a minyan here", shows: ["Back"])
         assertAlive("create")
         tap("Back")
 
-        XCTAssertTrue(waitForAny(["Home", "Profile"], timeout: 10))
+        XCTAssertTrue(waitForAny(["Start a minyan here"], timeout: 15), "Back did not return to the map")
         assertAlive("end of navigation loop")
     }
 
