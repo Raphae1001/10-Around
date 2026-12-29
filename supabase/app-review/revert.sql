@@ -1,7 +1,7 @@
--- Run this in the Supabase SQL editor once the App Store review is over.
+-- Undoes setup.sql. Run it in the Supabase SQL editor once the App Store review is over.
 -- It removes the sample minyanim, the sample members, the sample city group and their chats,
 -- and restores the exact 1 km behaviour of nearby_minyanim().
--- The App Review account itself (appreview@...) is NOT deleted here: see the last lines. It is NOT in migrations/ on purpose: it must not run automatically.
+-- The review account itself is not deleted here: see the last lines.
 
 SELECT cron.unschedule('refresh-app-review-demo');
 DROP FUNCTION IF EXISTS public.refresh_app_review_demo();
