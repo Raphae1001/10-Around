@@ -4,7 +4,7 @@
 
 <h1 align="center">10 Around</h1>
 
-<p align="center"><strong>Find or start a minyan around you, in real time.</strong></p>
+<p align="center"><strong>From "we need a minyan" to ten people who show up.</strong></p>
 
 <p align="center">
   <a href="https://apps.apple.com/app/id6802715768">
@@ -14,22 +14,26 @@
 
 ---
 
+## Why
+
+A minyan is the quorum of ten needed for Jewish communal prayer. Away from home or between fixed prayer times, finding one is uncertain. 10 Around lets you start one where you are and see whether it is really going to happen.
+
 ## What it does
 
 - **Map** — see the minyanim around you and how many people are nearby, then join in one tap or tap **Start a minyan here**.
 - **Minyanim** — live minyanim near you, the number of people around, and your history.
 - **Planned** — schedule a minyan or share a trip abroad. Get a reminder 10 minutes before and add it to your calendar.
+- **Chat** — each minyan and each travel city has its own group thread.
 - **Invite friends** — share a minyan or the app. Links show a clean preview with the city.
+- **Guest mode** — use the app without creating an account.
 - **Safe by design** — report or block anyone in a couple of taps.
 
-## How it works
+## From interest to attendance
 
-<!-- Screenshots go in docs/screenshots/ (1-find.png, 2-join.png, 3-pray.png, 4-travel.png). They will be added later; until then only the captions show. -->
-
-| 1. Find | 2. Join or start | 3. Pray together | 4. Travel |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/1-find.png" width="200" alt="" /> | <img src="docs/screenshots/2-join.png" width="200" alt="" /> | <img src="docs/screenshots/3-pray.png" width="200" alt="" /> | <img src="docs/screenshots/4-travel.png" width="200" alt="" /> |
-| Open the app: minyanim nearby and how many people are around. | Join a minyan, or start one right where you are. | Invite friends, chat and confirm. Complete at 10. | Going abroad? Share your dates and pray with others in the same city. |
+1. **Start** — anyone opens a minyan; people nearby who turned on alerts are notified.
+2. **Commit** — each participant says "I'm ready now" or "I'll wait".
+3. **Confirm** — when ten are ready, everyone has 10 minutes to meet. If the deadline passes without ten, the organizer decides.
+4. **Follow up** — participants say whether they made it, which builds a trust score.
 
 ## Privacy
 

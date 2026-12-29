@@ -126,4 +126,4 @@ Hidden prototype screens are gated by `LEGACY_SCREENS_ENABLED` in `src/lib/featu
 
 ## More docs
 
-`NATIVE_SETUP.md`, `IOS_READINESS.md`, `TESTFLIGHT_GUIDE.md`, `ANDROID_READINESS.md`, `STORE_COMPLIANCE.md`.
+`NATIVE_SETUP.md`, `TESTFLIGHT_GUIDE.md`.

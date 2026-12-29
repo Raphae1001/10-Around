@@ -73,7 +73,7 @@ After changing web code, always re-run `cap:sync` before testing in Xcode/Androi
 - Set your **Team** under Signing & Capabilities
 - `Info.plist` includes `NSLocationWhenInUseUsageDescription` (required for map/nearby)
 
-See `IOS_READINESS.md` and `TESTFLIGHT_GUIDE.md`.
+See `TESTFLIGHT_GUIDE.md`.
 
 ### Universal Links (optional)
 
@@ -88,8 +88,6 @@ See `IOS_READINESS.md` and `TESTFLIGHT_GUIDE.md`.
 - Application ID: `com.raphaelkalfon.minyannow`
 - Open `android/` in Android Studio
 - Replace SHA-256 fingerprints in `public/.well-known/assetlinks.json` with your upload/signing keys
-
-See `ANDROID_READINESS.md`.
 
 ---
 

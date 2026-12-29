@@ -14,7 +14,7 @@ In Xcode:
 
 1. Select target **App** → Signing & Capabilities → set Team, verify Bundle ID `com.raphaelkalfon.minyannow`
 2. Add capability: **Push Notifications** (anonymous auth — no Sign in with Apple required)
-3. `Info.plist` already includes location usage string (see `IOS_READINESS.md`)
+3. `Info.plist` already includes location usage string
 4. Top bar → device selector → **Any iOS Device (arm64)**
 5. Product → Archive
 6. Wait for Organizer to open
@@ -48,7 +48,7 @@ In Organizer:
 
 1. App Store Connect → App Store → "+ Version" → 1.0.0
 2. Fill in: description, keywords, support URL (`/support`), marketing URL, screenshots, app icon
-3. Privacy → Data Collection: declare per `STORE_COMPLIANCE.md`
+3. Privacy → Data Collection: declare per the in-app privacy policy (`/privacy`)
 4. Age rating questionnaire
 5. Pricing: Free
 6. Submit for Review
@@ -82,7 +82,7 @@ In Android Studio:
    - Ads: No
    - Content rating questionnaire
    - Target audience: 13+
-   - **Data Safety form** — answers in `ANDROID_READINESS.md`
+   - **Data Safety form** — match the privacy policy (`/privacy`)
    - Government apps: No
    - Financial features: No
    - Health: No
