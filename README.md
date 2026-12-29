@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/logo/logo-10.png" alt="10 Around" width="120" />
+  <img src="public/logo/logo-10.png" alt="10 Around logo" width="112" />
 </p>
 
 <h1 align="center">10 Around</h1>
@@ -7,50 +7,130 @@
 <p align="center"><strong>Find or start a minyan around you, in real time.</strong></p>
 
 <p align="center">
-  <a href="https://apps.apple.com/app/id6802715768">
-    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" height="48" />
-  </a>
+  <a href="https://apps.apple.com/app/id6802715768"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" height="44" /></a>
 </p>
 
----
+<p align="center">
+  <a href="https://github.com/Raphae1001/10-Around/actions/workflows/ci.yml"><img src="https://github.com/Raphae1001/10-Around/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
+</p>
 
-## What it does
+A minyan, the quorum for Jewish communal prayer, takes ten people. When you are at an airport, at the office or in a new city, the hard part is knowing who else is around. 10 Around shows the minyanim near you, how many people each one still needs, and lets you start your own in a few seconds.
 
-- **Map** — see the minyanim around you and how many people are nearby, then join in one tap or tap **Start a minyan here**.
-- **Minyanim** — live minyanim near you, the number of people around, and your history.
-- **Planned** — schedule a minyan or share a trip abroad. Get a reminder 10 minutes before and add it to your calendar.
-- **Invite friends** — share a minyan or the app. Links show a clean preview with the city.
-- **Safe by design** — report or block anyone in a couple of taps.
+It runs on iPhone and on the web from a single codebase, in 14 languages including Hebrew, Yiddish and Arabic (right to left).
 
-## How it works
+## The app
 
-<!-- Screenshots go in docs/screenshots/ (1-find.png, 2-join.png, 3-pray.png, 4-travel.png). They will be added later; until then only the captions show. -->
+| Map | Minyanim | Start a minyan |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/map.png" width="240" alt="Map with nearby minyanim showing 7/10 and 4/10, and 23 people around" /> | <img src="docs/screenshots/minyanim.png" width="240" alt="Minyanim tab with live minyanim to join and personal history" /> | <img src="docs/screenshots/start.png" width="240" alt="Form to start a minyan: place, prayer, time and number of people" /> |
+| Each pin shows how many of the ten are there. | What is live near you, and your own history. | Place and prayer are filled in for you. |
 
-| 1. Find | 2. Join or start | 3. Pray together | 4. Travel |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/1-find.png" width="200" alt="" /> | <img src="docs/screenshots/2-join.png" width="200" alt="" /> | <img src="docs/screenshots/3-pray.png" width="200" alt="" /> | <img src="docs/screenshots/4-travel.png" width="200" alt="" /> |
-| Open the app: minyanim nearby and how many people are around. | Join a minyan, or start one right where you are. | Invite friends, chat and confirm. Complete at 10. | Going abroad? Share your dates and pray with others in the same city. |
+| Join | Plan ahead | Profile |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/minyan.png" width="240" alt="Minyan details, 7 of 10 present, with the ready now button" /> | <img src="docs/screenshots/planned.png" width="240" alt="Planned minyanim and trips abroad" /> | <img src="docs/screenshots/profile.png" width="240" alt="Profile with statistics, badges and invite friends" /> |
+| Say you are ready now, or that you will wait. | Schedule a minyan or announce a trip abroad. | Your stats, badges and backup mode. |
+
+<sub>Screenshots use sample data.</sub>
+
+## Features
+
+- **Live map** of minyanim, with the count out of ten and a compass that points to Jerusalem.
+- **Start or schedule** a minyan. Two minyanim cannot be opened at the same place and time.
+- **Confirmation at ten**: everyone is notified and gets ten minutes to arrive.
+- **Notifications** when a minyan starts nearby, and ten minutes before one you planned.
+- **Trips abroad**: find other travelers in the same city on the same dates.
+- **Group chat** for each minyan and each city.
+- **Zmanim** (prayer times) computed for your location.
+- **Sharing** with a link preview, and "Add to calendar".
+- **Safety**: report, block, message filtering, and account deletion inside the app.
 
 ## Privacy
 
-10 Around never shows where people are. You only see **how many** people are around (within 1 km, and "fewer than 3" when there are only a few) — never their position. The only places on the map are minyan meeting points.
+Location is the sensitive part of this app, so it is limited by design:
 
-## Languages
+- **People are never placed on the map.** Only minyan meeting points are.
+- **You see a number, not positions.** It covers people within about 1 km, and below three it only says "fewer than 3".
+- **Stored location is approximate.** For nearby alerts the database keeps an area of about 1 km, not GPS coordinates.
+- **Names are hidden by default** from other members, unless you choose to show yours.
+- **Shared links** show the city, never the address.
 
-English · Français · עברית · Español · Русский · Português · Deutsch · Italiano · ייִדיש · العربية · Nederlands · Polski · Українська · Română
+## How it is built
 
-## Built with
-
-React · TypeScript · Vite · TanStack · Tailwind CSS · Supabase · Google Maps · Capacitor
-
-## Development
-
-```bash
-npm install && npm run dev
+```mermaid
+flowchart LR
+  subgraph client["One React codebase"]
+    web["Web<br/>server-rendered, Vercel"]
+    ios["iOS<br/>bundled app, Capacitor"]
+  end
+  subgraph supabase["Supabase"]
+    db[("Postgres<br/>row-level security, SQL functions")]
+    rt["Realtime"]
+    fn["Edge Functions"]
+    cron["Scheduled jobs"]
+  end
+  maps["Google Maps"]
+  apns["Apple Push Notifications"]
+  client --> db
+  rt --> client
+  db --> rt
+  cron --> db
+  db --> fn --> apns --> ios
+  client --> maps
 ```
 
-Setup, builds (web, iOS, Android) and database notes are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+| | |
+| --- | --- |
+| **App** | React 19, TypeScript, Vite, TanStack Router and Start, Tailwind CSS 4, i18next |
+| **iOS** | Capacitor 8, Swift Package Manager, Xcode Cloud to TestFlight |
+| **Backend** | Supabase: Postgres, Auth, Realtime, Edge Functions |
+| **Quality** | TypeScript, ESLint, Vitest, XCUITest, GitHub Actions |
+
+Some choices worth knowing:
+
+- **Key rules live in the database.** Head counts, end times, the gap between two minyanim you join, and who can read what are enforced in Postgres, not only in the app.
+- **The iOS app is not a website in a frame.** It loads its own bundled files and uses native location, push, haptics, sharing and Sign in with Apple.
+- **Translations are tested.** A test fails if a language misses a key, or if the code uses a key that does not exist.
+
+## Run it locally
+
+You need Node 22 or later, a Supabase project and a Google Maps browser key.
+
+```bash
+git clone https://github.com/Raphae1001/10-Around.git
+cd 10-Around
+npm install
+cp .env.example .env   # then fill in your keys
+npm run dev
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the web app locally |
+| `npm test` | Run the unit tests |
+| `npm run lint` | Check the code style |
+| `npm run build` | Build the web app |
+| `npm run cap:ios` | Build the app and open it in Xcode |
+
+Database, native builds and releases are covered in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
+## Project structure
+
+```
+src/
+  routes/           one file per screen
+  components/       shared interface parts
+  hooks/            live data: minyanim, people around, history
+  lib/              rules and helpers, with their tests
+  i18n/locales/     14 languages
+supabase/
+  migrations/       database schema, rules and scheduled jobs
+  functions/        push notifications, reports, account deletion
+ios/  android/      native projects
+docs/               developer guide and screenshots
+```
+
+The Android project is in the repository but is not published yet.
 
 ---
 
-<p align="center">© 10 Around. All rights reserved.</p>
+<p align="center"><sub>© 10 Around. All rights reserved.</sub></p>

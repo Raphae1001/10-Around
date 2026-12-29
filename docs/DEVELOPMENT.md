@@ -1,129 +1,99 @@
-# Development
+# Developer guide
 
-Technical guide for working on 10 Around. Internal code name: `minyannow` (package, bundle ID).
+Setup, database, native builds and releases. For what the app does and how it is built, start with the [README](../README.md).
 
-## Stack
+The internal name is `minyannow`: you will see it in the bundle ID (`com.raphaelkalfon.minyannow`) and in the Xcode project.
 
-| Layer       | Tech                                                                            |
-| ----------- | ------------------------------------------------------------------------------- |
-| Frontend    | React + TypeScript + Vite                                                       |
-| Routing     | TanStack Router (+ TanStack Start for web SSR)                                  |
-| UI          | Tailwind CSS, custom components, lucide-react                                   |
-| i18n        | i18next — 14 languages (en, fr, he, es, ru, pt, de, it, yi, ar, nl, pl, uk, ro) |
-| Maps        | Google Maps (`@vis.gl/react-google-maps`) + MarkerClusterer                     |
-| Backend     | Supabase (Postgres + RLS, Realtime, Edge Functions)                             |
-| Mobile      | Capacitor 8 (iOS + Android)                                                     |
-| Web hosting | Vercel                                                                          |
+## Two builds, one codebase
 
-Two build targets:
+| | Web | iOS and Android |
+| --- | --- | --- |
+| Command | `npm run build` | `npm run build:mobile` |
+| Config | `vite.config.ts` | `vite.mobile.config.ts` |
+| Output | Server-rendered app for Vercel | Static app in `dist-mobile/`, bundled by Capacitor |
 
-- **Web**: `npm run build` → SSR output.
-- **Mobile**: `npm run build:mobile` → static SPA in `dist-mobile/`, loaded by Capacitor from disk (no remote `server.url`).
+Three things to keep as they are:
 
-Brand color: `#1f95bc` (brand blue), defined in `src/lib/brand.ts`.
-
-## Requirements
-
-- Node 18+ and npm
-- A Supabase project
-- A Google Maps browser key
-- iOS: macOS + Xcode · Android: Android Studio + JDK
+- **No `server.url` in `capacitor.config.ts`.** The app must load its own files; Apple rejects apps that only wrap a website.
+- **No `index.html` at the root.** The mobile build uses `index.mobile.html`; a root file would break the web build.
+- **Two separate Vite configs.** The web one renders on the server, the mobile one cannot.
 
 ## Configuration
 
-`.env` is not committed. Copy `.env.example` to `.env` and fill in the values (Supabase URL and keys, app URL `VITE_APP_URL`, Google Maps key).
+Copy `.env.example` to `.env`. Every `VITE_` value ends up in the app that users download, so none of them can be a secret. Restrict the Google Maps key in Google Cloud.
 
-> The Google Maps browser key ships in the bundle: restrict it by HTTP referrer / bundle ID.
-> The Supabase service role key is secret: server side only, never in the client.
+In Supabase, under Authentication → URL Configuration:
 
-## Run locally
+- **Site URL:** the production web address.
+- **Redirect URLs:** `<web address>/**` and `http://localhost:5173/**`.
+
+Edge Functions read their secrets from Supabase (`npx supabase secrets set NAME=value`):
+
+| Secret | Used for |
+| --- | --- |
+| `APNS_AUTH_KEY`, `APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_TOPIC`, `APNS_ENV` | Push notifications |
+| `RESEND_API_KEY`, `MODERATION_EMAIL_FROM`, `MODERATION_EMAIL_TO` | E-mail sent when someone reports content |
+
+## Checks
+
+GitHub Actions runs these on every pull request and on `main`:
 
 ```bash
-npm install
-npm run dev        # http://localhost:5173
+npx tsc --noEmit
 npm run lint
 npm test
-npx tsc --noEmit
+npm run build
+npm run build:mobile
 ```
 
-## Database (Supabase)
+The iPhone interface tests are in `ios/App/AppUITests`. They sign in as a guest in a simulated, remote location, never publish a minyan, and delete the guest account at the end. Run them from Xcode, after `npx cap sync ios`.
 
-Migrations live in `supabase/migrations/`, Edge Functions in `supabase/functions/`.
+## Database
+
+The schema, the security rules and the scheduled jobs are in `supabase/migrations`, the functions in `supabase/functions`.
 
 ```bash
 npx supabase db push --linked
+npx supabase functions deploy <name>
 npx supabase gen types typescript --linked > src/integrations/supabase/types.ts
-npx supabase functions deploy <function-name>
 ```
 
-v2 rollout order: apply `20261224120000` → `20261224123000`, deploy the `notify-minyan-reminder` function, then apply `20261224124000_schedule_reminder_cron.sql` (it starts the every-minute reminder job). Until the v2 migrations are applied the app keeps working: minyan creation falls back to the v1 RPC path, and the history / people-around sections are hidden.
+Never edit or delete a migration that has already been applied: add a new one.
 
-Main tables: `profiles`, `minyanim`, `minyan_participants`, `minyan_confirmations`, `member_presence` (coarse ~1 km area, never exact GPS), `chat_threads` / `chat_thread_members` / `chat_messages`, `content_reports`, `user_blocks`, `user_push_tokens`.
+| Table | Content |
+| --- | --- |
+| `profiles` | Name, language, preferences |
+| `minyanim`, `minyan_participants`, `minyan_confirmations` | Minyanim and who takes part |
+| `minyan_history` | Each person's history, kept after a minyan is deleted |
+| `member_presence` | Approximate area (about 1 km) of members who turned on nearby alerts |
+| `chat_threads`, `chat_thread_members`, `chat_messages` | Group chats |
+| `content_reports`, `user_blocks` | Moderation |
+| `user_push_tokens` | Devices that receive notifications |
 
-RLS is enabled on every table. Location counts go through `SECURITY DEFINER` RPCs with a fixed `search_path`.
+Row-level security is on for every table.
 
 ### Product rules
 
-- A minyan is complete at 10 people.
-- People around = a number only, within 1 km; under 3 it shows "fewer than 3". Positions are never shown.
-- A new street minyan is blocked if another one exists within 200 m at the same time.
-- You cannot join two minyanim starting less than 30 minutes apart (enforced in the database too).
-- Street and scheduled minyanim end 10 minutes after their start; expired rows are kept 24 h. Your history stays.
-- Scheduled minyanim: push reminder 10 minutes before, plus "Add to calendar".
-- Share links show the city only.
-- Trips (stays) never appear on the map, only in Planned.
+- A minyan is complete at 10 people. Everyone then gets 10 minutes to arrive.
+- It ends 10 minutes after its start time, and is deleted 24 hours later. History stays.
+- A new minyan is refused when another one exists within 200 m at the same time.
+- You cannot join two minyanim that start less than 30 minutes apart.
+- Planned minyanim send a reminder 10 minutes before.
+- Trips appear in Planned only, never on the map.
+- Guest accounts are deleted after 5 days without activity, other accounts after 1 year.
 
-## Build & deploy
+## Releases
 
-**Web** — `npm run build`, deployed through the Vercel integration on `main`.
+**Web.** Vercel deploys `main` automatically.
 
-**iOS**
-
-```bash
-sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
-npm run cap:ios    # build:mobile + sync + open Xcode
-```
-
-In Xcode, set your signing team on the **App** target, pick a device, Run.
-
-**Android**
+**iOS.** Xcode Cloud builds `main` and sends it to TestFlight. `ios/App/ci_scripts/ci_post_clone.sh` installs the dependencies and builds the app files first. To build on your Mac:
 
 ```bash
-npm run cap:android
+npm run cap:ios
 ```
 
-## Project structure
+**Android.** Not published yet. `npm run cap:android` opens the project in Android Studio. Before a first release, put the signing key fingerprints in `public/.well-known/assetlinks.json` so links open the app, then build a signed bundle with `./gradlew bundleRelease`.
 
-```
-src/
-  routes/            # screens (TanStack Router, file-based)
-  components/        # shared UI
-  hooks/             # data hooks (minyanim, presence, blocks, ...)
-  lib/               # brand, geo, feature flags, rules, helpers
-  i18n/locales/      # 14 languages
-  integrations/supabase/
-supabase/
-  migrations/        # versioned SQL schema
-  functions/         # edge functions
-ios/ android/        # Capacitor native projects
-docs/                # this guide + README screenshots
-```
+### App Review demo
 
-Hidden prototype screens are gated by `LEGACY_SCREENS_ENABLED` in `src/lib/feature-flags.ts`.
-
-## npm scripts
-
-| Script                 | Purpose                                   |
-| ---------------------- | ----------------------------------------- |
-| `npm run dev`          | Web dev server                            |
-| `npm run build`        | Web build (SSR)                           |
-| `npm run build:mobile` | SPA build for Capacitor                   |
-| `npm run cap:sync`     | build:mobile + `cap sync`                 |
-| `npm run cap:ios`      | build:mobile + sync + open Xcode          |
-| `npm run cap:android`  | build:mobile + sync + open Android Studio |
-| `npm run lint`         | ESLint                                    |
-| `npm test`             | Vitest                                    |
-
-## More docs
-
-`NATIVE_SETUP.md`, `IOS_READINESS.md`, `TESTFLIGHT_GUIDE.md`, `ANDROID_READINESS.md`, `STORE_COMPLIANCE.md`.
+`supabase/app-review/setup.sql` creates the review account and sample content that only this account can see. `revert.sql` removes the content after the review. Both are run by hand in the Supabase SQL editor; the steps are at the top of each file. Never commit the password.
