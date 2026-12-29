@@ -54,6 +54,9 @@ function Inner({ value, onChange, onPick, placeholder, citiesOnly, className }: 
   const debounceRef = useRef<number | null>(null);
 
   const lastQueryRef = useRef<string>("");
+  // Last text typed by hand. Suggestions are for typing only, not for a value
+  // filled in by GPS or by picking a suggestion.
+  const typedRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (!placesLib) return;
@@ -62,7 +65,8 @@ function Inner({ value, onChange, onPick, placeholder, citiesOnly, className }: 
 
     if (debounceRef.current) window.clearTimeout(debounceRef.current);
     const q = value.trim();
-    if (!q || q.length < 2) {
+    if (value !== typedRef.current || q.length < 2) {
+      lastQueryRef.current = "";
       setSuggestions([]);
       setOpen(false);
       return;
@@ -129,7 +133,10 @@ function Inner({ value, onChange, onPick, placeholder, citiesOnly, className }: 
       <div className="relative">
         <input
           value={value}
-          onChange={(e) => onChange(e.target.value)}
+          onChange={(e) => {
+            typedRef.current = e.target.value;
+            onChange(e.target.value);
+          }}
           onFocus={() => suggestions.length > 0 && setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 150)}
           placeholder={placeholder}

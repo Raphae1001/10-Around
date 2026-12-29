@@ -158,7 +158,6 @@ function ArrivalZoom({ center }: { center: { lat: number; lng: number } }) {
   const doneRef = useRef(false);
   useEffect(() => {
     if (!map || doneRef.current) return;
-    doneRef.current = true;
 
     map.setCenter(center);
     map.setZoom(ARRIVAL_START_ZOOM);
@@ -172,6 +171,8 @@ function ArrivalZoom({ center }: { center: { lat: number; lng: number } }) {
       const zoom = ARRIVAL_START_ZOOM + (TARGET_ZOOM - ARRIVAL_START_ZOOM) * easeOutCubic(t);
       map.setZoom(zoom);
       if (t < 1) raf = requestAnimationFrame(step);
+      // Only once it has finished: an interrupted run (StrictMode remount) starts again.
+      else doneRef.current = true;
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
