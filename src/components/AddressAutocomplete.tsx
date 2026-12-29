@@ -1,3 +1,4 @@
+/// <reference types="google.maps" />
 import { APIProvider, useMapsLibrary } from "@vis.gl/react-google-maps";
 import { useEffect, useRef, useState } from "react";
 import { Loader2, MapPin } from "lucide-react";
@@ -45,11 +46,11 @@ export function AddressAutocomplete(props: Props) {
 }
 
 function Inner({ value, onChange, onPick, placeholder, citiesOnly, className }: Props) {
-  const placesLib = useMapsLibrary("places") as any;
-  const [suggestions, setSuggestions] = useState<any[]>([]);
+  const placesLib = useMapsLibrary("places");
+  const [suggestions, setSuggestions] = useState<google.maps.places.AutocompleteSuggestion[]>([]);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const sessionTokenRef = useRef<any>(null);
+  const sessionTokenRef = useRef<google.maps.places.AutocompleteSessionToken | null>(null);
   const debounceRef = useRef<number | null>(null);
 
   const lastQueryRef = useRef<string>("");
@@ -95,20 +96,20 @@ function Inner({ value, onChange, onPick, placeholder, citiesOnly, className }: 
     };
   }, [value, placesLib, citiesOnly]);
 
-  async function handlePick(s: any) {
+  async function handlePick(s: google.maps.places.AutocompleteSuggestion) {
     if (!s.placePrediction) return;
     const place = s.placePrediction.toPlace();
     await place.fetchFields({
       fields: ["formattedAddress", "location", "addressComponents", "displayName"],
     });
     const addr = place.formattedAddress ?? place.displayName ?? s.placePrediction.text?.text ?? "";
-    const comps: any[] = place.addressComponents ?? [];
+    const comps = place.addressComponents ?? [];
     const city =
-      comps.find((c: any) => c.types.includes("locality"))?.longText ??
-      comps.find((c: any) => c.types.includes("postal_town"))?.longText ??
-      comps.find((c: any) => c.types.includes("administrative_area_level_2"))?.longText ??
+      comps.find((c) => c.types.includes("locality"))?.longText ??
+      comps.find((c) => c.types.includes("postal_town"))?.longText ??
+      comps.find((c) => c.types.includes("administrative_area_level_2"))?.longText ??
       null;
-    const country = comps.find((c: any) => c.types.includes("country"))?.longText ?? null;
+    const country = comps.find((c) => c.types.includes("country"))?.longText ?? null;
 
     onChange(addr);
     onPick({

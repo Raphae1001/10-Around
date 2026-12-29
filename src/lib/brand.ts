@@ -13,6 +13,3 @@ export const BRAND_BG = "#ffffff";
 export const BRAND_HALO = "color-mix(in srgb, #1f95bc 6%, white)";
 /** Neutral, non-warm shadow for the logo mark. */
 export const BRAND_SHADOW = "0 8px 30px rgba(0,0,0,0.08)";
-/** Blue-tinted lift for the Primary CTA on brand screens (mirrors --shadow-fab). */
-export const BRAND_CTA_SHADOW =
-  "0 6px 16px -4px rgb(31 149 188 / 0.35), 0 2px 6px rgb(31 149 188 / 0.16)";

@@ -33,14 +33,14 @@ export function ConfirmationPrompt() {
     if (!user) return;
     let alive = true;
     const load = async () => {
-      const { data } = await (supabase as any)
+      const { data } = await supabase
         .from("minyan_confirmations")
         .select("id, minyan_id, role, answer, minyanim(address)")
         .eq("user_id", user.id)
         .is("answer", null);
       if (!alive || !data) return;
       setQueue(
-        data.map((r: any) => ({
+        data.map((r) => ({
           id: r.id,
           minyan_id: r.minyan_id,
           role: r.role,
@@ -71,7 +71,7 @@ export function ConfirmationPrompt() {
 
   async function answer(value: "yes" | "no") {
     if (!current) return;
-    const { error } = await (supabase as any).rpc("answer_confirmation", {
+    const { error } = await supabase.rpc("answer_confirmation", {
       _minyan_id: current.minyan_id,
       _answer: value,
     });

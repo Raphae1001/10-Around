@@ -163,20 +163,3 @@ export function pageView(path: string, title?: string) {
     }
   });
 }
-
-export function setAnalyticsEnabled(enabled: boolean) {
-  if (!isBrowser()) return;
-  try {
-    localStorage.setItem("minyannow.analytics.enabled", enabled ? "1" : "0");
-  } catch {
-    /* ignore */
-  }
-}
-
-export function isAnalyticsEnabled(): boolean {
-  return userEnabled();
-}
-
-export function isAnalyticsConfigured(): boolean {
-  return Boolean(GA_ID || CLARITY_ID);
-}

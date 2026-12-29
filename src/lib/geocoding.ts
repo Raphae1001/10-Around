@@ -3,6 +3,12 @@
 
 const API_KEY = import.meta.env.VITE_GOOGLE_MAPS_BROWSER_KEY as string | undefined;
 
+type GeocodeResult = {
+  formatted_address: string;
+  types?: string[];
+  address_components?: { long_name: string; types?: string[] }[];
+};
+
 export async function reverseGeocode(lat: number, lng: number): Promise<string | null> {
   if (!API_KEY) return null;
   try {
@@ -12,8 +18,8 @@ export async function reverseGeocode(lat: number, lng: number): Promise<string |
     if (json.status !== "OK" || !json.results?.length) return null;
 
     // Prefer a result that has "street_address" or "route" component.
-    const ranked = (json.results as any[]).find((r) =>
-      r.types?.some((t: string) => t === "street_address" || t === "premise" || t === "route"),
+    const ranked = (json.results as GeocodeResult[]).find((r) =>
+      r.types?.some((t) => t === "street_address" || t === "premise" || t === "route"),
     );
     const best = ranked ?? json.results[0];
     return best.formatted_address as string;
@@ -43,10 +49,8 @@ export async function reverseNeighborhood(lat: number, lng: number): Promise<str
       "administrative_area_level_2",
     ];
     for (const type of priority) {
-      for (const result of json.results as any[]) {
-        const comp = (result.address_components as any[] | undefined)?.find((c) =>
-          c.types?.includes(type),
-        );
+      for (const result of json.results as GeocodeResult[]) {
+        const comp = result.address_components?.find((c) => c.types?.includes(type));
         if (comp?.long_name) return comp.long_name as string;
       }
     }

@@ -231,7 +231,7 @@ function Profile() {
           </div>
         </div>
 
-        {/* Trio de stats — cartes séparées */}
+        {/* Stats */}
         <div className="grid grid-cols-3 gap-2">
           <HeroStat
             label={t("profile.stats.minyanim")}

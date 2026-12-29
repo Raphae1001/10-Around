@@ -11,10 +11,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { AddressAutocomplete, type AddressPick } from "@/components/AddressAutocomplete";
 import { DateTimeField } from "@/components/DateTimeField";
 import { stayCityKey } from "@/lib/stay";
-import { guardTravelStayScreen } from "@/lib/legacy-route";
 
 export const Route = createFileRoute("/create-stay")({
-  beforeLoad: guardTravelStayScreen,
   component: CreateStay,
 });
 

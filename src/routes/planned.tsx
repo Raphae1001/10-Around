@@ -8,7 +8,6 @@ import { PlannedMinyanRow } from "@/components/PlannedMinyanRow";
 import { useAuth } from "@/hooks/use-auth";
 import { usePlannedMinyanim } from "@/hooks/use-planned-minyanim";
 import { tapLight } from "@/lib/haptics";
-import { TRAVEL_STAY_ENABLED } from "@/lib/feature-flags";
 
 export const Route = createFileRoute("/planned")({
   component: Planned,
@@ -124,53 +123,48 @@ function Planned() {
               )}
             </PlannedSection>
 
-            {(TRAVEL_STAY_ENABLED || stays.length > 0) && (
-              <PlannedSection
-                title={t("planned.staySection")}
-                hint={t("planned.travelHint")}
-                action={
-                  TRAVEL_STAY_ENABLED ? (
-                    <CreateTextButton
-                      label={t("planned.addStay")}
-                      onClick={() => navigate({ to: "/create-stay" })}
+            <PlannedSection
+              title={t("planned.staySection")}
+              hint={t("planned.travelHint")}
+              action={
+                <CreateTextButton
+                  label={t("planned.addStay")}
+                  onClick={() => navigate({ to: "/create-stay" })}
+                />
+              }
+            >
+              {stays.length > 0 ? (
+                <div className="mx-4 rounded-2xl bg-surface shadow-soft overflow-hidden">
+                  {stays.map((m, idx) => (
+                    <PlannedMinyanRow
+                      key={m.id}
+                      m={m}
+                      variant="stay"
+                      isLast={idx === stays.length - 1}
                     />
-                  ) : undefined
-                }
-              >
-                {stays.length > 0 ? (
-                  <div className="mx-4 rounded-2xl bg-surface shadow-soft overflow-hidden">
-                    {stays.map((m, idx) => (
-                      <PlannedMinyanRow
-                        key={m.id}
-                        m={m}
-                        variant="stay"
-                        isLast={idx === stays.length - 1}
-                        linkable={TRAVEL_STAY_ENABLED}
-                      />
-                    ))}
-                  </div>
-                ) : (
-                  <div className="px-4">
-                    <EmptyState
-                      icon={Plane}
-                      title={t("planned.emptyStay")}
-                      action={
-                        <button
-                          type="button"
-                          onClick={() => {
-                            tapLight();
-                            navigate({ to: "/create-stay" });
-                          }}
-                          className={btn("tertiary", "md")}
-                        >
-                          {t("planned.addStay")}
-                        </button>
-                      }
-                    />
-                  </div>
-                )}
-              </PlannedSection>
-            )}
+                  ))}
+                </div>
+              ) : (
+                <div className="px-4">
+                  <EmptyState
+                    icon={Plane}
+                    title={t("planned.emptyStay")}
+                    action={
+                      <button
+                        type="button"
+                        onClick={() => {
+                          tapLight();
+                          navigate({ to: "/create-stay" });
+                        }}
+                        className={btn("tertiary", "md")}
+                      >
+                        {t("planned.addStay")}
+                      </button>
+                    }
+                  />
+                </div>
+              )}
+            </PlannedSection>
           </>
         )}
       </div>

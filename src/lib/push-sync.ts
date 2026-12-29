@@ -12,11 +12,7 @@ import { registerPushNotifications, unregisterPushTokenSubscriber, isNative } fr
 
 async function upsertPushToken(userId: string, token: string): Promise<void> {
   const { error } = await supabase.from("user_push_tokens").upsert({ user_id: userId, token });
-  if (error) {
-    console.error("[Push] Supabase token upsert failed:", error.message);
-  } else {
-    console.log("[Push] Token upserted to Supabase for current user");
-  }
+  if (error) console.error("[Push] Supabase token upsert failed:", error.message);
 }
 
 // Guards against re-requesting permission/register on every re-render —

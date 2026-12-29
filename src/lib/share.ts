@@ -5,6 +5,7 @@
  */
 import { Capacitor } from "@capacitor/core";
 import { toast } from "sonner";
+import i18n from "@/i18n";
 import { openExternal } from "@/lib/external";
 
 /** Fallback origin for share links when no custom domain is configured yet. */
@@ -45,6 +46,14 @@ async function copyToClipboard(text: string): Promise<boolean> {
   }
 }
 
+/** Toast shown when sharing fell back to the clipboard. */
+function notifyCopyResult(copied: boolean, full: string) {
+  toast(i18n.t(copied ? "share.linkCopied" : "share.unavailable"), {
+    description: copied ? full : i18n.t("share.copyManually", { text: full }),
+    duration: 8000,
+  });
+}
+
 function isMobileUA(): boolean {
   if (typeof navigator === "undefined") return false;
   return /android|iphone|ipad|ipod/i.test(navigator.userAgent || "");
@@ -61,9 +70,7 @@ export function shareWhatsApp(text: string, url?: string) {
   const ok = openExternal(target);
   if (!ok) {
     void copyToClipboard(full).then((copied) => {
-      toast(copied ? "Lien copié" : "Partage indisponible", {
-        description: copied ? full : "Copiez ce lien manuellement : " + full,
-      });
+      notifyCopyResult(copied, full);
     });
   }
 }
@@ -107,10 +114,7 @@ export async function shareAny(opts: { title?: string; text: string; url?: strin
 
   // 4) Clipboard fallback.
   const ok = await copyToClipboard(full);
-  toast(ok ? "Lien copié dans le presse-papiers" : "Partage indisponible", {
-    description: ok ? full : "Copiez ce lien manuellement : " + full,
-    duration: 8000,
-  });
+  notifyCopyResult(ok, full);
 }
 
 /** "Invite friends": shares the app link with a ready-made, translated message.

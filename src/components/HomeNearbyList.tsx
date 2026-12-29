@@ -1,7 +1,4 @@
-/**
- * Liste des minyanim proches — pattern natif iOS conservé pour l'accès secondaire (Phase 2e).
- * Extrait de l'ancien home.tsx lors de la refonte carte.
- */
+/** List of nearby minyanim shown in the Home bottom sheet. */
 import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";

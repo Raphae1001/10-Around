@@ -125,11 +125,9 @@ function Privacy() {
                   <Icon className="h-5 w-5" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h2 className="font-semibold text-lg">
-                    {t(`privacy.sections.${k}.title` as any)}
-                  </h2>
+                  <h2 className="font-semibold text-lg">{t(`privacy.sections.${k}.title`)}</h2>
                   <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
-                    {t(`privacy.sections.${k}.body` as any)}
+                    {t(`privacy.sections.${k}.body`)}
                   </p>
                 </div>
               </div>

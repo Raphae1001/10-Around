@@ -2,6 +2,7 @@
 import { APIProvider, Map, useMap } from "@vis.gl/react-google-maps";
 import type { Cluster } from "@googlemaps/markerclusterer";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { mapStyleForTheme } from "@/lib/map-styles";
 import { tapLight } from "@/lib/haptics";
 import { useHtmlOverlay } from "@/components/map/useHtmlOverlay";
@@ -27,17 +28,6 @@ export type MapPinDatum = {
   label?: string;
   tone?: "gold" | "urgent" | "success" | "sky";
   onClick?: () => void;
-};
-
-/** Blurred density zone — badge only (no geo radius rings). */
-export type DensityHalo = {
-  id: string;
-  lat: number;
-  lng: number;
-  /** 0–1 normalised member density for this zone */
-  intensity: number;
-  /** Raw member count, shown in the floating count badge. */
-  memberCount?: number;
 };
 
 /**
@@ -151,7 +141,7 @@ function Recenter({
   return null;
 }
 
-/** Applique le style custom selon le thème de l'app (dark mode dédié). */
+/** Applies the custom map style matching the app theme. */
 function ThemeStyler({ theme }: { theme: "light" | "dark" }) {
   const map = useMap();
   useEffect(() => {
@@ -161,8 +151,7 @@ function ThemeStyler({ theme }: { theme: "light" | "dark" }) {
 }
 
 /**
- * Animation d'arrivée : zoom-in progressif (eased) centré sur l'utilisateur au
- * premier chargement, une seule fois. Utilise setCenter/setZoom (API universelle).
+ * Arrival animation: eased zoom-in centred on the user, once, on first load.
  */
 function ArrivalZoom({ center }: { center: { lat: number; lng: number } }) {
   const map = useMap();
@@ -228,8 +217,8 @@ function makeClusterRenderer() {
 }
 
 /**
- * Couche pins clusterisée — import dynamique du clusterer (évite crash SSR/CJS)
- * et ne s'exécute qu'une fois google.maps disponible via useMap().
+ * Clustered pins. The clusterer is imported dynamically (it breaks SSR) and only
+ * runs once google.maps is available through useMap().
  */
 function ClusteredPins({ pins, theme }: { pins: MapPinDatum[]; theme: "light" | "dark" }) {
   const map = useMap();
@@ -401,103 +390,11 @@ function UserLocationOverlay({
   return null;
 }
 
-/** Deterministic 32-bit hash of a string, used to seed the per-zone PRNG. */
-function hashString(s: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-/** Tiny seeded PRNG (mulberry32) — same seed always yields the same sequence. */
-function mulberry32(seed: number): () => number {
-  let a = seed;
-  return () => {
-    a |= 0;
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-const DENSITY_DOTS_MAX = 20;
-const DENSITY_DOTS_SPREAD_PX = 76;
-
-/**
- * Display-only floor, separate from the server-side `density_min_threshold`
- * that decides whether a zone is aggregated/counted at all (shared by
- * zone_density and active_members_count, so it stays low for the textual
- * "N active members" count to stay useful with few users). A zone with
- * exactly one member scattered across a ~76px cloud is still a single,
- * fairly precisely-implied dot — don't draw it, even though the zone data
- * itself is still returned and still contributes to the text count.
- */
-const DENSITY_DOTS_MIN_MEMBERS = 2;
-
-/**
- * Scattered presence dots at a density zone's center — one small dot per
- * nearby member (capped), placed at a random (but seeded, so it doesn't
- * reshuffle on re-render) spot within the zone rather than at anyone's
- * real coordinates. The zone itself is already a blurred geohash cell, not
- * an exact location — this keeps the on-map visual from implying more
- * precision than the underlying data has.
- */
-function DensityDotsOverlay({
-  position,
-  count,
-  seed,
-}: {
-  position: { lat: number; lng: number };
-  count: number;
-  seed: string;
-}) {
-  const dotsContainerRef = useRef<HTMLDivElement | null>(null);
-
-  useHtmlOverlay(position, 40, (div) => {
-    const dots = document.createElement("div");
-    dots.style.cssText = "position:relative;width:1px;height:1px;";
-    div.appendChild(dots);
-    dotsContainerRef.current = dots;
-
-    return () => {
-      dotsContainerRef.current = null;
-    };
-  });
-
-  useEffect(() => {
-    const container = dotsContainerRef.current;
-    if (!container) return;
-    container.innerHTML = "";
-    const shown = Math.min(count, DENSITY_DOTS_MAX);
-    const rand = mulberry32(hashString(seed));
-    for (let i = 0; i < shown; i++) {
-      const angle = rand() * Math.PI * 2;
-      const r = Math.sqrt(rand()) * DENSITY_DOTS_SPREAD_PX;
-      const x = Math.cos(angle) * r;
-      const y = Math.sin(angle) * r;
-      // Soft "presence glow" rather than a hard marker-style dot (which read
-      // as a miniature, confusing pin) — a blurred radial core with an
-      // ambient halo, gently breathing via the shared pulse-dot keyframe,
-      // staggered per-dot so a cluster doesn't pulse in lockstep.
-      const size = 7 + rand() * 5;
-      const dot = document.createElement("div");
-      dot.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${size}px;height:${size}px;margin-left:${-size / 2}px;margin-top:${-size / 2}px;border-radius:9999px;background:radial-gradient(circle, color-mix(in oklch, var(--accent) 92%, white) 0%, var(--accent) 60%, color-mix(in oklch, var(--accent) 40%, transparent) 100%);box-shadow:0 0 ${size * 1.6}px color-mix(in oklch, var(--accent) 50%, transparent);opacity:${0.7 + rand() * 0.25};animation:pulse-dot ${2.6 + rand() * 1.4}s ease-in-out infinite;animation-delay:${(-rand() * 3).toFixed(2)}s;`;
-      container.appendChild(dot);
-    }
-  }, [count, seed]);
-
-  return null;
-}
-
 export function GoogleMapCanvas({
   center,
   user,
   userInitials = "",
   pins = [],
-  densityHalos = [],
   theme = "light",
   recenterNonce = 0,
   className = "",
@@ -507,50 +404,33 @@ export function GoogleMapCanvas({
   /** Initials shown in the "you are here" bubble; empty → person glyph. */
   userInitials?: string;
   pins?: MapPinDatum[];
-  densityHalos?: DensityHalo[];
   theme?: "light" | "dark";
   /** Bump to force pan-to-user even if coords unchanged. */
   recenterNonce?: number;
   className?: string;
 }) {
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const { t } = useTranslation();
+  const [loadFailed, setLoadFailed] = useState(false);
 
   // Google Maps calls this global when the key/referrer is rejected (RefererNotAllowedMapError).
   useEffect(() => {
     const previous = (window as Window & { gm_authFailure?: () => void }).gm_authFailure;
     (window as Window & { gm_authFailure?: () => void }).gm_authFailure = () => {
-      const href = typeof window !== "undefined" ? window.location.href : "";
-      const keyHint = API_KEY ? `…${API_KEY.slice(-4)}` : "missing";
-      setLoadError(
-        `RefererNotAllowedMapError. URL=${href} clé=${keyHint}. GCP → cette clé → Application restrictions = « Sites web » (PAS « apps iOS ») → ajoute capacitor://minyannow.app/* et *://minyannow.app/* → Enregistrer. Ou mets « Aucune » pour tester.`,
-      );
+      console.error("[GoogleMap] API key or referrer rejected for", window.location.origin);
+      setLoadFailed(true);
     };
     return () => {
       (window as Window & { gm_authFailure?: () => void }).gm_authFailure = previous;
     };
   }, []);
 
-  useEffect(() => {
-    console.info("[GoogleMap] origin", window.location.href, "key…", API_KEY?.slice(-4));
-  }, []);
-
-  if (!API_KEY) {
-    return (
-      <div
-        className={`flex items-center justify-center text-xs text-muted-foreground p-4 ${className}`}
-      >
-        Google Maps key missing.
-      </div>
-    );
-  }
-
-  if (loadError) {
+  if (!API_KEY || loadFailed) {
     return (
       <div
         className={`flex flex-col items-center justify-center gap-2 text-center text-xs text-muted-foreground p-6 ${className}`}
       >
-        <p className="font-medium text-ink">Carte indisponible</p>
-        <p className="max-w-sm break-words opacity-80">{loadError}</p>
+        <p className="font-medium text-ink">{t("home.mapUnavailable")}</p>
+        <p className="max-w-sm">{t("home.mapUnavailableDesc")}</p>
       </div>
     );
   }
@@ -560,14 +440,8 @@ export function GoogleMapCanvas({
       <APIProvider
         apiKey={API_KEY}
         onError={(error) => {
-          const message =
-            error instanceof Error
-              ? error.message
-              : typeof error === "string"
-                ? error
-                : "Google Maps JavaScript API failed to load";
-          setLoadError(message);
-          console.error("[GoogleMap]", error);
+          console.error("[GoogleMap] failed to load", error);
+          setLoadFailed(true);
         }}
       >
         <Map
@@ -582,16 +456,6 @@ export function GoogleMapCanvas({
           <ThemeStyler theme={theme} />
           <ArrivalZoom center={center} />
           <Recenter center={center} nonce={recenterNonce} />
-          {densityHalos
-            .filter((h) => (h.memberCount ?? 0) >= DENSITY_DOTS_MIN_MEMBERS)
-            .map((h) => (
-              <DensityDotsOverlay
-                key={`dots-${h.id}`}
-                position={{ lat: h.lat, lng: h.lng }}
-                count={h.memberCount ?? 0}
-                seed={h.id}
-              />
-            ))}
           {user && <UserLocationOverlay position={user} initials={userInitials} />}
           <ClusteredPins pins={pins} theme={theme} />
         </Map>

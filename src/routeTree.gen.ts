@@ -16,11 +16,7 @@ import { Route as ChatsRouteImport } from './routes/chats'
 import { Route as CreateRouteImport } from './routes/create'
 import { Route as CreateScheduledRouteImport } from './routes/create-scheduled'
 import { Route as CreateStayRouteImport } from './routes/create-stay'
-import { Route as FlightRouteImport } from './routes/flight'
 import { Route as HomeRouteImport } from './routes/home'
-import { Route as KaddishRouteImport } from './routes/kaddish'
-import { Route as MapRouteImport } from './routes/map'
-import { Route as MapsTestRouteImport } from './routes/maps-test'
 import { Route as MinyanRouteImport } from './routes/minyan'
 import { Route as MinyanimRouteImport } from './routes/minyanim'
 import { Route as NotificationsRouteImport } from './routes/notifications'
@@ -29,15 +25,10 @@ import { Route as PlannedRouteImport } from './routes/planned'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as ShabbatRouteImport } from './routes/shabbat'
 import { Route as ShareRouteImport } from './routes/share'
-import { Route as SiddurRouteImport } from './routes/siddur'
 import { Route as SuccessRouteImport } from './routes/success'
 import { Route as SupportRouteImport } from './routes/support'
-import { Route as SynagogueRouteImport } from './routes/synagogue'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as TravelRouteImport } from './routes/travel'
-import { Route as TravelerRouteImport } from './routes/traveler'
 import { Route as TrustRouteImport } from './routes/trust'
 import { Route as ZmanimRouteImport } from './routes/zmanim'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
@@ -80,29 +71,9 @@ const CreateStayRoute = CreateStayRouteImport.update({
   path: '/create-stay',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FlightRoute = FlightRouteImport.update({
-  id: '/flight',
-  path: '/flight',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const HomeRoute = HomeRouteImport.update({
   id: '/home',
   path: '/home',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const KaddishRoute = KaddishRouteImport.update({
-  id: '/kaddish',
-  path: '/kaddish',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MapRoute = MapRouteImport.update({
-  id: '/map',
-  path: '/map',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MapsTestRoute = MapsTestRouteImport.update({
-  id: '/maps-test',
-  path: '/maps-test',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MinyanRoute = MinyanRouteImport.update({
@@ -145,19 +116,9 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ShabbatRoute = ShabbatRouteImport.update({
-  id: '/shabbat',
-  path: '/shabbat',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ShareRoute = ShareRouteImport.update({
   id: '/share',
   path: '/share',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SiddurRoute = SiddurRouteImport.update({
-  id: '/siddur',
-  path: '/siddur',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SuccessRoute = SuccessRouteImport.update({
@@ -170,24 +131,9 @@ const SupportRoute = SupportRouteImport.update({
   path: '/support',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SynagogueRoute = SynagogueRouteImport.update({
-  id: '/synagogue',
-  path: '/synagogue',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TravelRoute = TravelRouteImport.update({
-  id: '/travel',
-  path: '/travel',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TravelerRoute = TravelerRouteImport.update({
-  id: '/traveler',
-  path: '/traveler',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrustRoute = TrustRouteImport.update({
@@ -229,11 +175,7 @@ export interface FileRoutesByFullPath {
   '/create': typeof CreateRoute
   '/create-scheduled': typeof CreateScheduledRoute
   '/create-stay': typeof CreateStayRoute
-  '/flight': typeof FlightRoute
   '/home': typeof HomeRoute
-  '/kaddish': typeof KaddishRoute
-  '/map': typeof MapRoute
-  '/maps-test': typeof MapsTestRoute
   '/minyan': typeof MinyanRoute
   '/minyanim': typeof MinyanimRoute
   '/notifications': typeof NotificationsRoute
@@ -242,15 +184,10 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
-  '/shabbat': typeof ShabbatRoute
   '/share': typeof ShareRoute
-  '/siddur': typeof SiddurRoute
   '/success': typeof SuccessRoute
   '/support': typeof SupportRoute
-  '/synagogue': typeof SynagogueRoute
   '/terms': typeof TermsRoute
-  '/travel': typeof TravelRoute
-  '/traveler': typeof TravelerRoute
   '/trust': typeof TrustRoute
   '/zmanim': typeof ZmanimRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -266,11 +203,7 @@ export interface FileRoutesByTo {
   '/create': typeof CreateRoute
   '/create-scheduled': typeof CreateScheduledRoute
   '/create-stay': typeof CreateStayRoute
-  '/flight': typeof FlightRoute
   '/home': typeof HomeRoute
-  '/kaddish': typeof KaddishRoute
-  '/map': typeof MapRoute
-  '/maps-test': typeof MapsTestRoute
   '/minyan': typeof MinyanRoute
   '/minyanim': typeof MinyanimRoute
   '/notifications': typeof NotificationsRoute
@@ -279,15 +212,10 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
-  '/shabbat': typeof ShabbatRoute
   '/share': typeof ShareRoute
-  '/siddur': typeof SiddurRoute
   '/success': typeof SuccessRoute
   '/support': typeof SupportRoute
-  '/synagogue': typeof SynagogueRoute
   '/terms': typeof TermsRoute
-  '/travel': typeof TravelRoute
-  '/traveler': typeof TravelerRoute
   '/trust': typeof TrustRoute
   '/zmanim': typeof ZmanimRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -304,11 +232,7 @@ export interface FileRoutesById {
   '/create': typeof CreateRoute
   '/create-scheduled': typeof CreateScheduledRoute
   '/create-stay': typeof CreateStayRoute
-  '/flight': typeof FlightRoute
   '/home': typeof HomeRoute
-  '/kaddish': typeof KaddishRoute
-  '/map': typeof MapRoute
-  '/maps-test': typeof MapsTestRoute
   '/minyan': typeof MinyanRoute
   '/minyanim': typeof MinyanimRoute
   '/notifications': typeof NotificationsRoute
@@ -317,15 +241,10 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/settings': typeof SettingsRoute
-  '/shabbat': typeof ShabbatRoute
   '/share': typeof ShareRoute
-  '/siddur': typeof SiddurRoute
   '/success': typeof SuccessRoute
   '/support': typeof SupportRoute
-  '/synagogue': typeof SynagogueRoute
   '/terms': typeof TermsRoute
-  '/travel': typeof TravelRoute
-  '/traveler': typeof TravelerRoute
   '/trust': typeof TrustRoute
   '/zmanim': typeof ZmanimRoute
   '/auth/callback': typeof AuthCallbackRoute
@@ -343,11 +262,7 @@ export interface FileRouteTypes {
     | '/create'
     | '/create-scheduled'
     | '/create-stay'
-    | '/flight'
     | '/home'
-    | '/kaddish'
-    | '/map'
-    | '/maps-test'
     | '/minyan'
     | '/minyanim'
     | '/notifications'
@@ -356,15 +271,10 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/profile'
     | '/settings'
-    | '/shabbat'
     | '/share'
-    | '/siddur'
     | '/success'
     | '/support'
-    | '/synagogue'
     | '/terms'
-    | '/travel'
-    | '/traveler'
     | '/trust'
     | '/zmanim'
     | '/auth/callback'
@@ -380,11 +290,7 @@ export interface FileRouteTypes {
     | '/create'
     | '/create-scheduled'
     | '/create-stay'
-    | '/flight'
     | '/home'
-    | '/kaddish'
-    | '/map'
-    | '/maps-test'
     | '/minyan'
     | '/minyanim'
     | '/notifications'
@@ -393,15 +299,10 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/profile'
     | '/settings'
-    | '/shabbat'
     | '/share'
-    | '/siddur'
     | '/success'
     | '/support'
-    | '/synagogue'
     | '/terms'
-    | '/travel'
-    | '/traveler'
     | '/trust'
     | '/zmanim'
     | '/auth/callback'
@@ -417,11 +318,7 @@ export interface FileRouteTypes {
     | '/create'
     | '/create-scheduled'
     | '/create-stay'
-    | '/flight'
     | '/home'
-    | '/kaddish'
-    | '/map'
-    | '/maps-test'
     | '/minyan'
     | '/minyanim'
     | '/notifications'
@@ -430,15 +327,10 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/profile'
     | '/settings'
-    | '/shabbat'
     | '/share'
-    | '/siddur'
     | '/success'
     | '/support'
-    | '/synagogue'
     | '/terms'
-    | '/travel'
-    | '/traveler'
     | '/trust'
     | '/zmanim'
     | '/auth/callback'
@@ -455,11 +347,7 @@ export interface RootRouteChildren {
   CreateRoute: typeof CreateRoute
   CreateScheduledRoute: typeof CreateScheduledRoute
   CreateStayRoute: typeof CreateStayRoute
-  FlightRoute: typeof FlightRoute
   HomeRoute: typeof HomeRoute
-  KaddishRoute: typeof KaddishRoute
-  MapRoute: typeof MapRoute
-  MapsTestRoute: typeof MapsTestRoute
   MinyanRoute: typeof MinyanRoute
   MinyanimRoute: typeof MinyanimRoute
   NotificationsRoute: typeof NotificationsRoute
@@ -468,15 +356,10 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
   SettingsRoute: typeof SettingsRoute
-  ShabbatRoute: typeof ShabbatRoute
   ShareRoute: typeof ShareRoute
-  SiddurRoute: typeof SiddurRoute
   SuccessRoute: typeof SuccessRoute
   SupportRoute: typeof SupportRoute
-  SynagogueRoute: typeof SynagogueRoute
   TermsRoute: typeof TermsRoute
-  TravelRoute: typeof TravelRoute
-  TravelerRoute: typeof TravelerRoute
   TrustRoute: typeof TrustRoute
   ZmanimRoute: typeof ZmanimRoute
   MinyanIdRoute: typeof MinyanIdRoute
@@ -535,39 +418,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CreateStayRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/flight': {
-      id: '/flight'
-      path: '/flight'
-      fullPath: '/flight'
-      preLoaderRoute: typeof FlightRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/home': {
       id: '/home'
       path: '/home'
       fullPath: '/home'
       preLoaderRoute: typeof HomeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/kaddish': {
-      id: '/kaddish'
-      path: '/kaddish'
-      fullPath: '/kaddish'
-      preLoaderRoute: typeof KaddishRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/map': {
-      id: '/map'
-      path: '/map'
-      fullPath: '/map'
-      preLoaderRoute: typeof MapRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/maps-test': {
-      id: '/maps-test'
-      path: '/maps-test'
-      fullPath: '/maps-test'
-      preLoaderRoute: typeof MapsTestRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/minyan': {
@@ -626,25 +481,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/shabbat': {
-      id: '/shabbat'
-      path: '/shabbat'
-      fullPath: '/shabbat'
-      preLoaderRoute: typeof ShabbatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/share': {
       id: '/share'
       path: '/share'
       fullPath: '/share'
       preLoaderRoute: typeof ShareRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/siddur': {
-      id: '/siddur'
-      path: '/siddur'
-      fullPath: '/siddur'
-      preLoaderRoute: typeof SiddurRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/success': {
@@ -661,32 +502,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SupportRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/synagogue': {
-      id: '/synagogue'
-      path: '/synagogue'
-      fullPath: '/synagogue'
-      preLoaderRoute: typeof SynagogueRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/terms': {
       id: '/terms'
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/travel': {
-      id: '/travel'
-      path: '/travel'
-      fullPath: '/travel'
-      preLoaderRoute: typeof TravelRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/traveler': {
-      id: '/traveler'
-      path: '/traveler'
-      fullPath: '/traveler'
-      preLoaderRoute: typeof TravelerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trust': {
@@ -752,11 +572,7 @@ const rootRouteChildren: RootRouteChildren = {
   CreateRoute: CreateRoute,
   CreateScheduledRoute: CreateScheduledRoute,
   CreateStayRoute: CreateStayRoute,
-  FlightRoute: FlightRoute,
   HomeRoute: HomeRoute,
-  KaddishRoute: KaddishRoute,
-  MapRoute: MapRoute,
-  MapsTestRoute: MapsTestRoute,
   MinyanRoute: MinyanRoute,
   MinyanimRoute: MinyanimRoute,
   NotificationsRoute: NotificationsRoute,
@@ -765,15 +581,10 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
   SettingsRoute: SettingsRoute,
-  ShabbatRoute: ShabbatRoute,
   ShareRoute: ShareRoute,
-  SiddurRoute: SiddurRoute,
   SuccessRoute: SuccessRoute,
   SupportRoute: SupportRoute,
-  SynagogueRoute: SynagogueRoute,
   TermsRoute: TermsRoute,
-  TravelRoute: TravelRoute,
-  TravelerRoute: TravelerRoute,
   TrustRoute: TrustRoute,
   ZmanimRoute: ZmanimRoute,
   MinyanIdRoute: MinyanIdRoute,

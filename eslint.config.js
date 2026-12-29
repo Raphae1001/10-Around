@@ -18,12 +18,8 @@ export default tseslint.config(
       "dist-mobile",
       ".vercel",
       ".tanstack",
-      ".lovable",
-      ".cursor",
-      // Stray nested git worktree left over from an earlier session — a
-      // full duplicate checkout (its own src/, android/, ios/, ...), not
-      // something this project's lint should ever scan.
-      ".claude/worktrees",
+      // Local tooling folders (may hold extra git worktrees).
+      ".claude",
     ],
   },
   {
@@ -51,16 +47,12 @@ export default tseslint.config(
           ],
         },
       ],
-      "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
-      // Not "error" yet: ~49 existing `any` usages (untyped RPC casts,
-      // third-party globals) are a planned follow-up cleanup, not something
-      // this CI should block on before that pass happens.
-      "@typescript-eslint/no-explicit-any": "warn",
-      // Not "error" yet: this is what would catch dead code creep going
-      // forward, but flipping it on before the dead-code cleanup pass would
-      // immediately flood CI with pre-existing findings unrelated to a given
-      // change. Warn keeps it visible without blocking today.
-      "@typescript-eslint/no-unused-vars": "warn",
+      "react-refresh/only-export-components": [
+        "warn",
+        { allowConstantExport: true, allowExportNames: ["btn", "buttonVariants"] },
+      ],
+      "@typescript-eslint/no-explicit-any": "error",
+      "@typescript-eslint/no-unused-vars": "error",
       // `catch {}` is used deliberately throughout (localStorage unavailable
       // in private browsing, best-effort query cancellation, etc.) — allow
       // it without requiring a comment in every block.

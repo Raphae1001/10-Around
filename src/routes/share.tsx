@@ -151,7 +151,9 @@ function Share() {
                 setCopied(true);
                 setTimeout(() => setCopied(false), 1400);
               } catch {
-                toast("Copie impossible", { description: full });
+                toast(t("share.unavailable"), {
+                  description: t("share.copyManually", { text: full }),
+                });
               }
             }}
             className={btn("secondary", "md", "w-full")}

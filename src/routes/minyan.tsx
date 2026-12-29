@@ -60,7 +60,7 @@ function minutesLeft(targetMs: number, nowMs: number): number {
   return Math.max(0, Math.ceil((targetMs - nowMs) / 60000));
 }
 
-function relTime(iso: string | null, t: (k: string, o?: any) => string) {
+function relTime(iso: string | null, t: (k: string, o?: Record<string, unknown>) => string) {
   if (!iso) return t("home.liveNow");
   const diffMin = Math.round((new Date(iso).getTime() - Date.now()) / 60000);
   if (Math.abs(diffMin) < 1) return t("home.liveNow");
@@ -524,7 +524,7 @@ function Details() {
           )}
 
           <div className="space-y-3">
-            {/* Carte présence */}
+            {/* Attendance card */}
             <div className="rounded-[1.5rem] bg-surface shadow-soft px-5 pt-5 pb-5 text-center">
               <div className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-soft">
                 {t("home.present")}
@@ -579,7 +579,7 @@ function Details() {
             </div>
           </div>
 
-          {/* Actions — juste sous les infos, pas collées en bas avec un vide */}
+          {/* Actions, right below the details */}
           <div className="mt-6 space-y-2">
             {joined ? (
               <button

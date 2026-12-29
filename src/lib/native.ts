@@ -106,7 +106,6 @@ async function ensurePushListeners(): Promise<void> {
   pushListenersAttached = true;
   const { PushNotifications } = await import("@capacitor/push-notifications");
   PushNotifications.addListener("registration", (token) => {
-    console.log(`[Push] APNs token received (length: ${token.value.length})`);
     for (const subscriber of pushTokenSubscribers) subscriber(token.value);
   });
   PushNotifications.addListener("registrationError", (error) => {
@@ -129,72 +128,10 @@ export async function registerPushNotifications(onToken: (token: string) => void
     }
     return;
   }
-  console.log("[Push] Requesting notification permission…");
   const { PushNotifications } = await import("@capacitor/push-notifications");
   const perm = await PushNotifications.requestPermissions();
-  console.log(`[Push] Permission result: ${perm.receive}`);
   if (perm.receive !== "granted") return;
   pushTokenSubscribers.add(onToken);
   await ensurePushListeners();
-  console.log("[Push] Calling PushNotifications.register()…");
   await PushNotifications.register();
-}
-
-// ---------- Add to Calendar (universal .ics) ----------
-export function downloadIcs(opts: {
-  title: string;
-  description?: string;
-  location?: string;
-  start: Date;
-  durationMinutes?: number;
-}) {
-  const dur = opts.durationMinutes ?? 60;
-  const end = new Date(opts.start.getTime() + dur * 60 * 1000);
-  const fmt = (d: Date) =>
-    d
-      .toISOString()
-      .replace(/[-:]/g, "")
-      .replace(/\.\d{3}/, "");
-  const ics = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//10 Around//EN",
-    "BEGIN:VEVENT",
-    `UID:${Date.now()}@minyannow`,
-    `DTSTAMP:${fmt(new Date())}`,
-    `DTSTART:${fmt(opts.start)}`,
-    `DTEND:${fmt(end)}`,
-    `SUMMARY:${opts.title}`,
-    opts.description ? `DESCRIPTION:${opts.description.replace(/\n/g, "\\n")}` : "",
-    opts.location ? `LOCATION:${opts.location}` : "",
-    "END:VEVENT",
-    "END:VCALENDAR",
-  ]
-    .filter(Boolean)
-    .join("\r\n");
-
-  const blob = new Blob([ics], { type: "text/calendar" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `${opts.title.replace(/[^a-z0-9]+/gi, "-")}.ics`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-// ---------- Share ----------
-export async function nativeShare(opts: { title?: string; text?: string; url?: string }) {
-  if (isNative()) {
-    const { Share } = await import("@capacitor/share");
-    await Share.share(opts);
-    return;
-  }
-  if (
-    typeof navigator !== "undefined" &&
-    (navigator as Navigator & { share?: (d: ShareData) => Promise<void> }).share
-  ) {
-    await (navigator as Navigator & { share: (d: ShareData) => Promise<void> }).share(opts);
-  }
 }

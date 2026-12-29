@@ -1,4 +1,4 @@
-/** Retourne à l’écran précédent ; sinon appelle fallback (souvent /home). */
+/** Goes back to the previous screen, or calls the fallback (usually /home) when there is none. */
 export function navigateBack(
   history: { canGoBack: () => boolean; back: () => void },
   fallback: () => void,

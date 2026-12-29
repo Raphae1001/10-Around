@@ -40,3 +40,7 @@ exports/
 *.njsproj
 *.sln
 *.sw?
+
+# Supabase CLI state (project ref, versions)
+supabase/.temp/
+supabase/.branches/

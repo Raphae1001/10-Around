@@ -12,16 +12,6 @@ export default defineConfig(({ command, mode }) => {
     envDefine[`import.meta.env.${key}`] = JSON.stringify(value);
   }
 
-  const allEnv = loadEnv(mode, process.cwd(), "");
-  for (const key of [
-    "SUPABASE_URL",
-    "SUPABASE_PUBLISHABLE_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_PROJECT_ID",
-  ]) {
-    if (allEnv[key]) envDefine[`process.env.${key}`] = JSON.stringify(allEnv[key]);
-  }
-
   const plugins = [
     tailwindcss(),
     tsconfigPaths({ projects: ["./tsconfig.json"] }),

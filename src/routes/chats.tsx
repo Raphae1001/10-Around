@@ -8,7 +8,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { tapLight } from "@/lib/haptics";
 import { humanTimeAgo } from "@/lib/time";
-import { TRAVEL_STAY_ENABLED } from "@/lib/feature-flags";
 
 type TravelCity = {
   city_key: string;
@@ -129,20 +128,9 @@ function ChatsPage() {
                             {t("chats.peerCount", { count: c.peer_count })}
                           </div>
                         </div>
-                        {TRAVEL_STAY_ENABLED && (
-                          <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
-                        )}
+                        <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
                       </>
                     );
-                    // The travel-city screen is feature-flagged off (see PlannedMinyanRow.tsx) —
-                    // render the row inert instead of dead-ending on tap.
-                    if (!TRAVEL_STAY_ENABLED) {
-                      return (
-                        <div key={c.city_key} className={rowClass}>
-                          {inner}
-                        </div>
-                      );
-                    }
                     return (
                       <Link
                         key={c.city_key}

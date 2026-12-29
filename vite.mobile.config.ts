@@ -43,13 +43,7 @@ export default defineConfig(({ mode }) => {
       "process.env.NODE_ENV": JSON.stringify(process.env.NODE_ENV ?? "production"),
     },
     resolve: {
-      alias: [
-        { find: "@", replacement: path.resolve(__dirname, "src") },
-        {
-          find: /^@tanstack\/react-start(\/.*)?$/,
-          replacement: path.resolve(__dirname, "src/lib/mobile/tanstack-start-stub.ts"),
-        },
-      ],
+      alias: { "@": path.resolve(__dirname, "src") },
     },
     build: {
       outDir: "dist-mobile",

@@ -122,9 +122,6 @@ export async function getPeopleAround(lat: number, lng: number): Promise<PeopleA
   return { bucket: "lt3", count: null };
 }
 
-/** Alias of getPeopleAround. */
-export const peopleAround = getPeopleAround;
-
 // ---------------------------------------------------------------------------
 // Atomic creation (creator's participant row is created server-side —
 // do NOT insert it again from the client)
@@ -194,11 +191,6 @@ export async function createStreetMinyanV2(p: CreateStreetMinyanParams): Promise
 // "Notify me" — reuses the existing nearby-alerts opt-in (member_presence).
 // The same opt-in is what makes a member count in people_around.
 // ---------------------------------------------------------------------------
-
-export async function getNotifyMeEnabled(): Promise<boolean> {
-  const enabled = await call<boolean>("my_nearby_alerts");
-  return enabled === true;
-}
 
 /** Opt in at the given position (stored as a coarse ~1 km geohash zone), or opt out and erase it. */
 export async function setNotifyMe(

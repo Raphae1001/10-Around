@@ -1,12 +1,9 @@
 /// <reference types="google.maps" />
-// Styles de carte MinyanNow — Section 1 (refonte design).
-// Light = Mapbox Light / Streets (blanc cassé net, réseau routier lisible).
-// Dark = Mapbox Dark (anthracite, routes gris claires très contrastées).
-// Styling JSON Google Maps "legacy" (pas de mapId) — look Mapbox, reste sur Google.
+// Google Maps JSON styles (no mapId): one light and one dark, picked by the app theme.
 
 type MapStyle = google.maps.MapTypeStyle[];
 
-/** Light — Mapbox Light/Streets : fond blanc cassé, routes blanches + stroke, eau claire, parcs pastel. */
+/** Light: off-white land, white roads, pale water, pastel parks. */
 export const MAP_STYLE_LIGHT: MapStyle = [
   { elementType: "geometry", stylers: [{ color: "#f4f4f2" }] },
   { elementType: "labels.text.fill", stylers: [{ color: "#3d3d3d" }] },
@@ -67,7 +64,7 @@ export const MAP_STYLE_LIGHT: MapStyle = [
   { featureType: "water", elementType: "labels.text.stroke", stylers: [{ color: "#b9d2e5" }] },
 ];
 
-/** Dark — Mapbox Dark : anthracite profond, routes gris clair très contrastées, eau noire. */
+/** Dark: charcoal land, high-contrast grey roads, black water. */
 export const MAP_STYLE_DARK: MapStyle = [
   { elementType: "geometry", stylers: [{ color: "#121212" }] },
   { elementType: "labels.text.fill", stylers: [{ color: "#ebebeb" }] },
@@ -97,7 +94,7 @@ export const MAP_STYLE_DARK: MapStyle = [
   { featureType: "poi.park", elementType: "labels.text.fill", stylers: [{ color: "#4f6248" }] },
   { featureType: "poi.park", elementType: "labels.icon", stylers: [{ visibility: "off" }] },
 
-  // Routes franchement contrastées — clé Mapbox Dark premium
+  // Roads must stay clearly readable on the dark background
   { featureType: "road", elementType: "geometry", stylers: [{ color: "#3f3f3f" }] },
   { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#2a2a2a" }] },
   { featureType: "road", elementType: "labels.text.fill", stylers: [{ color: "#c8c8c8" }] },

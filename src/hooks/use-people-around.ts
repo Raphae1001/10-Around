@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { peopleAround } from "@/lib/v2-api";
+import { getPeopleAround } from "@/lib/v2-api";
 
 /**
  * Aggregated number of other members within 1 km — never positions.
@@ -40,7 +40,7 @@ export function usePeopleAround(
     }
     let next: PeopleAroundState = { status: "unknown", count: null };
     try {
-      const res = await peopleAround(p.lat, p.lng);
+      const res = await getPeopleAround(p.lat, p.lng);
       if (res?.bucket === "lt3") next = { status: "lt3", count: null };
       else if (res?.bucket === "n" && typeof res.count === "number" && res.count >= 3)
         next = { status: "n", count: res.count };
